@@ -1,0 +1,175 @@
+.research-plate {
+  --etch-rule: rgb(211 228 255 / 42%);
+  max-width: 1460px;
+  margin: clamp(36px, 3.8vw, 70px) auto 0;
+}
+.research-plate button:focus-visible {
+  outline-color: white;
+  outline-offset: 4px;
+}
+.research-director {
+  display: flex;
+  justify-content: center;
+}
+.research-director button {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 43px;
+  padding: 0 5px 6px;
+  border-bottom: 1px solid var(--etch-rule);
+}
+.research-director b {
+  font-size: clamp(28px, 2.65vw, 44px);
+  font-weight: 480;
+  line-height: 1;
+}
+.research-director span,
+.research-label > span {
+  font-size: clamp(13px, 1.02vw, 17px);
+}
+.research-director button[aria-pressed=true],
+.research-director button:hover {
+  border-color: #f7fbff;
+}
+.research-connections {
+  display: block;
+  width: 100%;
+  height: clamp(35px, 3.25vw, 55px);
+  margin: 0;
+}
+.research-figures {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 3%;
+}
+.research-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  color: #f4f8ff;
+  text-align: left;
+}
+.research-figure img {
+  width: 100%;
+  height: auto;
+  transition: opacity .22s ease;
+}
+.research-plate:not([data-selected=intel]) .research-figure[aria-pressed=false] img {
+  opacity: .75;
+}
+.research-plate:not([data-selected=intel]) .research-figure:hover img {
+  opacity: 1;
+}
+.research-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 84%;
+  padding: 9px 1px 0;
+  border-top: 1px solid var(--etch-rule);
+  transition: border-color .18s ease;
+}
+.research-label b {
+  font-weight: 450;
+  font-size: clamp(26px, 2.6vw, 43px);
+  line-height: 1.25;
+}
+.research-label i {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+}
+.research-label i::before,
+.research-label i::after {
+  content: "";
+  position: absolute;
+  top: 5.5px;
+  left: 1px;
+  height: 1px;
+  width: 10px;
+  background: currentColor;
+}
+.research-label i::after {
+  transform: rotate(90deg);
+}
+.research-figure[aria-pressed=true] i::after {
+  display: none;
+}
+.research-figure:hover .research-label,
+.research-figure[aria-pressed=true] .research-label {
+  border-color: #f6faff;
+}
+.research-plate .method-result {
+  margin: clamp(22px, 2.5vw, 38px) auto 0;
+  color: #f2f6ff;
+  text-wrap: balance;
+}
+@media (max-width: 650px) {
+  .research-plate {
+    margin-top: 32px;
+  }
+  .research-director {
+    justify-content: start;
+  }
+  .research-director button {
+    padding: 0 0 8px;
+    gap: 12px;
+  }
+  .research-connections {
+    display: none;
+  }
+  .research-figures {
+    display: block;
+    position: relative;
+    margin: 12px 0 0 12px;
+    border-left: 1px solid var(--etch-rule);
+  }
+  .research-figure {
+    position: relative;
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5%;
+    padding: 3px 0 2px 12px;
+  }
+  .research-figure::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 8px;
+    height: 1px;
+    background:var(--etch-rule);
+  }
+  .research-figure img {
+    max-width: 240px;
+    justify-self: center;
+  }
+  .research-label {
+    width: 100%;
+    align-self: center;
+    padding: 7px 1px;
+    gap: 9px;
+  }
+  .research-label b {
+    font-size: 26px;
+  }
+  .research-label > span {
+    font-size: 13px;
+  }
+  .research-plate .method-result {
+    text-align: left;
+    margin-top: 19px;
+    min-height: 3em;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-figure img, .research-label { transition: none; }
+}

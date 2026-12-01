@@ -1,128 +1,193 @@
-<!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f7f7f3">
-<title>深势科技｜加速科学发现，释放科学价值</title><meta name="description" content="深势科技以科学智能体为核心，推进 AI 科学家的研发与应用，建设面向科学发现的 AI 原生科学基础设施。">
-<link rel="preload" href="assets/particle-surface.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/folio.css"><link rel="stylesheet" href="assets/css/home.css">
-<script defer src="assets/js/folio.js"></script><script defer src="assets/specimen.js"></script><script defer src="assets/js/exhibition.js"></script>
-
-<script defer src="assets/js/method-plate.js"></script>
-
-<script defer src="assets/js/field-plate.js"></script>
-
-<script defer src="assets/js/plate-viewer.js"></script>
-</head><body>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101e40">
+<title>深势科技 DP Technology｜加速科学发现，释放科学价值</title>
+<meta name="description" content="深势科技致力于打造 AI 科学家及自主进行科学发现的智能系统。了解深势的科研产品、行业解决方案、原创研究与开放实践。">
+<meta property="og:image" content="https://breezeholder.github.io/website/assets/particle-surface.webp">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="exhibits.css">
+<link rel="stylesheet" href="hero-exhibit.css">
+<link rel="stylesheet" href="science-method.css">
+<script defer src="home.js"></script>
+<script defer src="exhibits.js"></script>
+<script defer src="hero-exhibit.js"></script>
+<link rel="stylesheet" href="navigation.css">
+<script defer src="navigation.js"></script>
+</head>
+<body>
 <a class="skip" href="#main">跳至主要内容</a>
-<header class="masthead"><div class="mast-inner">
-<a class="wordmark" href="#main" aria-label="深势科技首页"><img src="assets/logo.png" alt="DP Technology 深势科技" width="1231" height="121"></a>
-<div class="mast-right"><a class="mast-about" href="about/index.html">关于深势</a><a href="about/index.html#contact">联系我们</a><button class="contents-toggle" id="contents-open" aria-haspopup="dialog"><span class="index-glyph" aria-hidden="true"></span>目录</button></div>
-</div></header>
+<header class="site-header" id="top">
+  <a class="site-brand" href="#main" aria-label="深势科技首页"><img src="assets/logo-white.png" alt="DP Technology 深势科技" width="1200" height="118"></a>
+  <button class="site-menu-toggle" id="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>菜单<span aria-hidden="true"></span></button>
+  <nav class="site-nav" aria-label="主导航" id="site-navigation">
+    <a href="#capabilities">产品</a>
+    <a href="#solutions">行业解决方案</a>
+    <a href="#research">技术</a>
+    <a href="#community">深势社区</a>
+    <a href="./about/">关于深势</a>
+    <a href="./about/#join">加入我们</a>
+  </nav>
+</header>
 <main id="main">
-<section class="cover" aria-labelledby="cover-title">
-<div class="plate">
-  <p class="positioning">全球 AI for Science 的开拓者</p>
-  <h1 id="cover-title"><span class="cover-a"><small>加速</small>科学发现<span class="cover-comma">，</span></span><span class="cover-b"><small>释放</small>科学价值</span></h1>
-  <div class="specimen-exhibit" role="group" aria-label="可旋转的结构图录">
-    <div id="param-stage" tabindex="0" role="group" aria-label="粒子曲面，拖动或用左右方向键旋转"><img id="param-poster" src="assets/particle-surface.webp" width="1500" height="1500" fetchpriority="high" draggable="false" alt="钴蓝和钛银色粒子排列成的扭转曲面"><img id="param-turn" alt="" draggable="false" hidden></div>
-    <div id="specimen-stage" hidden><img src="assets/specimen-poster.webp" width="1600" height="1200" alt="泛素的三维结构"><canvas id="specimen-canvas" tabindex="0" aria-label="泛素三维结构，可拖动或用方向键旋转"></canvas></div>
+<section class="hero exhibit-hero" aria-labelledby="page-title">
+  <div class="exhibit-sheet">
+    <p class="hero-position">深势科技<span aria-hidden="true"></span>全球 AI for Science 的开拓者</p>
+    <button type="button" class="film-trigger" data-open="film"><span class="play-circle" aria-hidden="true"></span>观看品牌视频</button>
+    <h1 id="page-title" aria-label="加速科学发现，释放科学价值">
+      <span class="exhibit-title-first"><small>加速</small>科学发现<span class="exhibit-comma">，</span></span>
+      <span class="exhibit-title-last"><small>释放</small>科学价值</span>
+    </h1>
+    <div class="exhibit-object">
+      <div id="param-stage" role="group" aria-label="蓝银粒子曲面，可拖动，或使用左右方向键旋转" tabindex="0">
+        <picture id="param-poster"><source media="(max-width: 470px)" srcset="assets/turn/00.webp"><img src="assets/particle-surface.webp" width="1500" height="1500" fetchpriority="high" alt="钴蓝与钛银微粒沿扭转曲面分层排列" draggable="false"></picture>
+      </div>
+      <div id="specimen-stage" hidden>
+        <canvas id="specimen-canvas" role="group" tabindex="0" aria-label="泛素三维结构，可拖动或使用方向键旋转"></canvas>
+      </div>
+    </div>
+    <div class="exhibit-legend" hidden>
+      <div class="exhibit-choices" role="group" aria-label="选择结构图像">
+        <button type="button" data-object="param" aria-pressed="true" aria-controls="param-stage">粒子曲面</button>
+        <button type="button" data-object="protein" aria-pressed="false" aria-controls="specimen-stage">泛素 <span lang="en">1UBQ</span></button>
+      </div>
+      <p class="exhibit-hint">拖动或用方向键旋转</p>
+      <div class="exhibit-protein-tools" hidden>
+        <button type="button" data-specimen-mode="surface" aria-pressed="true">空间填充</button>
+        <button type="button" data-specimen-mode="trace" aria-pressed="false">Cα 骨架</button>
+        <a href="https://www.rcsb.org/structure/1UBQ" target="_blank" rel="noopener">结构来源</a>
+      </div>
+    </div>
   </div>
-  <aside class="plate-legend" aria-label="结构图录展品选择">
-    <p class="legend-head">结构图录</p>
-    <button type="button" data-object="param" aria-pressed="true">粒子曲面</button>
-    <button type="button" data-object="protein" aria-pressed="false">泛素 <span>1UBQ</span></button>
-  </aside>
-  <div class="plate-notes"><p id="object-caption">蓝银粒子沿扭转的参数曲面排列。</p><p class="drag-note">拖动结构可旋转</p>
-    <div class="specimen-modes" hidden><button data-specimen-mode="surface" aria-pressed="true">空间填充</button><button data-specimen-mode="trace" aria-pressed="false">Cα 骨架</button><a href="https://www.rcsb.org/structure/1UBQ" target="_blank" rel="noopener">结构来源</a></div>
-  </div>
-  <button class="film-link" type="button" id="film-open" aria-haspopup="dialog"><span class="play-icon" aria-hidden="true"></span><span>品牌影片</span><small>05:07</small></button>
-</div>
 </section>
-<section id="updates" class="dispatch" aria-label="深势动态"><div class="dispatch-line">
-<button type="button" class="dispatch-index" id="news-open" aria-haspopup="dialog">深势动态<span>＋</span></button>
-<div class="dispatch-active" aria-live="polite"><span id="news-kind">产品进展</span><a id="news-link" href="https://www.jingjinji.cn/xwzx/ywbb/de5ec6da29b94e40ad25bf7affc78022.htm" target="_blank" rel="noopener">玻尔科学空间发布公开测试版</a></div>
-<div class="dispatch-pager"><button type="button" id="news-prev" aria-label="上一条动态">‹</button><span id="news-count">1 / 4</span><button type="button" id="news-next" aria-label="下一条动态">›</button></div>
-</div></section>
-<section id="approach" class="method" aria-labelledby="method-title"><div class="wrap">
-<div class="method-opening"><div><p class="category">深势理念 · AI 科学家</p><h2 id="method-title">让 AI 学会<br>做研究</h2></div>
-<div class="method-essay"><p>深势科技以科学智能体为核心，推进 AI 科学家的研发与应用。我们希望 AI 能够与科学家共同探索尚未解决的问题，基于已有知识提出假设，并通过计算和实验加以检验。</p>
-<details class="method-detail"><summary>深势的技术路径</summary><p>“读、算、做、智”是深势研发 AI 科学家的技术路径。研究者提出问题、设定目标，科学智能体据此规划任务、调用专业工具，组织文献调研、科学计算与实验验证。研究者审视关键证据，判断结果的科学意义，调整下一步研究方案。</p></details></div></div>
-<div class="research-plate" role="group" aria-label="科学智能体组织读、算、做" data-selected="intel">
-  <div class="research-director">
-    <button type="button" data-method="intel" aria-pressed="true" aria-controls="method-caption"><b>智</b><span>科学智能体</span></button>
-  </div>
-  <canvas class="research-connections" width="1300" height="58" aria-hidden="true"></canvas>
-  <div class="research-figures">
-    <button type="button" class="research-figure" data-method="read" aria-pressed="false" aria-controls="method-caption">
-      <img src="assets/method-library.webp" width="1440" height="780" alt="" loading="lazy">
-      <span class="research-label"><b>读</b><span>知识调研</span><i aria-hidden="true"></i></span>
-    </button>
-    <button type="button" class="research-figure" data-method="compute" aria-pressed="false" aria-controls="method-caption">
-      <img src="assets/method-field.webp" width="1440" height="780" alt="" loading="lazy">
-      <span class="research-label"><b>算</b><span>科学计算</span><i aria-hidden="true"></i></span>
-    </button>
-    <button type="button" class="research-figure" data-method="lab" aria-pressed="false" aria-controls="method-caption">
-      <img src="assets/method-wells.webp" width="1440" height="780" alt="" loading="lazy">
-      <span class="research-label"><b>做</b><span>实验验证</span><i aria-hidden="true"></i></span>
-    </button>
-  </div>
-  <p class="method-result" id="method-caption" aria-live="polite">围绕研究目标，规划任务、调用工具，组织调研、计算与验证。</p>
-</div>
-<div class="method-foot"><p>玻尔科学空间已服务全球<strong>数百万</strong>用户。深势已为<strong>近 200 家</strong>企业提供产品与服务。</p><a href="about/index.html">认识深势</a></div>
-</div></section>
-<section id="capabilities" class="works" aria-labelledby="work-title"><div class="wrap">
-<div class="works-intro"><div><p class="category">产品与能力</p><h2 id="work-title">让科学能力<br>更易获得</h2></div><p>深势以科学智能体为核心，建设开放的 AI 原生科学基础设施，让更多研究团队用得上专业的计算与实验方法，也让真实的科学问题和实验证据指引 AI 模型的改进。</p></div>
-<div class="work-spread"><div class="work-image"><figure class="product-plate" data-detail-plate><img id="work-photo" data-source="https://www.rcsb.org/structure/1MBN" src="assets/v3-product-software.webp" width="1800" height="1350" alt="肌红蛋白的螺旋结构与内部的血红素" loading="lazy"><figcaption><span id="work-legend">肌红蛋白与血红素 · 分子结构图，PDB 1MBN</span></figcaption></figure></div>
-<div class="work-entries">
-<details class="work-entry" id="work-software" data-plate-source="https://www.rcsb.org/structure/1MBN" data-plate-src="assets/v3-product-software.webp" data-plate-alt="肌红蛋白的螺旋结构与内部的血红素" data-plate-caption="肌红蛋白与血红素 · 分子结构图，PDB 1MBN" open><summary><span>软件与智能体</span><i aria-hidden="true"></i></summary><div><h3>面向科研任务的协作空间与专业软件</h3><p>深势将长期积累的科学建模与计算方法做成专业软件。玻尔科学空间是深势面向研究者提供科学服务的统一入口。研究者可以从自己的课题出发，与科学智能体协作，调用不同领域的模型和工具。</p><nav aria-label="软件与智能体"><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔科学空间</a><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite® 药物计算设计平台</a></nav></div></details>
-<details class="work-entry" id="work-infra" data-plate-src="assets/v3-product-infra.webp" data-plate-alt="三维计算网格的空间分区与分离的计算子块" data-plate-caption="并行计算示意 · 计算网格的分区"><summary><span>AI 基础设施</span><i aria-hidden="true"></i></summary><div><h3>用真实的科研任务训练和检验模型</h3><p>深势为科学模型和智能体建设科学原生的训推一体基础设施，将科学数据、专业工具和可验证的科研任务引入模型的开发与评测。一个模型能否复现一项计算，在什么条件下能作出可靠预测，开发团队可以依据科学证据判断，也由此知道下一步该改进什么。</p><nav aria-label="AI 基础设施"><a href="https://trisol.dp.tech/" target="_blank" rel="noopener">Trisol 训推与模型调度平台</a><button type="button" id="data-open" aria-haspopup="dialog">科学数据</button></nav></div></details>
-<details class="work-entry" id="work-lab" data-plate-src="assets/v3-product-lab.webp" data-plate-alt="自主实验室后处理工站的设备设计图" data-plate-caption="有机化学自主实验室 · 后处理工站设计图"><summary><span>自主实验室</span><i aria-hidden="true"></i></summary><div><h3>用新的实验证据检验计算预测</h3><p>已有数据回答不了的问题，需要新的实验。深势正在建设可编程的自主实验室，让研究团队能把实验方案转化为仪器可重复执行的流程，记录每次测量的条件和结果。预测与实测之间的差异，既能帮助科学家修正假设、决定下一轮做什么实验，也为改进模型提供了依据。</p><nav aria-label="自主实验室"><a href="https://www.dp.tech/leap-lab" target="_blank" rel="noopener">了解玻尔·跃迁自主实验室</a></nav></div></details>
-</div></div></div></section>
-<section class="dpv2-block dpv2-solutions" id="solutions" aria-labelledby="dpv2-industry-heading">
+<section class="news-band" aria-labelledby="news-heading">
+ <div class="news-heading"><h2 id="news-heading">深势动态</h2><div class="news-nav"><button type="button" aria-label="上一条动态" data-news-move="-1"><i></i></button><button type="button" aria-label="下一条动态" data-news-move="1"><i></i></button></div></div>
+ <div id="news-track" class="news-track">
+  <a href="https://deltascience.bohrium.com/report" target="_blank" rel="noopener"><small>产品进展</small><strong>DeltaScience 发布，玻尔为真实科研任务评测提供算力与运行环境</strong></a>
+  <a href="https://news.sjtu.edu.cn/jdzh/20260916/225934.html" target="_blank" rel="noopener"><small>科学进展</small><strong>深势参与研发 UniCure，预测肿瘤样本对药物的反应</strong></a>
+  <a href="https://mp.weixin.qq.com/s/CK06J36DUU3iKrV1yhv1_A" target="_blank" rel="noopener"><small>产业实践</small><strong>深势与蚂蚁健康共建可信医学知识体系</strong></a>
+  <a href="https://jxj.beijing.gov.cn/jxdt/tzgg/202609/t20260924_4879912.html" target="_blank" rel="noopener"><small>公司动态</small><strong>深势入选北京市“引领级”企业技术中心</strong></a>
+ </div>
+</section>
+<section class="approach" id="approach" aria-labelledby="approach-title">
  <div class="wrap">
-  <span class="dpv2-rubric">行业解决方案</span>
-  <h2 class="dpv2-industry-heading" id="dpv2-industry-heading">深入研发现场，<br><span>解决具体问题</span></h2>
-  <div class="dpv2-atlas"><div class="dpv2-atlas-image">
-    <figure class="field-plate" data-detail-plate>
- <img src="assets/v3-field-basic.webp" alt="两个点波源发出的圆形波相互叠加，形成交替明暗的干涉条纹。" width="2200" height="1480" loading="lazy" decoding="async">
- <figcaption><span>双波源干涉场 · 同频波叠加示意</span></figcaption>
+ <header class="section-intro"><div class="approach-heading">
+  <p class="eyebrow">深势理念</p>
+  <h2 id="approach-title">AI 科学家</h2>
+  <p class="approach-subtitle">让 AI 学会做研究</p>
+ </div>
+ <div class="intro-copy"><p>深势从用 AI 加速科学计算起步，今天致力于打造 AI 科学家及自主进行科学发现的智能系统。面对文献里还没有答案的问题，我们希望 AI 能与研究者一起提出猜想，找到检验它的办法。</p><p>围绕“读、算、做”等关键科研流程，深势建设开放、平台化的 AI 原生科学基础设施。科学智能体根据研究目标，协助研究者梳理已有发现、选择计算方法，再一起判断哪些猜想值得带到实验台上检验。实验结果与预测不一致时，研究者有了重新审视假设的线索，也能据此发现模型需要改进的地方。</p></div>
+ </header>
+ <figure class="science-method" id="science-method">
+ <figcaption class="sm-caption"><strong><span>围绕同一科学问题，</span><span>科学智能体统筹读、算、做</span></strong><span class="sm-key"><span><svg viewBox="0 0 28 10" aria-hidden="true"><path d="M1 5h23" stroke="#64779a" stroke-dasharray="3 3" fill="none"/><path d="m22 2 4 3-4 3" stroke="#64779a" fill="none"/></svg>调用能力</span><span><svg viewBox="0 0 28 10" aria-hidden="true"><path d="M27 5H2.8m4-3-4 3 4 3" stroke="#304b9d" stroke-width="1.7" fill="none"/></svg>反馈结果</span></span></figcaption>
+ <svg class="sm-definitions" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><linearGradient id="sm-read-fill" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#719cf0"/><stop offset=".46" stop-color="#2a63c3"/><stop offset="1" stop-color="#214b9f"/></linearGradient><linearGradient id="sm-compute-fill" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9b8bda"/><stop offset=".46" stop-color="#7760c4"/><stop offset="1" stop-color="#574699"/></linearGradient><linearGradient id="sm-lab-fill" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#55b6c6"/><stop offset=".46" stop-color="#167f92"/><stop offset="1" stop-color="#12687b"/></linearGradient><linearGradient id="sm-hub-fill" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#637beb"/><stop offset=".46" stop-color="#344cc5"/><stop offset="1" stop-color="#293e9c"/></linearGradient><marker id="sm-read-tip" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.3 6.6 4 1.5 6.7" stroke="#214b9f" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="sm-compute-tip" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.3 6.6 4 1.5 6.7" stroke="#574699" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="sm-lab-tip" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.3 6.6 4 1.5 6.7" stroke="#12687b" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="sm-hub-tip" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.3 6.6 4 1.5 6.7" stroke="#293e9c" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="sm-out-tip" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1.5 1.3 6.6 4 1.5 6.7" stroke="#64779a" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></marker><clipPath id="sm-clip-read"><circle r="36"/></clipPath><clipPath id="sm-clip-compute"><circle r="36"/></clipPath><clipPath id="sm-clip-lab"><circle r="36"/></clipPath><clipPath id="sm-clip-hub"><circle r="47"/></clipPath></defs></svg>
+ <svg class="sm-diagram sm-large" viewBox="-520 -221 1040 425" role="img" aria-labelledby="sm-wide-title sm-wide-desc"><title id="sm-wide-title">科学智能体与读、算、做</title><desc id="sm-wide-desc">科学智能体理解目标、规划步骤，调用文献调研、科学计算和实验验证能力，并根据返回的知识与证据、预测与候选、测量与验证调整下一步。</desc><g fill="none"><circle r="173" stroke="#cbd5eb" stroke-width=".8"/><circle r="184" stroke="#d6dfef" stroke-width=".8"/><circle r="162" stroke="#d4ddf0" stroke-width=".55"/><path d="M0.00 -173.00 L0.00 -181.00 M9.32 -177.76 L9.47 -180.75 M18.61 -177.02 L18.92 -180.01 M27.85 -175.81 L28.31 -178.77 M37.01 -174.11 L37.63 -177.04 M45.55 -170.00 L46.85 -174.83 M55.01 -169.29 L55.93 -172.14 M63.79 -166.18 L64.86 -168.98 M72.40 -162.61 L73.62 -165.35 M80.81 -158.60 L82.17 -161.27 M86.50 -149.82 L90.50 -156.75 M96.95 -149.28 L98.58 -151.80 M104.63 -144.01 L106.39 -146.43 M112.02 -138.33 L113.91 -140.66 M119.11 -132.28 L121.11 -134.51 M124.45 -124.45 L127.99 -127.99 M132.28 -119.11 L134.51 -121.11 M138.33 -112.02 L140.66 -113.91 M144.01 -104.63 L146.43 -106.39 M149.28 -96.95 L151.80 -98.58 M149.82 -86.50 L156.75 -90.50 M158.60 -80.81 L161.27 -82.17 M162.61 -72.40 L165.35 -73.62 M166.18 -63.79 L168.98 -64.86 M169.29 -55.01 L172.14 -55.93 M170.00 -45.55 L174.83 -46.85 M174.11 -37.01 L177.04 -37.63 M175.81 -27.85 L178.77 -28.31 M177.02 -18.61 L180.01 -18.92 M177.76 -9.32 L180.75 -9.47 M173.00 0.00 L181.00 0.00 M177.76 9.32 L180.75 9.47 M177.02 18.61 L180.01 18.92 M175.81 27.85 L178.77 28.31 M174.11 37.01 L177.04 37.63 M170.00 45.55 L174.83 46.85 M169.29 55.01 L172.14 55.93 M166.18 63.79 L168.98 64.86 M162.61 72.40 L165.35 73.62 M158.60 80.81 L161.27 82.17 M149.82 86.50 L156.75 90.50 M149.28 96.95 L151.80 98.58 M144.01 104.63 L146.43 106.39 M138.33 112.02 L140.66 113.91 M132.28 119.11 L134.51 121.11 M124.45 124.45 L127.99 127.99 M119.11 132.28 L121.11 134.51 M112.02 138.33 L113.91 140.66 M104.63 144.01 L106.39 146.43 M96.95 149.28 L98.58 151.80 M86.50 149.82 L90.50 156.75 M80.81 158.60 L82.17 161.27 M72.40 162.61 L73.62 165.35 M63.79 166.18 L64.86 168.98 M55.01 169.29 L55.93 172.14 M45.55 170.00 L46.85 174.83 M37.01 174.11 L37.63 177.04 M27.85 175.81 L28.31 178.77 M18.61 177.02 L18.92 180.01 M9.32 177.76 L9.47 180.75 M0.00 173.00 L0.00 181.00 M-9.32 177.76 L-9.47 180.75 M-18.61 177.02 L-18.92 180.01 M-27.85 175.81 L-28.31 178.77 M-37.01 174.11 L-37.63 177.04 M-45.55 170.00 L-46.85 174.83 M-55.01 169.29 L-55.93 172.14 M-63.79 166.18 L-64.86 168.98 M-72.40 162.61 L-73.62 165.35 M-80.81 158.60 L-82.17 161.27 M-86.50 149.82 L-90.50 156.75 M-96.95 149.28 L-98.58 151.80 M-104.63 144.01 L-106.39 146.43 M-112.02 138.33 L-113.91 140.66 M-119.11 132.28 L-121.11 134.51 M-124.45 124.45 L-127.99 127.99 M-132.28 119.11 L-134.51 121.11 M-138.33 112.02 L-140.66 113.91 M-144.01 104.63 L-146.43 106.39 M-149.28 96.95 L-151.80 98.58 M-149.82 86.50 L-156.75 90.50 M-158.60 80.81 L-161.27 82.17 M-162.61 72.40 L-165.35 73.62 M-166.18 63.79 L-168.98 64.86 M-169.29 55.01 L-172.14 55.93 M-170.00 45.55 L-174.83 46.85 M-174.11 37.01 L-177.04 37.63 M-175.81 27.85 L-178.77 28.31 M-177.02 18.61 L-180.01 18.92 M-177.76 9.32 L-180.75 9.47 M-173.00 0.00 L-181.00 0.00 M-177.76 -9.32 L-180.75 -9.47 M-177.02 -18.61 L-180.01 -18.92 M-175.81 -27.85 L-178.77 -28.31 M-174.11 -37.01 L-177.04 -37.63 M-170.00 -45.55 L-174.83 -46.85 M-169.29 -55.01 L-172.14 -55.93 M-166.18 -63.79 L-168.98 -64.86 M-162.61 -72.40 L-165.35 -73.62 M-158.60 -80.81 L-161.27 -82.17 M-149.82 -86.50 L-156.75 -90.50 M-149.28 -96.95 L-151.80 -98.58 M-144.01 -104.63 L-146.43 -106.39 M-138.33 -112.02 L-140.66 -113.91 M-132.28 -119.11 L-134.51 -121.11 M-124.45 -124.45 L-127.99 -127.99 M-119.11 -132.28 L-121.11 -134.51 M-112.02 -138.33 L-113.91 -140.66 M-104.63 -144.01 L-106.39 -146.43 M-96.95 -149.28 L-98.58 -151.80 M-86.50 -149.82 L-90.50 -156.75 M-80.81 -158.60 L-82.17 -161.27 M-72.40 -162.61 L-73.62 -165.35 M-63.79 -166.18 L-64.86 -168.98 M-55.01 -169.29 L-55.93 -172.14 M-45.55 -170.00 L-46.85 -174.83 M-37.01 -174.11 L-37.63 -177.04 M-27.85 -175.81 L-28.31 -178.77 M-18.61 -177.02 L-18.92 -180.01 M-9.32 -177.76 L-9.47 -180.75" stroke="#b4c3df" stroke-width=".8"/></g><g fill="none" transform="rotate(-90)"><path d="M59 4 H126" stroke="#7382a4" opacity=".87" stroke-dasharray="3 4" stroke-width="1.25" marker-end="url(#sm-out-tip)"/><path d="M126 -4 H59" stroke="#214b9f" stroke-width="1.9" marker-end="url(#sm-read-tip)"/></g><g fill="none" transform="rotate(150)"><path d="M59 4 H126" stroke="#7382a4" opacity=".87" stroke-dasharray="3 4" stroke-width="1.25" marker-end="url(#sm-out-tip)"/><path d="M126 -4 H59" stroke="#574699" stroke-width="1.9" marker-end="url(#sm-compute-tip)"/></g><g fill="none" transform="rotate(30)"><path d="M59 4 H126" stroke="#7382a4" opacity=".87" stroke-dasharray="3 4" stroke-width="1.25" marker-end="url(#sm-out-tip)"/><path d="M126 -4 H59" stroke="#12687b" stroke-width="1.9" marker-end="url(#sm-lab-tip)"/></g><g transform="translate(0 -173)"><circle r="40" fill="#f6f8ff" stroke="#214b9f" stroke-opacity=".25" stroke-width=".8"/><circle r="36" fill="url(#sm-read-fill)" stroke="#214b9f" stroke-width=".8"/><g clip-path="url(#sm-clip-read)" fill="none" stroke="#d3e3ff" stroke-opacity=".25" stroke-width=".54" transform="rotate(-24)"><path d="M-50.4 -16.2 Q-5.0 -56.2 48.6 -24.5"/><path d="M-50.4 -12.9 Q-5.0 -52.8 48.6 -21.2"/><path d="M-50.4 -9.6 Q-5.0 -49.5 48.6 -17.9"/><path d="M-50.4 -6.3 Q-5.0 -46.2 48.6 -14.5"/><path d="M-50.4 -3.0 Q-5.0 -42.9 48.6 -11.2"/><path d="M-50.4 0.4 Q-5.0 -39.6 48.6 -7.9"/><path d="M-50.4 3.7 Q-5.0 -36.3 48.6 -4.6"/><path d="M-50.4 7.0 Q-5.0 -33.0 48.6 -1.3"/><path d="M-50.4 10.3 Q-5.0 -29.7 48.6 2.0"/></g><circle r="33" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".6"/><text y="12" class="sm-glyph">读</text></g><g transform="translate(-150 86.5)"><circle r="40" fill="#f6f8ff" stroke="#574699" stroke-opacity=".25" stroke-width=".8"/><circle r="36" fill="url(#sm-compute-fill)" stroke="#574699" stroke-width=".8"/><g clip-path="url(#sm-clip-compute)" fill="none" stroke="#d3e3ff" stroke-opacity=".25" stroke-width=".54" transform="rotate(-24)"><path d="M-50.4 -16.2 Q-5.0 -56.2 48.6 -24.5"/><path d="M-50.4 -12.9 Q-5.0 -52.8 48.6 -21.2"/><path d="M-50.4 -9.6 Q-5.0 -49.5 48.6 -17.9"/><path d="M-50.4 -6.3 Q-5.0 -46.2 48.6 -14.5"/><path d="M-50.4 -3.0 Q-5.0 -42.9 48.6 -11.2"/><path d="M-50.4 0.4 Q-5.0 -39.6 48.6 -7.9"/><path d="M-50.4 3.7 Q-5.0 -36.3 48.6 -4.6"/><path d="M-50.4 7.0 Q-5.0 -33.0 48.6 -1.3"/><path d="M-50.4 10.3 Q-5.0 -29.7 48.6 2.0"/></g><circle r="33" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".6"/><text y="12" class="sm-glyph">算</text></g><g transform="translate(150 86.5)"><circle r="40" fill="#f6f8ff" stroke="#12687b" stroke-opacity=".25" stroke-width=".8"/><circle r="36" fill="url(#sm-lab-fill)" stroke="#12687b" stroke-width=".8"/><g clip-path="url(#sm-clip-lab)" fill="none" stroke="#d3e3ff" stroke-opacity=".25" stroke-width=".54" transform="rotate(-24)"><path d="M-50.4 -16.2 Q-5.0 -56.2 48.6 -24.5"/><path d="M-50.4 -12.9 Q-5.0 -52.8 48.6 -21.2"/><path d="M-50.4 -9.6 Q-5.0 -49.5 48.6 -17.9"/><path d="M-50.4 -6.3 Q-5.0 -46.2 48.6 -14.5"/><path d="M-50.4 -3.0 Q-5.0 -42.9 48.6 -11.2"/><path d="M-50.4 0.4 Q-5.0 -39.6 48.6 -7.9"/><path d="M-50.4 3.7 Q-5.0 -36.3 48.6 -4.6"/><path d="M-50.4 7.0 Q-5.0 -33.0 48.6 -1.3"/><path d="M-50.4 10.3 Q-5.0 -29.7 48.6 2.0"/></g><circle r="33" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".6"/><text y="12" class="sm-glyph">做</text></g><g transform="translate(0 0)"><circle r="57" fill="none" stroke="#8696d5" stroke-opacity=".49" stroke-width=".8"/><circle r="51" fill="#f6f8ff" stroke="#293e9c" stroke-opacity=".25" stroke-width=".8"/><circle r="47" fill="url(#sm-hub-fill)" stroke="#293e9c" stroke-width=".8"/><g clip-path="url(#sm-clip-hub)" fill="none" stroke="#d3e3ff" stroke-opacity=".25" stroke-width=".54" transform="rotate(-24)"><path d="M-65.8 -21.1 Q-6.6 -73.3 63.5 -32.0"/><path d="M-65.8 -16.8 Q-6.6 -69.0 63.5 -27.6"/><path d="M-65.8 -12.5 Q-6.6 -64.7 63.5 -23.3"/><path d="M-65.8 -8.2 Q-6.6 -60.3 63.5 -19.0"/><path d="M-65.8 -3.9 Q-6.6 -56.0 63.5 -14.7"/><path d="M-65.8 0.5 Q-6.6 -51.7 63.5 -10.3"/><path d="M-65.8 4.8 Q-6.6 -47.4 63.5 -6.0"/><path d="M-65.8 9.1 Q-6.6 -43.1 63.5 -1.7"/><path d="M-65.8 13.4 Q-6.6 -38.7 63.5 2.6"/></g><circle r="44" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".6"/><text y="15" class="sm-glyph sm-hub-glyph">智</text></g><text class="sm-main-label" y="80">科学智能体</text><text class="sm-hub-note" y="108">理解目标 · 规划步骤</text><text class="sm-hub-note" y="127">调用工具 · 检查与调整</text><text class="sm-result sm-read-text" x="-14" y="-89" text-anchor="end">知识与证据</text><text class="sm-result sm-compute-text" x="-94" y="27" text-anchor="end">预测与候选</text><text class="sm-result sm-lab-text" x="94" y="27">测量与验证</text><g transform="translate(58 -175)" text-anchor="start"><text class="sm-callout-name sm-read-text">文献调研</text><text class="sm-callout-note" y="24">检索并提炼文献、专利和已有成果</text></g><g transform="translate(-210 84)" text-anchor="end"><text class="sm-callout-name sm-compute-text">科学计算</text><text class="sm-callout-note" y="24">借助模型与算法，开展分析、预测与设计</text></g><g transform="translate(210 84)" text-anchor="start"><text class="sm-callout-name sm-lab-text">实验验证</text><text class="sm-callout-note" y="24">执行实验、采集数据，检验预测</text></g></svg>
+ <svg class="sm-diagram sm-small" viewBox="-205 -221 410 415" role="img" aria-labelledby="sm-small-title sm-small-desc"><title id="sm-small-title">科学智能体与读、算、做</title><desc id="sm-small-desc">科学智能体理解目标、规划步骤，调用文献调研、科学计算和实验验证能力，并根据返回的知识与证据、预测与候选、测量与验证调整下一步。</desc><g fill="none"><circle r="173" stroke="#cbd5eb" stroke-width=".8"/><circle r="184" stroke="#d6dfef" stroke-width=".8"/><circle r="162" stroke="#d4ddf0" stroke-width=".55"/><path d="M0.00 -173.00 L0.00 -181.00 M9.32 -177.76 L9.47 -180.75 M18.61 -177.02 L18.92 -180.01 M27.85 -175.81 L28.31 -178.77 M37.01 -174.11 L37.63 -177.04 M45.55 -170.00 L46.85 -174.83 M55.01 -169.29 L55.93 -172.14 M63.79 -166.18 L64.86 -168.98 M72.40 -162.61 L73.62 -165.35 M80.81 -158.60 L82.17 -161.27 M86.50 -149.82 L90.50 -156.75 M96.95 -149.28 L98.58 -151.80 M104.63 -144.01 L106.39 -146.43 M112.02 -138.33 L113.91 -140.66 M119.11 -132.28 L121.11 -134.51 M124.45 -124.45 L127.99 -127.99 M132.28 -119.11 L134.51 -121.11 M138.33 -112.02 L140.66 -113.91 M144.01 -104.63 L146.43 -106.39 M149.28 -96.95 L151.80 -98.58 M149.82 -86.50 L156.75 -90.50 M158.60 -80.81 L161.27 -82.17 M162.61 -72.40 L165.35 -73.62 M166.18 -63.79 L168.98 -64.86 M169.29 -55.01 L172.14 -55.93 M170.00 -45.55 L174.83 -46.85 M174.11 -37.01 L177.04 -37.63 M175.81 -27.85 L178.77 -28.31 M177.02 -18.61 L180.01 -18.92 M177.76 -9.32 L180.75 -9.47 M173.00 0.00 L181.00 0.00 M177.76 9.32 L180.75 9.47 M177.02 18.61 L180.01 18.92 M175.81 27.85 L178.77 28.31 M174.11 37.01 L177.04 37.63 M170.00 45.55 L174.83 46.85 M169.29 55.01 L172.14 55.93 M166.18 63.79 L168.98 64.86 M162.61 72.40 L165.35 73.62 M158.60 80.81 L161.27 82.17 M149.82 86.50 L156.75 90.50 M149.28 96.95 L151.80 98.58 M144.01 104.63 L146.43 106.39 M138.33 112.02 L140.66 113.91 M132.28 119.11 L134.51 121.11 M124.45 124.45 L127.99 127.99 M119.11 132.28 L121.11 134.51 M112.02 138.33 L113.91 140.66 M104.63 144.01 L106.39 146.43 M96.95 149.28 L98.58 151.80 M86.50 149.82 L90.50 156.75 M80.81 158.60 L82.17 161.27 M72.40 162.61 L73.62 165.35 M63.79 166.18 L64.86 168.98 M55.01 169.29 L55.93 172.14 M45.55 170.00 L46.85 174.83 M37.01 174.11 L37.63 177.04 M27.85 175.81 L28.31 178.77 M18.61 177.02 L18.92 180.01 M9.32 177.76 L9.47 180.75 M0.00 173.00 L0.00 181.00 M-9.32 177.76 L-9.47 180.75 M-18.61 177.02 L-18.92 180.01 M-27.85 175.81 L-28.31 178.77 M-37.01 174.11 L-37.63 177.04 M-45.55 170.00 L-46.85 174.83 M-55.01 169.29 L-55.93 172.14 M-63.79 166.18 L-64.86 168.98 M-72.40 162.61 L-73.62 165.35 M-80.81 158.60 L-82.17 161.27 M-86.50 149.82 L-90.50 156.75 M-96.95 149.28 L-98.58 151.80 M-104.63 144.01 L-106.39 146.43 M-112.02 138.33 L-113.91 140.66 M-119.11 132.28 L-121.11 134.51 M-124.45 124.45 L-127.99 127.99 M-132.28 119.11 L-134.51 121.11 M-138.33 112.02 L-140.66 113.91 M-144.01 104.63 L-146.43 106.39 M-149.28 96.95 L-151.80 98.58 M-149.82 86.50 L-156.75 90.50 M-158.60 80.81 L-161.27 82.17 M-162.61 72.40 L-165.35 73.62 M-166.18 63.79 L-168.98 64.86 M-169.29 55.01 L-172.14 55.93 M-170.00 45.55 L-174.83 46.85 M-174.11 37.01 L-177.04 37.63 M-175.81 27.85 L-178.77 28.31 M-177.02 18.61 L-180.01 18.92 M-177.76 9.32 L-180.75 9.47 M-173.00 0.00 L-181.00 0.00 M-177.76 -9.32 L-180.75 -9.47 M-177.02 -18.61 L-180.01 -18.92 M-175.81 -27.85 L-178.77 -28.31 M-174.11 -37.01 L-177.04 -37.63 M-170.00 -45.55 L-174.83 -46.85 M-169.29 -55.01 L-172.14 -55.93 M-166.18 -63.79 L-168.98 -64.86 M-162.61 -72.40 L-165.35 -73.62 M-158.60 -80.81 L-161.27 -82.17 M-149.82 -86.50 L-156.75 -90.50 M-149.28 -96.95 L-151.80 -98.58 M-144.01 -104.63 L-146.43 -106.39 M-138.33 -112.02 L-140.66 -113.91 M-132.28 -119.11 L-134.51 -121.11 M-124.45 -124.45 L-127.99 -127.99 M-119.11 -132.28 L-121.11 -134.51 M-112.02 -138.33 L-113.91 -140.66 M-104.63 -144.01 L-106.39 -146.43 M-96.95 -149.28 L-98.58 -151.80 M-86.50 -149.82 L-90.50 -156.75 M-80.81 -158.60 L-82.17 -161.27 M-72.40 -162.61 L-73.62 -165.35 M-63.79 -166.18 L-64.86 -168.98 M-55.01 -169.29 L-55.93 -172.14 M-45.55 -170.00 L-46.85 -174.83 M-37.01 -174.11 L-37.63 -177.04 M-27.85 -175.81 L-28.31 -178.77 M-18.61 -177.02 L-18.92 -180.01 M-9.32 -177.76 L-9.47 -180.75" stroke="#b4c3df" stroke-width=".8"/></g><g fill="none" transform="rotate(-90)"><path d="M59 4 H126" stroke="#7382a4" opacity=".87" stroke-dasharray="3 4" stroke-width="1.25" marker-end="url(#sm-out-tip)"/><path d="M126 -4 H59" stroke="#214b9f" stroke-width="1.9" marker-end="url(#sm-read-tip)"/></g><g fill="none" transform="rotate(150)"><path d="M59 4 H126" stroke="#7382a4" opacity=".87" stroke-dasharray="3 4" stroke-width="1.25" marker-end="url(#sm-out-tip)"/><path d="M126 -4 H59" stroke="#574699" stroke-width="1.9" marker-end="url(#sm-compute-tip)"/></g><g fill="none" transform="rotate(30)"><path d="M59 4 H126" stroke="#7382a4" opacity=".87" stroke-dasharray="3 4" stroke-width="1.25" marker-end="url(#sm-out-tip)"/><path d="M126 -4 H59" stroke="#12687b" stroke-width="1.9" marker-end="url(#sm-lab-tip)"/></g><g transform="translate(0 -173)"><circle r="40" fill="#f6f8ff" stroke="#214b9f" stroke-opacity=".25" stroke-width=".8"/><circle r="36" fill="url(#sm-read-fill)" stroke="#214b9f" stroke-width=".8"/><g clip-path="url(#sm-clip-read)" fill="none" stroke="#d3e3ff" stroke-opacity=".25" stroke-width=".54" transform="rotate(-24)"><path d="M-50.4 -16.2 Q-5.0 -56.2 48.6 -24.5"/><path d="M-50.4 -12.9 Q-5.0 -52.8 48.6 -21.2"/><path d="M-50.4 -9.6 Q-5.0 -49.5 48.6 -17.9"/><path d="M-50.4 -6.3 Q-5.0 -46.2 48.6 -14.5"/><path d="M-50.4 -3.0 Q-5.0 -42.9 48.6 -11.2"/><path d="M-50.4 0.4 Q-5.0 -39.6 48.6 -7.9"/><path d="M-50.4 3.7 Q-5.0 -36.3 48.6 -4.6"/><path d="M-50.4 7.0 Q-5.0 -33.0 48.6 -1.3"/><path d="M-50.4 10.3 Q-5.0 -29.7 48.6 2.0"/></g><circle r="33" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".6"/><text y="12" class="sm-glyph">读</text></g><g transform="translate(-150 86.5)"><circle r="40" fill="#f6f8ff" stroke="#574699" stroke-opacity=".25" stroke-width=".8"/><circle r="36" fill="url(#sm-compute-fill)" stroke="#574699" stroke-width=".8"/><g clip-path="url(#sm-clip-compute)" fill="none" stroke="#d3e3ff" stroke-opacity=".25" stroke-width=".54" transform="rotate(-24)"><path d="M-50.4 -16.2 Q-5.0 -56.2 48.6 -24.5"/><path d="M-50.4 -12.9 Q-5.0 -52.8 48.6 -21.2"/><path d="M-50.4 -9.6 Q-5.0 -49.5 48.6 -17.9"/><path d="M-50.4 -6.3 Q-5.0 -46.2 48.6 -14.5"/><path d="M-50.4 -3.0 Q-5.0 -42.9 48.6 -11.2"/><path d="M-50.4 0.4 Q-5.0 -39.6 48.6 -7.9"/><path d="M-50.4 3.7 Q-5.0 -36.3 48.6 -4.6"/><path d="M-50.4 7.0 Q-5.0 -33.0 48.6 -1.3"/><path d="M-50.4 10.3 Q-5.0 -29.7 48.6 2.0"/></g><circle r="33" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".6"/><text y="12" class="sm-glyph">算</text></g><g transform="translate(150 86.5)"><circle r="40" fill="#f6f8ff" stroke="#12687b" stroke-opacity=".25" stroke-width=".8"/><circle r="36" fill="url(#sm-lab-fill)" stroke="#12687b" stroke-width=".8"/><g clip-path="url(#sm-clip-lab)" fill="none" stroke="#d3e3ff" stroke-opacity=".25" stroke-width=".54" transform="rotate(-24)"><path d="M-50.4 -16.2 Q-5.0 -56.2 48.6 -24.5"/><path d="M-50.4 -12.9 Q-5.0 -52.8 48.6 -21.2"/><path d="M-50.4 -9.6 Q-5.0 -49.5 48.6 -17.9"/><path d="M-50.4 -6.3 Q-5.0 -46.2 48.6 -14.5"/><path d="M-50.4 -3.0 Q-5.0 -42.9 48.6 -11.2"/><path d="M-50.4 0.4 Q-5.0 -39.6 48.6 -7.9"/><path d="M-50.4 3.7 Q-5.0 -36.3 48.6 -4.6"/><path d="M-50.4 7.0 Q-5.0 -33.0 48.6 -1.3"/><path d="M-50.4 10.3 Q-5.0 -29.7 48.6 2.0"/></g><circle r="33" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".6"/><text y="12" class="sm-glyph">做</text></g><g transform="translate(0 0)"><circle r="57" fill="none" stroke="#8696d5" stroke-opacity=".49" stroke-width=".8"/><circle r="51" fill="#f6f8ff" stroke="#293e9c" stroke-opacity=".25" stroke-width=".8"/><circle r="47" fill="url(#sm-hub-fill)" stroke="#293e9c" stroke-width=".8"/><g clip-path="url(#sm-clip-hub)" fill="none" stroke="#d3e3ff" stroke-opacity=".25" stroke-width=".54" transform="rotate(-24)"><path d="M-65.8 -21.1 Q-6.6 -73.3 63.5 -32.0"/><path d="M-65.8 -16.8 Q-6.6 -69.0 63.5 -27.6"/><path d="M-65.8 -12.5 Q-6.6 -64.7 63.5 -23.3"/><path d="M-65.8 -8.2 Q-6.6 -60.3 63.5 -19.0"/><path d="M-65.8 -3.9 Q-6.6 -56.0 63.5 -14.7"/><path d="M-65.8 0.5 Q-6.6 -51.7 63.5 -10.3"/><path d="M-65.8 4.8 Q-6.6 -47.4 63.5 -6.0"/><path d="M-65.8 9.1 Q-6.6 -43.1 63.5 -1.7"/><path d="M-65.8 13.4 Q-6.6 -38.7 63.5 2.6"/></g><circle r="44" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width=".6"/><text y="15" class="sm-glyph sm-hub-glyph">智</text></g><text class="sm-main-label" y="80">科学智能体</text><text class="sm-hub-note" y="108">理解目标 · 规划步骤</text><text class="sm-hub-note" y="127">调用工具 · 检查与调整</text><text class="sm-result sm-read-text" x="-14" y="-89" text-anchor="end">知识与证据</text><text class="sm-result sm-compute-text" x="-94" y="27" text-anchor="end">预测与候选</text><text class="sm-result sm-lab-text" x="94" y="27">测量与验证</text></svg>
+ <dl class="sm-method-notes"><div><dt>文献调研</dt><dd>检索并提炼文献、专利和已有成果</dd></div><div><dt>科学计算</dt><dd>借助模型与算法，开展分析、预测与设计</dd></div><div><dt>实验验证</dt><dd>执行实验、采集数据，检验预测</dd></div></dl>
 </figure>
-    <p>不同研究领域有各自的研究对象和验证标准。深势与科研机构和企业研发团队合作，将科学模型、专业工具和实验方法用于具体的研发任务。</p>
-  </div><div class="dpv2-fields"><details class="dpv2-field" name="research-fields" id="ls-basic" open><summary><span>基础科研</span><i class="dpv2-mark" aria-hidden="true"></i></summary><div><p>为教育机构提供知识调研、科学计算和数据分析工具，支持研究者复现已有结果、检验新的科学假设。</p><a class="dpv2-link" href="about/index.html#contact">咨询基础科研解决方案</a></div></details><details class="dpv2-field" name="research-fields" id="ls-life"><summary><span>生命科学</span><i class="dpv2-mark" aria-hidden="true"></i></summary><div><p>面向药物研发、生物技术与合成生物学，结合结构建模和实验验证，支持靶点研究、分子设计与候选筛选。</p><a class="dpv2-link" href="about/index.html#contact">咨询生命科学解决方案</a></div></details><details class="dpv2-field" name="research-fields" id="ls-matter"><summary><span>物质科学</span><i class="dpv2-mark" aria-hidden="true"></i></summary><div><p>用多尺度模拟研究材料结构与性能的关系，结合计算设计和实验测试，开展电池材料、化学品和日化配方研发。</p><a class="dpv2-link" href="about/index.html#contact">咨询物质科学解决方案</a></div></details><details class="dpv2-field" name="research-fields" id="ls-model"><summary><span>人工智能</span><i class="dpv2-mark" aria-hidden="true"></i></summary><div><p>为模型研发团队提供科学数据、运行环境和科研任务评测。通过核验模型提交的计算结果，定位能力短板，检验不同版本的改进效果。</p><a class="dpv2-link" href="about/index.html#contact">咨询人工智能解决方案</a></div></details></div></div>
-  <div class="dpv2-partners"><div class="dpv2-work"><h3>与深势合作</h3><div class="dpv2-method"><h4><small>FDE</small>智能研发共建</h4><p>深势与企业研发团队共同梳理核心研发流程，将科学智能体与企业已有的数据、知识和工具结合，建设适合自身业务的智能研发系统。</p></div><div class="dpv2-method"><h4><small>CRO</small>分子与材料发现</h4><p>根据客户的研发目标，深势按需开展计算设计、分子合成或材料制备，以及实验测试。研发团队依据验证结果筛选和优化候选方案。</p></div><a class="dpv2-link" href="about/index.html#contact">咨询合作方案</a></div>
-  <div class="dpv2-clients"><h3>合作案例</h3><details class="dpv2-case" name="research-cases" id="ls-case-unilever"><summary><span>联合利华</span><small>从分子尺度研究织物柔顺机理</small><i class="dpv2-mark" aria-hidden="true"></i></summary><div><p>同一种柔顺剂在不同织物上为何表现不同？联合利华与深势科技通过分子模拟，研究柔顺剂在纤维表面的吸附及其对摩擦的影响，为解释织物手感差异提供微观依据。</p><a class="dpv2-link" href="https://mp.weixin.qq.com/s/9ZOodPaPZL9Yyuil1AiQMA" target="_blank" rel="noopener">阅读联合利华案例</a></div></details><details class="dpv2-case" name="research-cases" id="ls-case-baiyao"><summary><span>云南白药</span><small>探索 AI 辅助创新药研发</small><i class="dpv2-mark" aria-hidden="true"></i></summary><div><p>云南白药已使用深势科技的 Hermite® 药物计算设计平台。双方围绕小分子创新药、生物药与核素药物等方向探索合作，研究计算方法在候选分子发现中的应用。</p><a class="dpv2-link" href="https://www.xinhuanet.com/tech/20240418/7d410e91646444bd90d54ea0ca7eb973/c.html" target="_blank" rel="noopener">了解云南白药合作</a></div></details><details class="dpv2-case" name="research-cases" id="ls-case-ant"><summary><span>蚂蚁健康</span><small>共建可信医学知识体系</small><i class="dpv2-mark" aria-hidden="true"></i></summary><div><p>深势科技为蚂蚁健康提供经过结构化处理、可追溯的医学数据。双方首期合作成果已应用于蚂蚁阿福医生版，支持医生检索医学知识、查阅科研依据。</p><a class="dpv2-link" href="https://mp.weixin.qq.com/s/CK06J36DUU3iKrV1yhv1_A" target="_blank" rel="noopener">阅读蚂蚁健康案例</a></div></details><button class="dpv2-link" type="button" id="cases-open" aria-haspopup="dialog">阅读更多案例</button></div></div>
+ <div class="reach"><div class="reach-space"><h3>玻尔·科学空间</h3><div class="reach-group"><p><strong><small>近</small>500<small>万</small></strong><span>用户</span></p><p><strong><small>超过</small>1000<small>所</small></strong><span>全球高校与科研机构</span></p><p><strong><small>近</small>七成</strong><span>国内“双一流”高校</span></p></div></div><div class="reach-dp"><h3>深势科技</h3><p><strong><small>近</small>200<small>家</small></strong><span>已服务企业</span></p></div></div>
+ <div class="outro"><a class="text-link" href="./about/">认识深势</a></div>
  </div>
 </section>
-<section class="dpv2-block dpv2-research" id="research" aria-labelledby="dpv2-research-heading">
- <div class="wrap">
-  <span class="dpv2-rubric">技术优势</span>
-  <div class="dpv2-research-head"><h2 id="dpv2-research-heading">从原创科学方法，<br>到科研与产业实践</h2><p>深势从分子动力学模拟起步，将物理建模、科学计算与机器学习相结合，研究原子和分子的结构、性质与相互作用，并将原创方法用于科研软件和产业研发。</p></div>
-  <div class="dpv2-exhibits">
-   <nav class="dpv2-record-picker" aria-label="研究成果索引"><a href="#record-atom">原子模拟</a><a href="#record-molecule">分子表征</a><a href="#record-tasks">科研评测</a></nav>
-   <article class="dpv2-record" id="record-atom"><div class="dpv2-record-copy"><div class="dpv2-measure" aria-hidden="true">10<sup>8</sup></div><p class="dpv2-record-meta">2020 年戈登·贝尔奖</p><h3>在计算机上模拟上亿个原子的运动</h3><p>深势联合创始团队成员与合作者采用深度势能方法，在 Summit 超级计算机上完成上亿个原子的分子动力学模拟，同时保持第一性原理计算的精度。这项研究获得 2020 年戈登·贝尔奖。</p><a class="dpv2-link" href="https://arxiv.org/abs/2005.00223" target="_blank" rel="noopener">阅读分子动力学论文</a></div><figure><img src="assets/plate-crystal.webp" alt="" loading="lazy" width="1200" height="850"><figcaption>晶格结构示意</figcaption></figure></article><article class="dpv2-record" id="record-molecule"><div class="dpv2-record-copy"><div class="dpv2-measure" aria-hidden="true">3<i>D</i></div><p class="dpv2-record-meta">三维分子表征</p><h3>Uni-Mol｜预测小分子与蛋白质的结合姿态</h3><p>Uni-Mol 从小分子与蛋白质结合口袋的三维结构中学习，预测两者结合时的空间姿态。研究团队用已知复合物结构检验预测结果，并开放了模型与代码。</p><a class="dpv2-link" href="https://github.com/deepmodeling/Uni-Mol" target="_blank" rel="noopener">查看 Uni-Mol 研究与代码</a></div><figure><img src="assets/plate-molecule.webp" alt="" loading="lazy" width="1200" height="850"><figcaption>分子空间结构示意</figcaption></figure></article><article class="dpv2-record" id="record-tasks"><div class="dpv2-record-copy"><div class="dpv2-measure" aria-hidden="true">100</div><p class="dpv2-record-meta">八组模型与执行框架</p><h3>用 100 道科研任务检验模型的表现</h3><p>在针对 Kimi K3.1 Pro 等模型的科研实测中，深势以 100 道科研任务，在统一时限下比较八组模型与执行框架的表现。研究团队逐题核验提交的数据与计算结果，识别任务完成情况，定位出错的环节。</p><a class="dpv2-link" href="https://bydrug.pharmcube.com/news/detail/023484024623af3dc69c7994bcb121da" target="_blank" rel="noopener">查看科研评测实例</a></div><figure><div class="dpv2-task-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>本次评测的 100 道科研任务</figcaption></figure></article>
+<section class="capabilities" id="capabilities" aria-labelledby="cap-title"><div class="wrap">
+ <header class="section-intro"><div><p class="eyebrow">产品与能力</p><h2 id="cap-title">让科学能力<br>更易获得</h2></div>
+ <p class="cap-intro">深势建设开放、平台化的 AI 原生科学基础设施，让研究者在日常工作中用得上专业的计算方法，也能把预测带到实验台上验证。对开发 AI 的团队，同样的科研问题提供了衡量和改进模型能力的依据。</p></header>
+ <nav class="cap-nav" aria-label="选择产品与能力"><a href="#cap-software" id="tab-software" aria-label="了解软件与智能体">软件与智能体</a><a href="#cap-infra" id="tab-infra" aria-label="了解 AI 基础设施">AI 基础设施</a><a href="#cap-lab" id="tab-lab">自主实验室</a></nav>
+ <article class="cap-panel" id="cap-software"><figure class="plate-main plate-software bohrium-ui"><a class="plate-cover" data-plate-link data-title="玻尔·科学空间 · BioMaster 单细胞分析" data-alt="玻尔·科学空间的 BioMaster 界面，中央显示彩色单细胞 RNA 速度流线图，两侧是任务记录和结果文件" href="assets/home-1130/bohrium-science-space.webp" aria-label="查看大图，玻尔·科学空间 · BioMaster 单细胞分析"><img src="assets/home-1130/bohrium-science-space.webp" alt="玻尔·科学空间的 BioMaster 界面，中央显示彩色单细胞 RNA 速度流线图，两侧是任务记录和结果文件" width="1680" height="1046" loading="lazy" decoding="async"><span class="plate-lens" aria-hidden="true"></span></a><figcaption><span>玻尔·科学空间 · BioMaster 单细胞分析</span><a class="plate-alternate" data-plate-link data-title="玻尔·科学空间 · MatMaster 材料计算" data-alt="玻尔·科学空间中并排显示 MatMaster 计算任务、分子结构视图和项目文件" href="assets/home-1130/bohrium-matmaster.webp" aria-label="查看大图，MatMaster 材料计算界面">查看材料计算界面</a></figcaption></figure><div class="cap-inner"><h3>让研究者用上专业方法</h3><p>玻尔·科学空间为科研人员配备 AI 科学助手。研究者可以围绕同一个课题查文献、做分析、运行计算、整理成果。深势也将长期积累的科学建模方法做成专业软件，例如面向药物研发的 Hermite® 药物计算设计平台。</p><div class="cap-actions"><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔科学空间</a><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite® 药物计算设计平台</a></div></div></article>
+ <article class="cap-panel" id="cap-infra"><figure class="plate-main plate-infra"><a class="plate-cover" data-plate-link data-title="并行计算 · 网格分区示意" data-alt="三维计算网格的分区与分离的计算子块" href="assets/v3-product-infra.webp" aria-label="查看大图，并行计算 · 网格分区示意"><img src="assets/v3-product-infra.webp" alt="三维计算网格的分区与分离的计算子块" width="1800" height="1350" loading="lazy" decoding="async"><span class="plate-lens" aria-hidden="true"></span></a><figcaption><span>并行计算 · 网格分区示意</span></figcaption></figure><div class="cap-inner"><h3>用科研任务检验和改进模型</h3><p>一个模型能否复现计算结果，在哪些环节容易出错？深势建设科学原生、训推一体的 AI 基础设施。模型厂商可以用科学评测基准定位短板，选取相应的科学数据开展训练，再在相同条件下复测，判断模型究竟改进了什么。</p><div class="cap-actions"><a href="https://trisol.dp.tech/" target="_blank" rel="noopener">Trisol 训推与模型调度平台</a><button type="button" data-open="data">科学数据</button></div></div></article>
+ <article class="cap-panel" id="cap-lab"><figure class="plate-main plate-lab"><a class="plate-cover" data-plate-link data-title="有机化学自主实验室 · 后处理工站设计图" data-alt="后处理工站的设备结构与操作位置" href="assets/v3-product-lab.webp" aria-label="查看大图，有机化学自主实验室 · 后处理工站设计图"><img src="assets/v3-product-lab.webp" alt="后处理工站的设备结构与操作位置" width="1800" height="1350" loading="lazy" decoding="async"><span class="plate-lens" aria-hidden="true"></span></a><figcaption><span>有机化学自主实验室 · 后处理工站设计图</span><a class="plate-alternate" data-plate-link data-title="实验室现场" data-alt="实验室现场" href="assets/home-1130/lab.webp" aria-label="查看大图，实验室现场">实验室现场</a></figcaption></figure><div class="cap-inner"><h3>让计算预测接受实验检验</h3><p>玻尔·跃迁实验室基于 Uni-Lab OS 实验室操作系统，将智能体与自动化实验装置连接起来。研究团队可以把实验方案编排成仪器可执行的流程，记录实验条件和测量结果，再依据预测与实测的差异调整下一轮实验。</p><div class="cap-actions"><a href="https://www.dp.tech/leap-lab" target="_blank" rel="noopener">了解玻尔·跃迁自主实验室</a></div></div></article>
+ </div></section>
+<section class="lw-section lw-solutions" id="solutions" aria-labelledby="lw-solutions-title">
+  <div class="lw-wrap lw-section-head">
+    <div>
+      <p class="lw-kicker">行业解决方案</p>
+      <h2 id="lw-solutions-title">深入研发现场，<br>解决具体问题</h2>
+    </div>
   </div>
-  <div class="dpv2-engine"><div><small>深势·宇知</small><h3>科学发现智能引擎</h3></div><p>深势·宇知汇集原子、分子等方向的科学模型、算法与工具，为科学智能体、科研软件和行业解决方案提供技术支撑。</p><div class="dpv2-engine-links"><a class="dpv2-link" href="https://www.dp.tech/knowledge" target="_blank" rel="noopener">了解深势·宇知</a><a class="dpv2-link" href="https://www.dp.tech/paper" target="_blank" rel="noopener">浏览科学成果与进展</a></div></div>
- </div>
+  <div class="lw-wrap lw-fields">
+    <figure class="lw-field-plate">
+      <a class="plate-cover" data-plate-link data-title="双波源干涉场 · 同频波叠加示意" data-alt="两个点波源发出的圆形波相互叠加，形成交替明暗的干涉条纹。" href="assets/v3-field-basic.webp" aria-label="查看大图，双波源干涉场 · 同频波叠加示意"><img id="lw-field-img" src="assets/v3-field-basic.webp" alt="两个点波源发出的圆形波相互叠加，形成交替明暗的干涉条纹。" width="2200" height="1480" loading="lazy" decoding="async"><span class="plate-lens" aria-hidden="true"></span></a>
+      <figcaption><span data-field-caption>双波源干涉场 · 同频波叠加示意</span><a data-field-source target="_blank" rel="noopener" hidden>结构来源</a></figcaption>
+    </figure>
+    <div class="lw-field-list">
+      <details class="lw-field" name="lw-fields" open data-photo="assets/v3-field-basic.webp" data-alt="两个点波源发出的圆形波相互叠加，形成交替明暗的干涉条纹。" data-title="双波源干涉场 · 同频波叠加示意">
+        <summary><img class="field-swatch" src="assets/field-thumbs/basic.webp" alt="" width="224" height="151" loading="lazy"><span>基础科研</span><small>了解基础科研解决方案</small><i aria-hidden="true"></i></summary>
+        <p>为高校与科研机构提供科研工具和教学支持，让师生在实际课题中学习科学计算、复现研究结果、检验新的想法</p>
+      </details>
+      <details class="lw-field" name="lw-fields" data-photo="assets/v3-field-life.webp" data-alt="抗体的两条重链以蓝色显示，两条轻链以银灰色显示。" data-title="小鼠 IgG2a 抗体 · PDB 1IGT" data-origin="https://www.rcsb.org/structure/1IGT">
+        <summary><img class="field-swatch" src="assets/field-thumbs/life.webp" alt="" width="224" height="151" loading="lazy"><span>生命科学</span><small>了解生命科学解决方案</small><i aria-hidden="true"></i></summary>
+        <p>围绕药物及生物技术研发，以结构建模和实验验证支持靶点研究、分子设计与候选筛选</p>
+      </details>
+      <details class="lw-field" name="lw-fields" data-photo="assets/v3-field-matter.webp" data-alt="蓝灰色原子在不同晶粒中沿不同方向排列，金色标出晶界附近的原子。" data-title="二维多晶模型 · 晶格取向与晶界">
+        <summary><img class="field-swatch" src="assets/field-thumbs/matter.webp" alt="" width="224" height="151" loading="lazy"><span>物质科学</span><small>了解物质科学解决方案</small><i aria-hidden="true"></i></summary>
+        <p>从材料的结构与性能出发，结合多尺度模拟、计算设计和实验测试，支持电池材料、化学品与日化配方研发</p>
+      </details>
+      <details class="lw-field" name="lw-fields" data-photo="assets/v3-field-model.webp" data-alt="金色点标出采样位置，三角网格与等高线呈现插值曲面。" data-title="曲面插值 · 从离散采样点重建曲面">
+        <summary><img class="field-swatch" src="assets/field-thumbs/model.webp" alt="" width="224" height="151" loading="lazy"><span>人工智能</span><small>了解人工智能解决方案</small><i aria-hidden="true"></i></summary>
+        <p>为模型研发团队提供科学数据、运行环境和科研任务评测。通过核验模型提交的计算结果，定位能力短板，检验不同版本的改进效果。</p>
+      </details>
+    </div>
+  </div>
+  <section class="lw-wrap lw-cooperate" aria-labelledby="lw-work-title">
+    <div><h3 id="lw-work-title">与深势合作</h3><a class="lw-link" href="./about/#contact">咨询合作方案<span aria-hidden="true">↗</span></a></div>
+    <div class="lw-offers">
+      <article><h4>智能研发共建<span>·FDE</span></h4><p>企业的研发经验积累在自己的数据、实验记录和工作流程中。深势与客户从一个具体研发问题入手，共同确定怎样检验结果，把 AI 与这些科学资产结合起来，让客户的团队形成可以持续使用的专属智能研发能力。</p></article>
+      <article><h4>分子与材料发现<span>·CRO</span></h4><p>面向有明确目标的研发项目，深势与客户确定所需的分子性质或材料性能，按需开展计算设计、合成或制备和实验测试，依据结果筛选候选方案、推进下一轮优化。</p></article>
+    </div>
+  </section>
+  <div class="lw-wrap lw-cases" id="cases">
+    <article class="lw-case-feature">
+      <figure class="lw-case-brand lw-case-photo"><img src="assets/home-1130/case-unilever.webp" alt="织物纤维交织的结构示意" width="1200" height="720" loading="lazy" decoding="async"><figcaption>织物纤维结构示意</figcaption></figure>
+      <div class="lw-case-copy"><p class="lw-case-org">联合利华</p><h3>从分子模拟到<br>衣物护理新品</h3><p>护理剂如何吸附在纤维表面，又怎样影响纤维之间的摩擦？深势与联合利华用分子模拟研究护理剂、纤维与水的相互作用。通过计算筛选出的护理剂，已用于联合利华的衣物护理新品</p><a class="lw-link" href="https://mp.weixin.qq.com/s/9ZOodPaPZL9Yyuil1AiQMA" target="_blank" rel="noopener">阅读联合利华案例<span aria-hidden="true">↗</span></a></div>
+    </article>
+    <details class="lw-case-more">
+      <summary><span>阅读更多案例</span><i aria-hidden="true"></i></summary>
+      <div class="lw-case-pair">
+        <article><figure class="lw-case-photo"><img src="assets/home-1130/case-discovery.webp" alt="Hermite® 产品的 Uni-View 界面" width="1200" height="720" loading="lazy" decoding="async"><figcaption>Hermite® 产品界面</figcaption></figure><p class="lw-case-org">云南白药</p><h3>探索 AI 辅助创新药研发</h3><p>云南白药已使用深势科技的 Hermite® 药物计算设计平台。双方围绕小分子创新药、生物药与核素药物等方向探索合作，研究计算方法在候选分子发现中的应用</p><a class="lw-link" href="https://www.xinhuanet.com/tech/20240418/7d410e91646444bd90d54ea0ca7eb973/c.html" target="_blank" rel="noopener">了解云南白药合作<span aria-hidden="true">↗</span></a></article>
+        <article><figure class="lw-case-photo"><img src="assets/home-1130/case-ant.webp" alt="医学文献之间的关联示意" width="1200" height="720" loading="lazy" decoding="async"><figcaption>文献关联示意</figcaption></figure><p class="lw-case-org">蚂蚁健康</p><h3>共建可信医学知识体系</h3><p>深势科技为蚂蚁健康提供经过结构化处理、可追溯的医学数据。双方首期合作成果已应用于蚂蚁阿福医生版，支持医生检索医学知识、查阅科研依据</p><a class="lw-link" href="https://mp.weixin.qq.com/s/CK06J36DUU3iKrV1yhv1_A" target="_blank" rel="noopener">阅读蚂蚁健康案例<span aria-hidden="true">↗</span></a></article>
+      </div>
+    </details>
+  </div>
 </section>
-<section class="dpv2-block dpv2-open" id="open-practice" aria-labelledby="dpv2-open-heading"><div class="wrap">
- <span class="dpv2-rubric">开放实践</span><h2 id="dpv2-open-heading">让更多人参与<br>科学发现</h2>
- <div class="dpv2-communities"><article><h3>开源社区</h3><p>在 DeepModeling 开源社区，研究者可以获取科学建模与模拟工具，在自己的研究体系中检验已有方法，也可以贡献代码和算例。</p><a class="dpv2-link" href="https://deepmodeling.com/" target="_blank" rel="noopener">进入开源社区</a></article><article><h3>科学挑战</h3><p>围绕具体科学问题，科学挑战邀请研究者、开发者和领域专家共同探索解法，通过公开任务和评测规则比较不同方法的表现。</p><a class="dpv2-link" href="https://play.bohrium.com/pkscience" target="_blank" rel="noopener">查看科学挑战</a></article></div>
- <div class="dpv2-news"><strong>探索正在发生</strong><a class="dpv2-link" href="https://hsc.beijing.gov.cn/hsc/ywdt8/zxdt72/744156513/index.shtml" target="_blank" rel="noopener">科学骑士推出大科学装置专项赛</a><a class="dpv2-link" href="https://www.dp.tech/publish" target="_blank" rel="noopener">查看新闻与动态</a></div>
-</div></section>
-<footer class="dpv2-footer" id="contact" aria-labelledby="dpv2-footer-title">
- <div class="wrap"><p>加速科学发现，释放科学价值</p><h2 lang="en" id="dpv2-footer-title"><span>AI for Science,</span><span>Science for <em>Everyone</em></span></h2>
- <div class="dpv2-end-actions"><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">体验玻尔科学空间</a><a href="about/index.html#contact">联系我们</a></div>
- <div class="dpv2-footer-base"><a href="#main" aria-label="深势科技首页"><img loading="lazy" src="assets/logo-white.png" width="170" alt="DP Technology 深势科技"></a><a href="#main">回到顶部</a></div></div>
+<section class="lw-section lw-research" id="research" aria-labelledby="lw-research-title">
+  <div class="lw-wrap lw-section-head">
+    <div><p class="lw-kicker">技术优势</p><h2 id="lw-research-title">从原创科学方法，<br>到科研与产业实践</h2></div>
+    <div class="lw-research-intro"><p class="lw-lead">深势从分子动力学模拟起步，将物理建模、科学计算与机器学习相结合，研究原子和分子的结构、性质与相互作用，并将原创方法用于科研软件和产业研发。</p><a class="lw-link" href="#lw-papers">探索研究成果<span aria-hidden="true">↓</span></a></div>
+  </div>
+  <article class="lw-wrap lw-engine">
+    <figure><img src="assets/plate-crystal.webp" width="1200" height="850" alt="晶格结构示意" loading="lazy" decoding="async"></figure>
+    <div><p class="lw-kicker">深势·宇知</p><h3>科学发现智能引擎</h3><p>深势·宇知汇集原子、分子等方向的科学模型、算法与工具，为科学智能体、科研软件和行业解决方案提供技术支撑。</p><a href="https://www.dp.tech/knowledge" class="lw-link" target="_blank" rel="noopener">了解深势·宇知<span aria-hidden="true">↗</span></a></div>
+  </article>
+  <div class="lw-wrap lw-papers" id="lw-papers">
+    <article><h3>在计算机上模拟上亿个原子的运动</h3><p>深势联合创始团队成员与合作者采用深度势能方法，在 Summit 超级计算机上完成上亿个原子的分子动力学模拟，同时保持第一性原理计算的精度。这项研究获得 2020 年戈登·贝尔奖。</p><a class="lw-link" href="https://arxiv.org/abs/2005.00223" target="_blank" rel="noopener">阅读分子动力学论文<span aria-hidden="true">↗</span></a></article>
+    <article><h3>Uni-Mol｜预测小分子与蛋白质的结合姿态</h3><p>Uni-Mol 从小分子与蛋白质结合口袋的三维结构中学习，预测两者结合时的空间姿态。研究团队用已知复合物结构检验预测结果，并开放了模型与代码。</p><a class="lw-link" href="https://github.com/deepmodeling/Uni-Mol" target="_blank" rel="noopener">查看 Uni-Mol 研究与代码<span aria-hidden="true">↗</span></a></article>
+    <article><h3>用 100 道科研任务检验模型的表现</h3><p>在针对 Kimi K3.1 Pro 等模型的科研实测中，深势以 100 道科研任务，在统一时限下比较八组模型与执行框架的表现。研究团队逐题核验提交的数据与计算结果，识别任务完成情况，定位出错的环节。</p><a class="lw-link" href="https://bydrug.pharmcube.com/news/detail/023484024623af3dc69c7994bcb121da" target="_blank" rel="noopener">查看科研评测实例<span aria-hidden="true">↗</span></a></article>
+  </div>
+  <div class="lw-wrap lw-papers-all"><a class="lw-link" href="https://www.dp.tech/paper" target="_blank" rel="noopener">浏览科学成果与进展<span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="lw-section lw-community" id="community" aria-labelledby="lw-community-title">
+  <div id="open-practice" class="lw-anchor"></div>
+  <div class="lw-wrap">
+    <p class="lw-kicker">开放实践</p><h2 id="lw-community-title">让更多人<br>参与科学发现</h2>
+    <div class="lw-community-list">
+      <article><h3>开源社区</h3><p>在 DeepModeling 开源社区，研究者可以获取科学建模与模拟工具，在自己的研究体系中检验已有方法，也可以贡献代码和算例</p><a class="lw-link" href="https://deepmodeling.com/" target="_blank" rel="noopener">进入开源社区<span aria-hidden="true">↗</span></a></article>
+      <article><h3>科学挑战</h3><p>科学骑士大师赛邀请研究者、学生和开发者与 AI 一起解题。以北大专场为例，参赛者提交可运行的代码、结果和过程记录，深势提供竞赛平台、算力和自动评测。</p><a class="lw-link" href="https://play.bohrium.com/pkscience" target="_blank" rel="noopener">查看科学挑战<span aria-hidden="true">↗</span></a></article>
+      <article class="lw-community-news"><h3>探索正在发生</h3><a class="lw-link" href="https://www.dp.tech/publish" target="_blank" rel="noopener">查看新闻与动态<span aria-hidden="true">↗</span></a></article>
+    </div>
+  </div>
+</section>
+<footer class="lw-section lw-end" id="connect" aria-labelledby="lw-end-title">
+  <div id="contact" class="lw-anchor"></div>
+  <div class="lw-wrap">
+    <h2 id="lw-end-title">加速科学发现，<br>释放科学价值</h2>
+    <p lang="en">AI for Science, Science for Everyone</p>
+    <div class="lw-actions"><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">体验玻尔科学空间<span aria-hidden="true">↗</span></a><a href="./about/#contact">联系我们<span aria-hidden="true">↗</span></a></div>
+  </div>
 </footer>
-</main><dialog id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-top"><h2 id="contents-title">目录</h2><button type="button" class="close-modal">关闭</button></div><nav class="contents-list"><a href="#main">首页</a><a href="#approach">深势理念</a><a href="#capabilities">产品与能力</a><a href="#solutions">行业解决方案</a><a href="#research">科研进展</a><a href="#open-practice">开放实践</a><a href="about/index.html">关于深势</a><a href="about/index.html#join">加入我们</a><a href="#contact">联系与体验</a></nav></dialog><dialog id="news-dialog" aria-labelledby="news-title"><div class="dialog-top"><h2 id="news-title">深势动态</h2><button type="button" class="close-modal">关闭</button></div><div class="bulletins">
-    <a href="https://www.jingjinji.cn/xwzx/ywbb/de5ec6da29b94e40ad25bf7affc78022.htm" target="_blank" rel="noopener"><span class="news-type">产品进展</span><strong>玻尔科学空间发布公开测试版</strong></a>
-    <a href="https://news.sjtu.edu.cn/jdzh/20260916/225934.html" target="_blank" rel="noopener"><span class="news-type">科学进展</span><strong>UniCure 模型预测肿瘤样本的药物反应</strong></a>
-    <a href="https://bydrug.pharmcube.com/news/detail/33ebe1f391c2008d9b58b7459dfa6d0c" target="_blank" rel="noopener"><span class="news-type">产业实践</span><strong>深势与蚂蚁健康共建可信医学知识体系</strong></a>
-    <a href="https://jxj.beijing.gov.cn/jxdt/tzgg/202609/t20260924_4879912.html" target="_blank" rel="noopener"><span class="news-type">公司动态</span><strong>深势入选北京市引领级企业技术中心</strong></a>
-  </div>
-</dialog><dialog id="film-dialog" aria-labelledby="film-title"><div class="dialog-top"><h2 id="film-title">深势科技品牌影片</h2><button class="close-modal" type="button" aria-label="关闭影片">关闭</button></div><video id="brandfilm" controls playsinline preload="none" poster="assets/film-cover.webp"><source src="assets/brand-film.mp4" type="video/mp4">请使用支持 MP4 的浏览器观看影片。</video></dialog>
-<dialog id="data-dialog" aria-labelledby="data-title"><div class="dialog-top"><h2 id="data-title">科学数据</h2><button class="close-modal" type="button" aria-label="关闭科学数据详情">关闭</button></div><div class="data-detail"><p>面向科学模型的训练和评测，深势提供科学数据集及数据加工服务，支持对文献、图表和实验数据进行结构化处理。</p><div class="product-links"><a href="https://wenyon.bohrium.com/" target="_blank" rel="noopener">查看文渊文档</a><a href="about/index.html#contact">联系深势</a></div></div></dialog>
-<dialog id="cases-dialog" aria-labelledby="cases-title"><div class="dialog-top"><h2 id="cases-title">更多研发实践</h2><button class="close-modal" type="button">关闭</button></div><div class="case-index"><a href="https://www.kimi.com/customers/dp-technology" target="_blank" rel="noopener"><small>生命科学</small><strong>BioMaster 接入 Kimi 模型，支持生物医学科研</strong></a><a href="https://kw.beijing.gov.cn/ztzl/rdzt/kjrmt/202607/t20260714_4761167.html" target="_blank" rel="noopener"><small>物质科学</small><strong>吉利汽车与深势探索动力电池研发</strong></a></div></dialog>
-<dialog id="plate-dialog" aria-labelledby="plate-dialog-title">
-  <header><h2 id="plate-dialog-title">图版</h2><div class="plate-viewer-actions"><a class="plate-source" target="_blank" rel="noopener" hidden>结构来源</a><button type="button" data-actual-size aria-pressed="false">原图尺寸</button><button class="close-modal" type="button" autofocus>关闭</button></div></header>
-  <div class="plate-viewer-viewport" tabindex="0" role="region" aria-label="图版细节"><img alt=""></div>
-</dialog>
+</main>
+<dialog class="hp-dialog" id="film" aria-labelledby="film-title"><header><h2 id="film-title">深势科技品牌影片</h2><button type="button" data-close autofocus>关闭</button></header><video controls playsinline preload="none" poster="assets/film-cover.webp"><source src="assets/brand-film.mp4" type="video/mp4">请使用支持 MP4 的浏览器观看。</video></dialog>
+<dialog class="hp-dialog" id="data" aria-labelledby="data-title"><header><h2 id="data-title">科学数据</h2><button type="button" data-close autofocus>关闭</button></header><div class="dialog-copy"><p>面向科学模型的训练和评测，深势提供科学数据集及数据加工服务，支持对文献、图表和实验数据进行结构化处理。</p><div><a class="text-link" href="https://wenyon.bohrium.com/" target="_blank" rel="noopener">查看文渊文档</a><a class="text-link" href="./about/#contact">联系深势</a></div></div></dialog>
+<dialog id="science-plate" aria-labelledby="science-plate-title"><header><h2 id="science-plate-title">科学图版</h2><div class="plate-controls"><a data-plate-source target="_blank" rel="noopener" hidden>结构来源</a><button type="button" data-scale aria-pressed="false">原图尺寸</button><button type="button" data-dismiss autofocus>关闭</button></div></header><div class="plate-viewport" tabindex="0" aria-label="图版内容"><img alt=""></div></dialog>
 </body></html>

@@ -1,0 +1,133 @@
+.office-intro {
+  padding-block: clamp(56px,6.8vw,112px) clamp(32px,3.4vw,58px);
+}
+.office-mail {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  margin:clamp(28px,3.3vw,56px) 0 0;
+  text-align:center;
+}
+.office-mail > div { padding:4px 8px; }
+.office-mail > div + div { border-left:1px solid var(--section-rule); }
+.office-mail dt { font-size:clamp(1rem,1.22vw,1.35rem); font-weight:590; color:var(--navy); }
+.office-mail dd { margin:1px 0 0; }
+.office-mail a { display:inline-block; padding-block:4px; color:var(--ink-soft); font-size:clamp(.94rem,1.14vw,1.25rem); }
+.office-mail a:hover,.office-phone a:hover { color:var(--dp); text-decoration:underline; text-underline-offset:.23em; }
+.office-board {
+  --office-edge:max(var(--pad),calc((100% - 1584px)/2));
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(320px,28vw,415px);
+  padding:clamp(17px,1.8vw,32px) var(--office-edge);
+  background:#eaf0ee;
+  border-block:1px solid #d5deda;
+}
+.office-map { position:absolute; inset:0; z-index:0; min-width:0; }
+.office-cartography { position:absolute; inset:0; overflow:hidden; }
+.office-open {
+  position:absolute;
+  z-index:2;
+  left:var(--office-edge);
+  bottom:34px;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  min-height:42px;
+  padding:8px 14px;
+  background:#fff;
+  border:1px solid #c2ccdc;
+  color:#233d81;
+  font-size:.9rem;
+  font-weight:570;
+  box-shadow:0 2px 8px #172b4412;
+}
+.office-open:hover { border-color:var(--dp); color:var(--dp); }
+.office-panel {
+  grid-column:2;
+  position:relative;
+  z-index:1;
+  min-width:0;
+  padding:clamp(20px,2vw,31px);
+  background:#fff;
+  border:1px solid #dbe1e6;
+  border-radius:4px;
+  box-shadow:0 6px 30px #283f5b12;
+}
+.office-panel h3 { font-size:clamp(23px,1.85vw,31px); line-height:1.25; letter-spacing:-.04em; font-weight:600; }
+.office-list { margin:14px 0 12px; padding:0; list-style:none; }
+.office-list li + li { border-top:1px solid #e2e7ee; }
+.office-choice {
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto;
+  gap:2px 10px; padding:10px 7px 10px 11px; line-height:1.45; text-decoration:none;
+}
+.office-choice[aria-current=location] {
+  color:#253fa0; background:#f0f4ff;
+  box-shadow:inset 2px 0 #3655c8;
+}
+.office-choice:hover { background:#f4f6fa; }
+.office-choice:focus-visible { outline-offset:-2px; }
+.office-city { font-size:.93rem; font-weight:600; grid-column:1; }
+.office-street { grid-column:1/-1; font-size:.88rem; color:#43516a; }
+.office-post { grid-column:2; grid-row:1; align-self:center; font-size:.78rem; color:#596782; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.office-post::before { content:"邮编 "; }
+.office-phone { margin:0; border-top:1px solid #cdd6e2; padding-top:12px; }
+.office-phone > div { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; column-gap:10px; }
+.office-phone dt { font-size:.9rem; font-weight:570; }
+.office-phone dd { margin:0; font-variant-numeric:tabular-nums; color:#243b77; }
+.office-mobile-chooser { display:none; }
+.ab-contact > .ab-report { margin:0 auto; padding-block:clamp(27px,3vw,48px); border:0; }
+
+@media(max-width:1050px) {
+  .office-mail { grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:22px; text-align:left; }
+  .office-mail > div,.office-mail > div + div { border:0; padding:0; }
+  .office-board { padding-inline:var(--pad); grid-template-columns:minmax(0,1fr) 310px; }
+}
+@media(max-width:760px) {
+  .office-board { display:flex; flex-direction:column; padding:0; }
+  .office-mail { row-gap:15px; }
+  .office-mobile-chooser:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px var(--pad); border-bottom:1px solid #d3deea; background:#f1f4f9; }
+  .office-mobile-chooser label { font-weight:570; font-size:.94rem; }
+  .office-mobile-chooser select { max-width:65%; min-height:43px; border:1px solid #aebed2; border-radius:3px; background:#fff; color:var(--navy); font:inherit; padding:6px 8px; }
+  .office-map { position:relative; inset:auto; flex:none; width:100%; height:clamp(260px,67vw,400px); }
+  .office-open { left:var(--pad); bottom:28px; }
+  .office-panel { margin:0; border:0; border-top:1px solid #d6dfea; border-radius:0; padding:20px var(--pad) 24px; box-shadow:none; }
+  .office-panel h3 { font-size:1.35rem; }
+  .office-list { margin:12px 0; }
+  .office-board[data-ready] .office-list li:not([data-selected]) { display:none; }
+  .office-board[data-ready] .office-list li { border:0; }
+  .office-street,.office-city { font-size:1rem; }
+}
+@media(max-width:590px) {
+  .office-mail { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:0; column-gap:clamp(12px,5vw,30px); }
+  .office-mail > div,.office-mail > div + div { border-top:1px solid var(--section-rule); padding:11px 0 6px; }
+  .office-mail dt { font-size:.96rem; }
+  .office-intro { padding-bottom:25px; }
+}
+
+/* The tip lands on the projected office coordinates at the centre of each map. */
+.office-plate { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.office-unavailable { position:absolute; inset:42% 0 auto; text-align:center; color:var(--ink-soft); }
+.is-unavailable :is(.office-pin,.office-plate) { visibility:hidden; }
+.office-pin {
+  position:absolute; left:50%; bottom:50%; width:36px; height:auto; transform:translateX(-50%);
+  filter:drop-shadow(0 2px 3px #20375d3d); pointer-events:none;
+}
+.office-attribution {
+  position:absolute; z-index:2; left:var(--office-edge); bottom:3px; padding:2px 5px;
+  background:#fffffff0; color:#374454; font:12px/1.5 Arial,sans-serif;
+}
+.office-attribution a:hover { text-decoration:underline; }
+
+@media(min-width:761px) and (max-width:1050px) {
+  .office-map { right:calc(var(--office-edge) + 260px); }
+}
+@media(max-width:760px) {
+  .office-plate {
+    position:absolute; top:50%; left:50%;
+    min-width:980px; min-height:627px; max-width:none;
+    transform:translate(-50%,-50%);
+  }
+  .office-mail a { display:inline-flex; align-items:center; min-height:44px; }
+  .office-attribution { left:6px; }
+}

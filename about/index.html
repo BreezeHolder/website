@@ -1,148 +1,323 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#253ebc"><title>关于深势｜深势科技 DP Technology</title>
-<meta name="description" content="认识深势科技，了解 AI 科学家的使命与愿景、原创研究与开放协作、精选动态及加入深势的机会。">
-<link rel="preload" href="../assets/about-lab.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="../assets/css/folio.css"><link rel="stylesheet" href="about.css">
-<script src="about.js" defer></script>
-</head><body class="about">
-<a class="skip" href="#main">跳至主要内容</a>
-<header class="masthead"><div class="mast-inner">
-<a class="wordmark" href="../index.html" aria-label="深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>
-<nav class="mast-right" aria-label="主导航"><a href="../index.html">首页</a><a href="#contact">联系我们</a><button class="contents-toggle" id="contents-open" type="button" aria-haspopup="dialog"><span class="index-glyph" aria-hidden="true"></span>目录</button></nav>
-</div></header>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2847ce">
+<title>关于深势｜深势科技 DP Technology</title>
+<meta name="description" content="认识深势科技的使命与愿景、发展历程、合作伙伴和创始团队，了解最新公司动态、加入深势或联系我们。">
+<link rel="stylesheet" href="../home.css"><link rel="stylesheet" href="company.css"><link rel="stylesheet" href="partners.css"><link rel="stylesheet" href="history.css"><link rel="stylesheet" href="office-locations.css">
+<script defer src="history.js"></script><script defer src="office-locations.js"></script>
+<link rel="stylesheet" href="../navigation.css">
+<script defer src="../navigation.js"></script>
+</head><body class="company"><a class="skip" href="#main">跳至主要内容</a><header class="site-header" id="top">
+  <a class="site-brand" href="../" aria-label="深势科技首页"><img src="../assets/logo-white.png" alt="DP Technology 深势科技" width="1200" height="118"></a>
+  <button class="site-menu-toggle" id="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>菜单<span aria-hidden="true"></span></button>
+  <nav class="site-nav" aria-label="主导航" id="site-navigation">
+    <a href="../#capabilities">产品</a>
+    <a href="../#solutions">行业解决方案</a>
+    <a href="../#research">技术</a>
+    <a href="../#community">深势社区</a>
+    <a href="#main" aria-current="page">关于深势</a>
+    <a href="#join">加入我们</a>
+  </nav>
+</header>
 <main id="main">
-<section class="about-cover" aria-labelledby="page-title">
-<img class="cover-photo" src="../assets/about-lab.webp" alt="" width="1900" height="1425" fetchpriority="high">
-<div class="shell cover-body"><h1 id="page-title">关于深势</h1>
-<p class="cover-statement"><span>加速科学发现，</span><span>释放科学价值</span></p>
-<p class="cover-signature" lang="en">AI for Science, Science for Everyone</p>
+<section class="ab-cover" aria-labelledby="page-title">
+  <picture class="ab-cover-art" aria-hidden="true">
+    <source media="(max-width:760px)" srcset="plates/company-particles-900.webp">
+    <img src="plates/company-particles.webp" width="2100" height="1181" fetchpriority="high" alt="">
+  </picture>
+  <div class="ab-cover-inner wrap">
+    <h1 id="page-title">关于深势</h1>
+    <p class="ab-lead"><span>深势科技（DP Technology）是<strong>全球 AI for Science（AI4S）领域的开拓者</strong>。公司成立于2018年，以“<strong>加速科学发现，释放科学价值</strong>”为使命，致力于打造 AI 科学家及自主进行科学发现的智能系统。</span><span>围绕“读、算、做”等关键科研流程，深势建设开放、平台化的 AI 原生科学基础设施，支持基础科研、生命科学、物质科学和人工智能等领域的基础研究与研发创新。</span></p>
+  </div>
+</section>
+<section id="overview" class="ab-block wrap" aria-labelledby="overview-label">
+<h2 class="sr-only" id="overview-label">公司概况</h2>
+<dl class="ab-identity" id="purpose" aria-label="深势品牌理念"><div><dt><span lang="en">POSITIONING</span><span>我们是谁</span></dt><dd><strong>全球 AI for Science 的开拓者</strong><small lang="en">A global pioneer in AI for Science</small></dd></div><div><dt><span lang="en">MISSION &amp; SLOGAN</span><span>使命和口号</span></dt><dd><strong>加速科学发现，释放科学价值</strong><small lang="en">AI for Science, Science for Everyone</small></dd></div><div><dt><span lang="en">VISION</span><span>希望实现的未来</span></dt><dd><strong>成为一家源自中国，引领世界的科技公司</strong><small lang="en">To become a world-leading science and technology company with roots in China.</small></dd></div><div><dt><span lang="en">STRATEGIC DIRECTION</span><span>核心实践方向</span></dt><dd><strong>打造 AI 科学家及自主进行科学发现的智能系统</strong><small lang="en">Build AI scientists and intelligent systems capable of autonomous scientific discovery.</small></dd></div></dl>
+<div class="ab-overview-copy">
+  <section class="ab-offering" aria-labelledby="offering-title">
+    <h3 id="offering-title">深势通过科研产品与研发服务，<span>让科学能力更加可及。</span></h3>
+    <dl class="ab-product-lines">
+        <div><dt>玻尔·科学空间</dt><dd>为科研人员配备 AI 科学助手，协助完成调研、分析、计算和成果整理等科研任务。</dd></div>
+        <div><dt>玻尔·跃迁实验室</dt><dd>基于 Uni-Lab OS 实验室操作系统，连接 AI 智能体与自动化实验装置，支撑涵盖实验设计、自动执行、数据分析与学习迭代的自主科学发现闭环。</dd></div>
+        <div><dt>科学原生、训推一体的 AI 基础设施</dt><dd>结合科学评测基准、科学数据与模型训推能力，帮助模型厂商评估模型在真实科研任务中的表现、定位能力短板，并针对性训练优化、提升和拓展科学能力。</dd></div>
+    </dl>
+    <p class="ab-fde">面向企业与机构，深势还提供 <strong>FDE 深度解决方案</strong>，将 AI 与客户的科学资产和研发流程相结合，帮助解决具体研发问题，并形成可持续使用的专属智能研发能力。</p>
+  </section>
+  <dl class="ab-metrics" aria-label="深势服务规模"><div><dt>玻尔·科学空间用户</dt><dd><small>近</small>500<small>万</small></dd></div><div><dt>玻尔覆盖的全球高校与科研机构</dt><dd><small>超过</small>1000<small>所</small></dd></div><div><dt>国内“双一流”高校有玻尔用户</dt><dd><small>近</small>七<small>成</small></dd></div><div><dt>深势已服务企业</dt><dd><small>近</small>200<small>家</small></dd></div></dl>
+  <div class="ab-practice">
+    <section id="research" aria-labelledby="original-work-title"><h3 id="original-work-title">原创研究</h3><p>深势持续开展原创研究，形成 DPA 原子模型、Uni-Mol 分子模型等代表性成果，为科研智能体与产业研发提供专业模型、方法和工具。团队与合作方的多项研究发表于《Nature》主刊，并在2020年获得全球高性能计算领域最高奖项“戈登·贝尔奖”。公司拥有跨学科科研与工程团队，博士及博士后占比近30%。</p></section>
+    <section aria-labelledby="open-work-title"><h3 id="open-work-title">开放协作</h3><p>深势相信，科学进步需要好奇心、独立判断与开放协作。公司支持开源社区、科研教育与科学挑战赛，尊重原创贡献，支持更多人把科学想法付诸实践。</p></section>
+  </div>
 </div></section>
-<nav class="chapter-bar" aria-label="本页目录"><div class="shell chapter-links"><a href="#overview">深势一览</a><a href="#purpose">使命与愿景</a><a href="#research">原创研究与开放协作</a><a href="#history">发展历程</a><a href="#news">精选动态</a><a href="#join">加入我们</a><a href="#contact">联系我们</a></div></nav>
-<section id="overview" class="shell section-pad overview" aria-labelledby="overview-title">
-<div class="intro-spread"><div><h2 class="section-title" id="overview-title">深势一览</h2></div>
-<div class="about-intro"><h3>关于深势科技</h3><p>深势科技（DP Technology）是<strong>全球AI for Science（AI4S）领域的开拓者</strong>。公司成立于2018年，致力于<strong>加速科学发现，释放科学价值</strong>，以科学智能体为核心，推进 AI 科学家的研发与应用，构建“读、算、做、智”的技术能力闭环，持续建设开放、平台化的AI原生科学基础设施。</p>
-<details class="long-intro"><summary><span class="when-closed">展开完整介绍</span><span class="when-open">收起完整介绍</span><i aria-hidden="true"></i></summary>
-<div class="intro-rest"><p>深势通过玻尔科学空间、AI基础设施和自主实验室，为科研人员和企业提供科学智能产品与服务。<strong>玻尔科学空间</strong>为科研人员提供与AI科学家协作的工作平台，支持知识调研、研究规划和专业科研任务执行；<strong>科学原生、训推一体的AI基础设施</strong>连接科学数据、模型、工具与算力，支撑科学模型与科研智能体的开发、评测和运行；<strong>自主实验室</strong>连接实验设计、自动化执行与结果分析，以实验验证和反馈推进下一轮研究。</p>
-<p>面向机构研发需求，深势通过<strong>智能研发共建</strong>，将科学智能与客户自身的科学资产和研发流程结合，建设可持续使用的专属智能研发能力；通过<strong>分子与材料发现服务</strong>，围绕明确的研发目标，按需组织计算设计、合成或制备、实验测试等研发环节，开展迭代优化，支持新分子、新材料与新工艺等的研发。</p>
-<p>目前，玻尔科学空间已服务全球数百万用户，用户来自全国近七成“双一流”高校。深势的产品与服务已应用于生命科学、材料、能源、日化等领域，已服务近200家企业，客户包括联合利华、宁德时代、比亚迪、吉利汽车等《财富》世界500强企业及旗下企业，以及国药集团、东阳光药、翰森制药等医药企业。</p>
-<p>深势持续开展科学建模、科学计算与人工智能领域的原创研究，形成DPA原子模型、Uni-Mol分子模型等代表性成果，为科学智能体和研发应用提供专业模型、算法与工具。团队与合作方的多项研究发表于《Nature》主刊，<strong>并在2020年获得全球高性能计算领域最高奖项“戈登·贝尔奖”。</strong>作为国家高新技术企业、国家专精特新“小巨人”企业，深势拥有跨学科科研与工程团队，博士及博士后占公司成员的比例近30%。</p>
-<p>深势相信，科学进步需要好奇心、独立判断与开放协作。公司积极支持开源社区、科研教育与科学挑战赛，提供工具、资源与交流机会，尊重原创贡献，支持更多人把科学想法付诸实践。</p></div></details></div></div>
-<dl class="metrics"><div><dt>玻尔科学空间全球用户</dt><dd>数百万</dd></div><div><dt>全国“双一流”高校有玻尔用户</dt><dd>近七成</dd></div><div><dt>深势已服务的企业</dt><dd>近 <b>200</b> 家</dd></div></dl>
-<div class="partner-wall"><h3>部分客户</h3><ul class="partner-list"><li><img src="../assets/client-unilever.webp" loading="lazy" width="120" height="50" alt=""><span>联合利华</span></li>
-<li><img src="../assets/client-catl.webp" loading="lazy" width="120" height="50" alt=""><span>宁德时代</span></li>
-<li><img src="../assets/client-byd.webp" loading="lazy" width="120" height="50" alt=""><span>比亚迪</span></li>
-<li><img src="../assets/client-geely.webp" loading="lazy" width="120" height="50" alt=""><span>吉利汽车</span></li>
-<li><img src="../assets/client-sinopharm.webp" loading="lazy" width="120" height="50" alt=""><span>国药集团</span></li>
-<li><img src="../assets/client-hecpharm.webp" loading="lazy" width="120" height="50" alt=""><span>东阳光药</span></li>
-<li><img src="../assets/client-hansoh.webp" loading="lazy" width="120" height="50" alt=""><span>翰森制药</span></li></ul></div>
-</section>
-<section id="purpose" class="purpose" aria-labelledby="purpose-title"><div class="shell section-pad"><h2 id="purpose-title" class="minor-title">使命与愿景</h2>
-<article class="purpose-row"><h3>使命</h3><div><p class="statement">创造AI科学家，<br>让AI自主进行科学发现</p><p class="context">深势希望，AI 能和科学家一起探索尚无答案的问题。为此，AI 需要能够提出假设，设计计算或实验加以检验，并在证据与预想不符时修正判断。</p></div></article>
-<article class="purpose-row"><h3>愿景</h3><div><p class="statement">做一家源自中国，<br>引领世界的<span lang="en">AI for Science</span>企业</p><p class="context">我们希望，源自中国的原创方法和工具能成为世界各地科学家开展新研究的起点。一个科研平台的价值，也体现在其他人借助它作出了哪些发现。</p></div></article>
-</div></section>
-<section id="research" class="research-section shell section-pad" aria-labelledby="research-title">
-<h2 id="research-title" class="section-title">原创研究与开放协作</h2>
-<div class="research-spread"><figure><img src="../assets/plate-crystal.webp" width="1200" height="850" loading="lazy" alt="以球和连线表示的周期性晶格结构"><figcaption>晶格结构示意</figcaption></figure><div class="research-essay">
-<p>深势的原创研究起步于原子与分子尺度的科学计算。早期研究团队将深度势能方法开发为开源软件 DeePMD-kit，让更多实验室能够用自己的材料体系开展高精度模拟。2020 年，深势联合创始人参与的跨机构团队将模拟规模拓展至超过一亿个铜原子，获得当年 ACM 戈登·贝尔奖。</p>
-<p>深势相信，科学进步需要好奇心、独立判断与开放协作。我们与高校、科研机构和开源社区共同开发科学模型与软件，通过开放代码、共享研究数据，让不同领域的研究者能够复现结果、检验方法，并将它们用于各自关心的问题。一个方法在新的研究中遇到的局限，也常常成为下一项原创研究的起点。</p></div></div>
-<nav class="paths" aria-label="探索产品与行业解决方案"><a href="../index.html#capabilities"><span>了解产品与能力</span><small>软件与智能体 · AI 基础设施 · 自主实验室</small></a><a href="../index.html#solutions"><span>了解行业解决方案</span><small>基础科研 · 生命科学 · 物质科学 · 人工智能</small></a></nav>
-</section>
-<section id="history" class="chronicle" aria-labelledby="history-title">
-  <div class="shell chronicle-inner">
-    <div class="chronicle-heading">
-      <div><p class="chronicle-range">2018 — 2026.11</p><h2 class="section-title" id="history-title">发展历程</h2></div>
-      <p class="chronicle-lead">2018 年 11 月 29 日，深势科技成立，最初的目标是建设微尺度工业研发平台。从模拟原子的运动，到让科学智能体调用软件和实验仪器，深势对科研工具的探索延续至今。</p>
-    </div>
-    <div class="chronicle-spread">
-      <div class="chronicle-screen">
-        <div class="chronicle-player">
-          <video id="history-film" controls preload="none" playsinline width="2560" height="1440" poster="history/media/poster.webp" aria-label="深势科技发展历程，57 秒无声短片" aria-describedby="film-description">
-            <source src="history/media/film.mp4" type="video/mp4">
-            <a href="history/media/film.mp4">观看发展历程短片</a>
-          </video>
-          <button class="film-begin" type="button" aria-controls="history-film" hidden><i aria-hidden="true"></i><span>播放短片</span></button>
-        </div>
-        <p class="film-foot" id="film-description"><span>从公司成立到三条发展脉络</span><span>无声短片 · 00:57</span></p>
-        <div class="chronicle-links"><a class="history-primary" href="history/index.html">浏览互动大事记<span>33 项</span></a><a class="history-paper" href="history/panorama.pdf" target="_blank" rel="noopener">查看高清全景图 <small>PDF</small></a></div>
-      </div>
-      <nav class="chronicle-eras" aria-label="按时期阅读发展历程">
-        <a href="history/index.html?phase=p1"><span class="era-date">2018 — 2020</span><strong>从原子模拟起步</strong><p>2020 年，张林峰参与的跨机构团队把高精度分子动力学模拟拓展到上亿个铜原子。</p></a>
-        <a href="history/index.html?phase=p2"><span class="era-date">2021 — 2023</span><strong>优先建设研发平台</strong><p>吉林大学马琰铭团队与深势把 CALYPSO 接入玻尔，研究者在浏览器中就能提交晶体结构预测任务。</p></a>
-        <a href="history/index.html?phase=p3"><span class="era-date">2024 — 2025</span><strong>建设科研智能体的工作环境</strong><p>在宜宾的电解液系统中，扣式电池的测试结果可以反馈给配方模型，用于下一轮筛选。</p></a>
-        <a href="history/index.html?phase=p4"><span class="era-date">2026</span><strong>推进 AI 科学家研发</strong><p>玻尔科学空间开放公测。让 AI 自主进行科学发现，是深势面向 2030 年的研发目标。</p></a>
-      </nav>
-    </div>
-  </div>
-</section>
-<section id="news" class="ab-news" aria-labelledby="about-news-title">
-  <div class="shell ab-columns">
-    <div class="ab-chapter"><h2 id="about-news-title">精选动态</h2></div>
-    <div>
-      <ul class="ab-news-list">
-        <li><a href="https://www.kimi.com/customers/dp-technology" target="_blank" rel="noopener"><time datetime="2026-11-17">2026.11.17</time><span>Kimi 公布深势 BioMaster 单细胞数据分析案例</span></a></li>
-        <li><a href="https://play.bohrium.com/competition/ScientificFacilities/events/p1" target="_blank" rel="noopener"><time datetime="2026-11-13">2026.11.13</time><span>“科学骑士”大科学装置专项赛首期开赛</span></a></li>
-        <li><a href="https://mp.weixin.qq.com/s/9ZOodPaPZL9Yyuil1AiQMA" target="_blank" rel="noopener"><time datetime="2026-10-20">2026.10.20</time><span>深势与联合利华将分子模拟用于衣物护理新品研发</span></a></li>
-      </ul>
-      <a class="ab-plain-link" href="https://www.dp.tech/publish" target="_blank" rel="noopener">查看全部新闻</a>
-    </div>
-  </div>
-</section>
-<section id="join" class="ab-join" aria-labelledby="about-join-title">
-  <div class="shell ab-columns">
-    <div class="ab-chapter"><h2 id="about-join-title">加入我们</h2></div>
-    <div class="ab-join-copy">
-      <p>AI for Science 正在改变科学研究的方式。让前沿的科研工具走进更多实验室，让科学发现更早走进日常生活，需要来自不同领域的人共同参与。</p>
-      <p>在深势，<strong>科技向善、持续创新、成就伙伴、简单真诚</strong>是我们做事和相处的准则。如果你也对科学的未来充满好奇，欢迎带着自己的经验和专长加入我们。</p>
-      <div class="ab-jobs">
-        <a href="https://dptechnology.jobs.feishu.cn/index" target="_blank" rel="noopener">社会招聘</a>
-        <a href="https://dptechnology.jobs.feishu.cn/305722" target="_blank" rel="noopener">校园招聘</a>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="contact" class="ab-contact" aria-labelledby="about-contact-title">
-  <div class="shell ab-columns">
-    <div class="ab-chapter"><h2 id="about-contact-title">联系我们</h2></div>
-    <div class="ab-contact-body">
-      <dl class="ab-contact-list">
-        <div><dt>商务合作</dt><dd><a href="mailto:bd@dp.tech">bd@dp.tech</a></dd></div>
-        <div><dt>投资者关系</dt><dd><a href="mailto:IR@dp.tech">IR@dp.tech</a></dd></div>
-        <div><dt>技术支持</dt><dd><a href="mailto:help@dp.tech">help@dp.tech</a></dd></div>
-        <div><dt>媒体合作</dt><dd><a href="mailto:PR@dp.tech">PR@dp.tech</a></dd></div>
-        <div><dt>求职招聘</dt><dd><a href="mailto:hr@dp.tech">hr@dp.tech</a></dd></div>
-        <div><dt>法律事务</dt><dd><a href="mailto:legal@dp.tech">legal@dp.tech</a></dd></div>
-        <div><dt>其他咨询</dt><dd><a href="mailto:info@dp.tech">info@dp.tech</a></dd></div>
-        <div><dt>联系电话</dt><dd><a href="tel:+861062682645">010-62682645</a></dd></div>
-      </dl>
-      <details class="ab-locations" open>
-        <summary>联系地址</summary>
-        <table>
-          <thead><tr><th scope="col">地点</th><th scope="col">地址</th><th scope="col">邮编</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">北京 · 中关村</th><td>北京市海淀区中关村大街3号鼎好大厦A座12层</td><td>100089</td></tr>
-            <tr><th scope="row">北京 · 西三旗</th><td>北京市海淀区西三旗街道建材城东路8号</td><td>100192</td></tr>
-            <tr><th scope="row">上海</th><td>上海市徐汇区桂林路406号华鑫中心5号楼</td><td>200030</td></tr>
-            <tr><th scope="row">深圳</th><td>深圳市南山区高新南九道45号西北工业大学三航科技大厦409室</td><td>518057</td></tr>
-            <tr><th scope="row">宜宾</th><td>四川省宜宾市大数据产业园C座</td><td>644005</td></tr>
-            <tr><th scope="row">美国 · 泽西市</th><td lang="en">Atombeat Inc., 525 Washington Boulevard, Floor 3, Jersey City, NJ</td><td>07310</td></tr>
-          </tbody>
-        </table>
-      </details>
-      <div class="ab-other">
-        <div><h3>其他联系渠道</h3>
-          <dl class="ab-reports">
-            <div><dt>廉洁举报</dt><dd><a href="mailto:dp-whistleblowing@dp.tech">dp-whistleblowing@dp.tech</a></dd></div>
-            <div><dt>安全举报</dt><dd><a href="https://dptechnology.feishu.cn/share/base/form/shrcndvHBPvz58OE8D9z5gVr0Wg" target="_blank" rel="noopener">提交安全举报</a></dd></div>
-          </dl>
-        </div>
-        <figure><img width="128" height="128" src="../assets/about-wechat.png" alt="微信扫码关注深势科技" loading="lazy"><figcaption>深势科技官方公众号</figcaption></figure>
-      </div>
+<section id="partners" class="pt-section" aria-labelledby="pt-title">
+  <div class="wrap">
+    <h2 id="pt-title" class="ab-title">客户与合作伙伴</h2>
+    <div class="pt-plate" role="img" aria-label="深势科技居于星系中央，周围分布着 88 个客户与合作伙伴标识，包括比亚迪、宁德时代、联合利华、北京大学和清华大学等。">
+      <img class="pt-sky" src="partners-media/galaxy-1280.webp" srcset="partners-media/galaxy-1280.webp 1280w, partners-media/galaxy-2400.webp 2400w"
+           sizes="(max-width:640px) 100vw, (max-width:1760px) 90vw, 1584px" width="2400" height="1350" alt="" loading="lazy" decoding="async" draggable="false">
+      <img class="pt-core" src="../assets/logo-white.png" width="1200" height="118" alt="" loading="lazy" decoding="async" draggable="false">
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:48.6513%;--y:35.2385%;--w:2.6446%;--h:2.6756%;--sx:535.5649%;--sy:1622.7941%;--px:0.00000%;--py:0.00000%;--dx:0.240cqw;--dy:0.471cqw;--period:15.47s;--phase:-10.55s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:56.2413%;--y:18.3823%;--w:1.7992%;--h:3.3274%;--sx:1032.2581%;--sy:1710.8527%;--px:98.78893%;--py:0.00000%;--dx:0.298cqw;--dy:0.380cqw;--period:12.95s;--phase:-12.35s;--alpha:0.59"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:45.1587%;--y:55.1067%;--w:2.7417%;--h:1.9052%;--sx:526.7490%;--sy:2323.1579%;--px:26.51880%;--py:50.99432%;--dx:-0.240cqw;--dy:0.410cqw;--period:15.02s;--phase:-6.25s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:52.3383%;--y:32.4430%;--w:3.5737%;--h:1.7859%;--sx:418.3007%;--sy:2566.2791%;--px:31.21150%;--py:74.02169%;--dx:-0.298cqw;--dy:0.471cqw;--period:15.82s;--phase:-8.05s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:37.5034%;--y:25.5272%;--w:3.0079%;--h:1.7519%;--sx:367.8161%;--sy:1935.9649%;--px:53.75536%;--py:13.23459%;--dx:0.240cqw;--dy:0.502cqw;--period:14.55s;--phase:-1.95s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:72.4327%;--y:38.5831%;--w:2.4304%;--h:2.5556%;--sx:688.1720%;--sy:2006.3636%;--px:27.87934%;--py:24.89270%;--dx:-0.240cqw;--dy:0.441cqw;--period:14.09s;--phase:-11.65s;--alpha:0.52"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:25.5611%;--y:24.8051%;--w:3.6275%;--h:1.6904%;--sx:414.2395%;--sy:2724.6914%;--px:72.39959%;--py:82.50235%;--dx:0.269cqw;--dy:0.471cqw;--period:12.83s;--phase:-5.55s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:33.3759%;--y:35.0200%;--w:3.4908%;--h:1.7526%;--sx:368.8761%;--sy:2252.0408%;--px:92.60450%;--py:45.99336%;--dx:-0.298cqw;--dy:0.502cqw;--period:14.90s;--phase:-13.45s;--alpha:0.58"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:77.0237%;--y:22.5081%;--w:3.4087%;--h:1.9400%;--sx:390.2439%;--sy:2101.9048%;--px:59.87395%;--py:30.39962%;--dx:0.240cqw;--dy:0.380cqw;--period:13.63s;--phase:-7.35s;--alpha:0.51"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:16.7708%;--y:37.0406%;--w:4.1975%;--h:1.0556%;--sx:301.8868%;--sy:3678.3333%;--px:78.27103%;--py:97.20540%;--dx:0.298cqw;--dy:0.441cqw;--period:14.44s;--phase:-9.15s;--alpha:0.58"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:39.6321%;--y:40.2141%;--w:3.6092%;--h:1.6822%;--sx:368.8761%;--sy:2425.2747%;--px:0.00000%;--py:65.12287%;--dx:-0.240cqw;--dy:0.471cqw;--period:13.17s;--phase:-3.05s;--alpha:0.55"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:64.2542%;--y:18.6348%;--w:3.8825%;--h:1.7600%;--sx:366.7622%;--sy:2479.7753%;--px:71.32116%;--py:65.06138%;--dx:0.269cqw;--dy:0.502cqw;--period:15.24s;--phase:-10.95s;--alpha:0.53"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:29.0853%;--y:57.5806%;--w:4.1367%;--h:1.6422%;--sx:402.5157%;--sy:3108.4507%;--px:99.37630%;--py:90.35581%;--dx:0.240cqw;--dy:0.410cqw;--period:12.71s;--phase:-12.75s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:54.5254%;--y:36.7541%;--w:3.7554%;--h:1.8333%;--sx:433.8983%;--sy:2724.6914%;--px:0.00000%;--py:86.68862%;--dx:0.298cqw;--dy:0.471cqw;--period:13.52s;--phase:-14.55s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:43.2133%;--y:20.8207%;--w:3.0562%;--h:1.6948%;--sx:433.8983%;--sy:2398.9130%;--px:68.62944%;--py:55.74468%;--dx:-0.240cqw;--dy:0.502cqw;--period:15.59s;--phase:-8.45s;--alpha:0.55"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:63.5232%;--y:50.2340%;--w:4.2942%;--h:1.1704%;--sx:408.9457%;--sy:4597.9167%;--px:0.00000%;--py:100.00000%;--dx:0.269cqw;--dy:0.380cqw;--period:14.32s;--phase:-2.35s;--alpha:0.52"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:60.4933%;--y:31.1119%;--w:2.8163%;--h:2.0844%;--sx:455.5160%;--sy:1886.3248%;--px:21.42142%;--py:13.25359%;--dx:-0.298cqw;--dy:0.410cqw;--period:13.06s;--phase:-10.25s;--alpha:0.51"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:28.7058%;--y:31.8081%;--w:3.6279%;--h:1.7289%;--sx:385.5422%;--sy:2479.7753%;--px:0.00000%;--py:69.64117%;--dx:0.240cqw;--dy:0.441cqw;--period:15.13s;--phase:-4.15s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:81.8742%;--y:29.7230%;--w:2.8413%;--h:2.3148%;--sx:533.3333%;--sy:2006.3636%;--px:47.78846%;--py:24.89270%;--dx:-0.269cqw;--dy:0.471cqw;--period:13.87s;--phase:-12.05s;--alpha:0.53"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:55.4014%;--y:28.3570%;--w:3.9917%;--h:1.2719%;--sx:332.4675%;--sy:3198.5507%;--px:0.00000%;--py:94.10664%;--dx:0.298cqw;--dy:0.502cqw;--period:12.60s;--phase:-5.95s;--alpha:0.54"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:32.6396%;--y:39.4689%;--w:3.5921%;--h:1.7030%;--sx:449.1228%;--sy:2903.9474%;--px:0.00000%;--py:90.56781%;--dx:-0.240cqw;--dy:0.380cqw;--period:14.67s;--phase:-13.85s;--alpha:0.50"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:78.2074%;--y:17.4836%;--w:1.6479%;--h:3.0941%;--sx:1024.0000%;--sy:1671.9697%;--px:32.03463%;--py:0.00000%;--dx:0.269cqw;--dy:0.410cqw;--period:13.40s;--phase:-7.75s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:20.8727%;--y:40.1901%;--w:4.0038%;--h:1.6348%;--sx:345.9459%;--sy:2596.4706%;--px:0.00000%;--py:78.36946%;--dx:-0.298cqw;--dy:0.441cqw;--period:15.47s;--phase:-1.65s;--alpha:0.55"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:50.7708%;--y:41.6815%;--w:2.4942%;--h:2.1237%;--sx:537.8151%;--sy:1935.9649%;--px:82.05374%;--py:13.23459%;--dx:0.298cqw;--dy:0.380cqw;--period:15.02s;--phase:-11.35s;--alpha:0.57"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:51.8388%;--y:16.1296%;--w:2.1113%;--h:3.1556%;--sx:815.2866%;--sy:1671.9697%;--px:44.61264%;--py:0.00000%;--dx:-0.269cqw;--dy:0.380cqw;--period:15.36s;--phase:-8.85s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:54.3652%;--y:42.9623%;--w:3.7371%;--h:1.8570%;--sx:344.0860%;--sy:2122.1154%;--px:0.00000%;--py:35.71089%;--dx:0.298cqw;--dy:0.410cqw;--period:14.09s;--phase:-2.75s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:64.3521%;--y:32.3163%;--w:3.1825%;--h:1.6837%;--sx:442.9066%;--sy:2566.2791%;--px:62.15943%;--py:74.02169%;--dx:-0.240cqw;--dy:0.441cqw;--period:12.83s;--phase:-10.65s;--alpha:0.58"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:30.2308%;--y:26.9763%;--w:3.2125%;--h:1.8741%;--sx:396.2848%;--sy:2082.0755%;--px:0.00000%;--py:30.41409%;--dx:0.269cqw;--dy:0.471cqw;--period:14.90s;--phase:-4.55s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:77.1395%;--y:33.3577%;--w:2.1671%;--h:3.0230%;--sx:888.8889%;--sy:1953.0973%;--px:23.06338%;--py:19.19771%;--dx:-0.298cqw;--dy:0.502cqw;--period:13.63s;--phase:-12.45s;--alpha:0.53"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:65.1783%;--y:26.5615%;--w:3.5167%;--h:1.7889%;--sx:385.5422%;--sy:2323.1579%;--px:55.27426%;--py:50.99432%;--dx:0.240cqw;--dy:0.380cqw;--period:15.71s;--phase:-6.35s;--alpha:0.58"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:25.9767%;--y:39.2511%;--w:3.5712%;--h:1.6719%;--sx:358.5434%;--sy:2347.8723%;--px:33.91116%;--py:55.79744%;--dx:0.298cqw;--dy:0.441cqw;--period:13.17s;--phase:-8.15s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:78.8125%;--y:12.0616%;--w:1.3492%;--h:3.2748%;--sx:1376.3441%;--sy:1737.7953%;--px:22.74642%;--py:6.82692%;--dx:0.269cqw;--dy:0.502cqw;--period:13.98s;--phase:-9.95s;--alpha:0.53"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:56.1575%;--y:23.5867%;--w:2.7546%;--h:2.2089%;--sx:544.6809%;--sy:2082.0755%;--px:31.48325%;--py:30.41409%;--dx:-0.298cqw;--dy:0.380cqw;--period:12.71s;--phase:-3.85s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:44.2255%;--y:42.7593%;--w:3.2292%;--h:2.0600%;--sx:445.9930%;--sy:2142.7184%;--px:99.39577%;--py:35.69392%;--dx:0.240cqw;--dy:0.410cqw;--period:14.79s;--phase:-11.75s;--alpha:0.57"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:60.6062%;--y:15.1211%;--w:2.6058%;--h:2.5644%;--sx:571.4286%;--sy:1779.8387%;--px:45.26515%;--py:6.81709%;--dx:-0.269cqw;--dy:0.441cqw;--period:13.52s;--phase:-5.65s;--alpha:0.54"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:45.7688%;--y:27.7237%;--w:3.6142%;--h:1.7948%;--sx:441.3793%;--sy:2724.6914%;--px:30.40404%;--py:86.68862%;--dx:0.298cqw;--dy:0.471cqw;--period:15.59s;--phase:-13.55s;--alpha:0.52"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:61.5329%;--y:41.2815%;--w:2.8392%;--h:2.2474%;--sx:500.0000%;--sy:1935.9649%;--px:0.00000%;--py:19.20688%;--dx:-0.240cqw;--dy:0.502cqw;--period:14.32s;--phase:-7.45s;--alpha:0.51"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:34.8617%;--y:20.9630%;--w:3.2863%;--h:1.7119%;--sx:407.6433%;--sy:2398.9130%;--px:0.00000%;--py:60.52009%;--dx:-0.298cqw;--dy:0.410cqw;--period:15.13s;--phase:-9.25s;--alpha:0.51"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:41.4954%;--y:25.4464%;--w:3.2312%;--h:2.0496%;--sx:475.8364%;--sy:2298.9583%;--px:0.00000%;--py:51.01847%;--dx:-0.240cqw;--dy:0.380cqw;--period:13.40s;--phase:-12.85s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:69.1607%;--y:20.7421%;--w:1.4554%;--h:3.2881%;--sx:1333.3333%;--sy:1809.0164%;--px:59.79730%;--py:6.81055%;--dx:0.240cqw;--dy:0.471cqw;--period:12.95s;--phase:-8.55s;--alpha:0.58"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:22.7633%;--y:34.2526%;--w:1.9283%;--h:2.9459%;--sx:901.4085%;--sy:1809.0164%;--px:71.17750%;--py:6.81055%;--dx:-0.269cqw;--dy:0.502cqw;--period:15.02s;--phase:-2.45s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:85.0558%;--y:23.8328%;--w:3.7338%;--h:1.6393%;--sx:390.2439%;--sy:2724.6914%;--px:62.71008%;--py:86.68862%;--dx:0.298cqw;--dy:0.380cqw;--period:13.75s;--phase:-10.35s;--alpha:0.56"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:62.6809%;--y:22.5972%;--w:1.4842%;--h:3.2022%;--sx:1242.7184%;--sy:1765.6000%;--px:31.35089%;--py:6.82037%;--dx:0.269cqw;--dy:0.441cqw;--period:14.55s;--phase:-12.15s;--alpha:0.59"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:26.7598%;--y:51.1759%;--w:3.2533%;--h:1.5741%;--sx:378.6982%;--sy:2398.9130%;--px:33.97028%;--py:60.52009%;--dx:-0.298cqw;--dy:0.471cqw;--period:13.29s;--phase:-6.05s;--alpha:0.55"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:72.4833%;--y:8.0233%;--w:3.6071%;--h:1.9133%;--sx:419.6721%;--sy:2425.2747%;--px:36.20513%;--py:65.12287%;--dx:0.240cqw;--dy:0.502cqw;--period:15.36s;--phase:-13.95s;--alpha:0.56"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:47.7392%;--y:22.6259%;--w:4.4179%;--h:1.3859%;--sx:327.3657%;--sy:3198.5507%;--px:43.98200%;--py:94.10664%;--dx:0.298cqw;--dy:0.410cqw;--period:12.83s;--phase:-1.75s;--alpha:0.49"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:59.3230%;--y:37.3661%;--w:3.0858%;--h:1.8215%;--sx:500.0000%;--sy:2596.4706%;--px:36.71875%;--py:78.36946%;--dx:0.240cqw;--dy:0.380cqw;--period:14.44s;--phase:-5.35s;--alpha:0.54"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:44.7804%;--y:15.4585%;--w:2.9125%;--h:1.7896%;--sx:429.5302%;--sy:2142.7184%;--px:0.00000%;--py:40.92205%;--dx:-0.269cqw;--dy:0.410cqw;--period:13.17s;--phase:-13.25s;--alpha:0.54"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:37.3829%;--y:29.5348%;--w:3.5450%;--h:1.5281%;--sx:425.2492%;--sy:3023.2877%;--px:66.29213%;--py:90.44049%;--dx:-0.240cqw;--dy:0.471cqw;--period:13.98s;--phase:-1.05s;--alpha:0.55"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:76.1461%;--y:28.2522%;--w:2.9321%;--h:1.9770%;--sx:490.4215%;--sy:2229.2929%;--px:58.58685%;--py:46.01518%;--dx:0.269cqw;--dy:0.502cqw;--period:12.71s;--phase:-8.95s;--alpha:0.58"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:23.6401%;--y:29.1311%;--w:2.2504%;--h:2.8896%;--sx:711.1111%;--sy:1697.6923%;--px:73.45455%;--py:0.00000%;--dx:-0.298cqw;--dy:0.380cqw;--period:14.79s;--phase:-2.85s;--alpha:0.55"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:39.0650%;--y:35.6094%;--w:2.3804%;--h:2.5126%;--sx:800.0000%;--sy:2323.1579%;--px:76.96429%;--py:50.99432%;--dx:0.240cqw;--dy:0.410cqw;--period:13.52s;--phase:-10.75s;--alpha:0.51"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:71.6583%;--y:20.3304%;--w:2.3400%;--h:2.5185%;--sx:691.8919%;--sy:1970.5357%;--px:37.62557%;--py:19.18854%;--dx:0.298cqw;--dy:0.471cqw;--period:14.32s;--phase:-12.55s;--alpha:0.56"></span>
+      <span aria-hidden="true" class="pt-mark pt-far" style="--x:22.5779%;--y:43.8637%;--w:3.4004%;--h:1.6904%;--sx:389.0578%;--sy:2398.9130%;--px:69.82124%;--py:60.52009%;--dx:-0.298cqw;--dy:0.410cqw;--period:13.87s;--phase:-8.25s;--alpha:0.53"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:32.8117%;--y:13.6622%;--w:6.5429%;--h:1.5652%;--sx:391.4373%;--sy:5015.9091%;--px:78.80378%;--py:99.81507%;--dx:-0.530cqw;--dy:0.730cqw;--period:10.80s;--phase:-0.85s;--alpha:0.82"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:51.8613%;--y:85.7119%;--w:5.1938%;--h:3.3911%;--sx:465.4545%;--sy:2185.1485%;--px:0.00000%;--py:46.05888%;--dx:0.530cqw;--dy:0.847cqw;--period:10.80s;--phase:-2.15s;--alpha:0.81"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:76.8158%;--y:39.3049%;--w:3.6825%;--h:3.9630%;--sx:691.8919%;--sy:1970.5357%;--px:55.06849%;--py:19.18854%;--dx:-0.657cqw;--dy:0.847cqw;--period:11.61s;--phase:-2.65s;--alpha:0.82"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:88.6125%;--y:28.3874%;--w:2.7750%;--h:4.6837%;--sx:927.5362%;--sy:1684.7328%;--px:58.14361%;--py:0.00000%;--dx:-0.594cqw;--dy:0.964cqw;--period:12.41s;--phase:-4.45s;--alpha:0.82"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:31.4093%;--y:51.8444%;--w:4.9092%;--h:2.9756%;--sx:415.5844%;--sy:2101.9048%;--px:93.00412%;--py:30.39962%;--dx:0.594cqw;--dy:0.847cqw;--period:11.95s;--phase:-14.15s;--alpha:0.83"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:41.9733%;--y:8.6452%;--w:5.7200%;--h:3.0067%;--sx:371.0145%;--sy:2163.7255%;--px:58.39572%;--py:40.90261%;--dx:-0.594cqw;--dy:0.730cqw;--period:11.49s;--phase:-9.85s;--alpha:0.81"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:40.7004%;--y:88.9370%;--w:5.5162%;--h:2.8667%;--sx:425.2492%;--sy:2507.9545%;--px:68.43718%;--py:69.60831%;--dx:-0.657cqw;--dy:0.730cqw;--period:12.18s;--phase:-4.85s;--alpha:0.77"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:67.9883%;--y:42.4711%;--w:3.1062%;--h:5.0556%;--sx:901.4085%;--sy:1697.6923%;--px:87.34622%;--py:0.00000%;--dx:-0.594cqw;--dy:0.847cqw;--period:12.99s;--phase:-6.65s;--alpha:0.86"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:87.8675%;--y:55.7000%;--w:5.5987%;--h:2.5267%;--sx:391.4373%;--sy:2659.0361%;--px:0.00000%;--py:82.58004%;--dx:0.530cqw;--dy:0.905cqw;--period:12.41s;--phase:-9.55s;--alpha:0.78"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:42.7835%;--y:33.6223%;--w:4.5296%;--h:3.5148%;--sx:542.3729%;--sy:2142.7184%;--px:29.11877%;--py:40.92205%;--dx:-0.594cqw;--dy:0.964cqw;--period:11.15s;--phase:-3.45s;--alpha:0.87"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:53.6633%;--y:7.4963%;--w:3.5900%;--h:3.0807%;--sx:735.6322%;--sy:2627.3810%;--px:57.68535%;--py:78.33255%;--dx:-0.530cqw;--dy:0.788cqw;--period:11.95s;--phase:-5.25s;--alpha:0.84"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:32.2071%;--y:88.5200%;--w:4.2525%;--h:3.6941%;--sx:484.8485%;--sy:1710.8527%;--px:0.00000%;--py:6.83349%;--dx:0.594cqw;--dy:0.847cqw;--period:14.02s;--phase:-13.15s;--alpha:0.81"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:10.8829%;--y:42.4230%;--w:5.1504%;--h:2.8333%;--sx:416.9381%;--sy:2323.1579%;--px:0.00000%;--py:55.82386%;--dx:-0.657cqw;--dy:0.905cqw;--period:12.76s;--phase:-7.05s;--alpha:0.85"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:82.2946%;--y:66.4193%;--w:5.1604%;--h:2.8652%;--sx:384.3844%;--sy:2122.1154%;--px:39.91552%;--py:35.71089%;--dx:0.530cqw;--dy:0.964cqw;--period:11.49s;--phase:-0.95s;--alpha:0.84"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:49.8968%;--y:55.7787%;--w:4.9950%;--h:3.4985%;--sx:484.8485%;--sy:2122.1154%;--px:70.57087%;--py:35.71089%;--dx:-0.594cqw;--dy:0.788cqw;--period:12.64s;--phase:-14.25s;--alpha:0.79"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:62.0375%;--y:9.3615%;--w:4.9250%;--h:3.1519%;--sx:426.6667%;--sy:2043.5185%;--px:75.81633%;--py:24.86899%;--dx:0.594cqw;--dy:0.730cqw;--period:11.26s;--phase:-1.35s;--alpha:0.78"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:6.8904%;--y:54.7941%;--w:5.2188%;--h:2.7089%;--sx:429.5302%;--sy:2536.7816%;--px:0.00000%;--py:74.05660%;--dx:0.657cqw;--dy:0.964cqw;--period:12.87s;--phase:-4.95s;--alpha:0.85"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:15.6046%;--y:27.1541%;--w:6.5763%;--h:2.5807%;--sx:428.0936%;--sy:3343.9394%;--px:80.32620%;--py:93.97478%;--dx:-0.657cqw;--dy:0.847cqw;--period:12.41s;--phase:-14.65s;--alpha:0.84"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:73.8904%;--y:73.5607%;--w:5.3021%;--h:2.6570%;--sx:429.5302%;--sy:2627.3810%;--px:83.29939%;--py:78.33255%;--dx:-0.530cqw;--dy:0.788cqw;--period:14.02s;--phase:-4.25s;--alpha:0.85"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:70.0332%;--y:26.6912%;--w:4.7458%;--h:3.1326%;--sx:428.0936%;--sy:1988.2883%;--px:0.00000%;--py:24.90458%;--dx:-0.594cqw;--dy:0.730cqw;--period:12.30s;--phase:-7.85s;--alpha:0.80"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:71.6792%;--y:12.8607%;--w:5.2250%;--h:2.9963%;--sx:412.9032%;--sy:2207.0000%;--px:28.96907%;--py:46.03702%;--dx:-0.530cqw;--dy:0.847cqw;--period:13.10s;--phase:-9.65s;--alpha:0.87"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:20.5204%;--y:50.7667%;--w:3.9592%;--h:4.0267%;--sx:615.3846%;--sy:1854.6218%;--px:0.00000%;--py:13.26628%;--dx:0.594cqw;--dy:0.905cqw;--period:11.84s;--phase:-3.55s;--alpha:0.87"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:23.6513%;--y:19.1911%;--w:6.6979%;--h:2.5370%;--sx:363.6364%;--sy:2942.6667%;--px:31.35776%;--py:90.52533%;--dx:-0.657cqw;--dy:0.964cqw;--period:13.91s;--phase:-11.45s;--alpha:0.82"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:62.5454%;--y:81.3474%;--w:5.7425%;--h:2.7874%;--sx:392.6380%;--sy:2479.7753%;--px:35.42977%;--py:69.64117%;--dx:0.657cqw;--dy:0.847cqw;--period:13.45s;--phase:-7.15s;--alpha:0.87"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:70.0983%;--y:33.1533%;--w:5.6450%;--h:2.6141%;--sx:411.5756%;--sy:2724.6914%;--px:96.07843%;--py:86.68862%;--dx:-0.594cqw;--dy:0.847cqw;--period:13.79s;--phase:-4.65s;--alpha:0.84"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:81.7875%;--y:16.7081%;--w:4.8442%;--h:3.7237%;--sx:494.2085%;--sy:1970.5357%;--px:77.76690%;--py:19.18854%;--dx:-0.530cqw;--dy:0.964cqw;--period:11.26s;--phase:-6.45s;--alpha:0.85"></span>
+      <span aria-hidden="true" class="pt-mark pt-mid" style="--x:27.6042%;--y:46.3030%;--w:6.7100%;--h:2.2119%;--sx:359.5506%;--sy:3343.9394%;--px:0.00000%;--py:97.47781%;--dx:0.594cqw;--dy:0.730cqw;--period:13.33s;--phase:-14.35s;--alpha:0.87"></span>
+      <span aria-hidden="true" class="pt-mark pt-near" style="--x:8.2692%;--y:67.6259%;--w:12.2112%;--h:4.6007%;--sx:423.8411%;--sy:3448.4375%;--px:37.01431%;--py:97.38684%;--dx:-0.818cqw;--dy:1.069cqw;--period:11.91s;--phase:-1.25s;--alpha:1.00"></span>
+      <span aria-hidden="true" class="pt-mark pt-near" style="--x:22.4150%;--y:78.6963%;--w:9.7533%;--h:5.1267%;--sx:371.0145%;--sy:2163.7255%;--px:95.93583%;--py:40.90261%;--dx:0.905cqw;--dy:1.069cqw;--period:11.56s;--phase:-3.75s;--alpha:1.00"></span>
+      <span aria-hidden="true" class="pt-mark pt-near" style="--x:34.7842%;--y:62.3281%;--w:11.5150%;--h:2.3067%;--sx:300.4695%;--sy:4597.9167%;--px:37.35363%;--py:100.00000%;--dx:-0.818cqw;--dy:1.228cqw;--period:8.80s;--phase:-11.05s;--alpha:1.00"></span>
+      <span aria-hidden="true" class="pt-mark pt-near" style="--x:51.4000%;--y:66.8889%;--w:4.3662%;--h:8.7407%;--sx:1075.6303%;--sy:1647.0149%;--px:21.10250%;--py:0.00000%;--dx:-0.730cqw;--dy:1.228cqw;--period:11.45s;--phase:-2.05s;--alpha:1.00"></span>
+      <span aria-hidden="true" class="pt-mark pt-near" style="--x:56.7199%;--y:56.4187%;--w:11.1058%;--h:4.5022%;--sx:351.6484%;--sy:2659.0361%;--px:36.35371%;--py:82.58004%;--dx:0.730cqw;--dy:1.148cqw;--period:10.07s;--phase:-3.15s;--alpha:1.00"></span>
+      <span aria-hidden="true" class="pt-mark pt-near" style="--x:69.8779%;--y:55.0785%;--w:9.0771%;--h:5.3985%;--sx:465.4545%;--sy:2398.9130%;--px:99.40299%;--py:60.52009%;--dx:0.818cqw;--dy:1.069cqw;--period:11.68s;--phase:-6.75s;--alpha:1.00"></span>
+      <span aria-hidden="true" class="pt-mark pt-near" style="--x:82.4950%;--y:39.3296%;--w:8.4271%;--h:5.9333%;--sx:422.4422%;--sy:1839.1667%;--px:98.05527%;--py:6.80402%;--dx:0.818cqw;--dy:1.069cqw;--period:10.87s;--phase:-8.75s;--alpha:1.00"></span>
     </div>
   </div>
 </section>
 
-</main><footer class="about-footer"><div class="shell"><a href="../index.html" aria-label="返回深势科技首页"><img src="../assets/logo-white.png" width="195" height="20" alt="DP Technology 深势科技"></a><a href="#main">回到顶部</a></div></footer>
-<dialog id="contents-dialog" aria-labelledby="contents-title"><div class="dialog-top"><h2 id="contents-title">目录</h2><button type="button" class="close-modal">关闭</button></div><nav class="contents-list"><a href="../index.html">首页</a><a href="#overview">深势一览</a><a href="#purpose">使命与愿景</a><a href="#research">原创研究与开放协作</a><a href="#history">发展历程</a><a href="#news">精选动态</a><a href="#join">加入我们</a><a href="#contact">联系我们</a></nav></dialog>
+<section id="history" class="dh-history" aria-labelledby="dh-history-title">
+  <div class="dh-wrap">
+    <header class="dh-head"><h2 id="dh-history-title">发展历程</h2>
+      <p>深势从原子尺度的模拟起步，把科学计算用于药物和材料研发，随后将文献、计算与实验资源汇集到玻尔。今天，这些积累也成为深势研发 AI 科学家的基础。</p></header>
+    <div class="dh-terrain">
+      <div class="dh-terrain-plane">
+        <img class="dh-landscape" src="plates/potential.webp" srcset="plates/potential-900.webp 900w, plates/potential.webp 1672w" sizes="(max-width: 650px) 100vw, 90vw" width="1672" height="941" alt="" loading="lazy" decoding="async">
+        <svg class="dh-course" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="dh-track" d="M-8 326 C45 324 72 363 130 355.2 S290 298 370 271.2 S514 227 610 236 S787 201 860 178.4 S958 138 1010 104"/>
+          <path class="dh-trace" d="M-8 326 C45 324 72 363 130 355.2 S290 298 370 271.2 S514 227 610 236 S787 201 860 178.4 S958 138 1010 104"/>
+        </svg>
+        <nav class="dh-years" aria-label="选择发展时期">
+          <a class="dh-pin" id="dh-tab-2018" href="#dh-era-2018" aria-label="2018—2020，AI for Science 的早期倡议与产业化起步"><span class="dh-date"><span class="dh-date-long">2018—2020</span><span class="dh-date-short" aria-hidden="true">2018–20</span></span><i aria-hidden="true"></i></a>
+          <a class="dh-pin" id="dh-tab-2021" href="#dh-era-2021" aria-label="2021—2023，建设微尺度工业研发平台"><span class="dh-date"><span class="dh-date-long">2021—2023</span><span class="dh-date-short" aria-hidden="true">2021–23</span></span><i aria-hidden="true"></i></a>
+          <a class="dh-pin" id="dh-tab-2024" href="#dh-era-2024" aria-label="2024—2025，科研平台覆盖文献、计算与实验"><span class="dh-date"><span class="dh-date-long">2024—2025</span><span class="dh-date-short" aria-hidden="true">2024–25</span></span><i aria-hidden="true"></i></a>
+          <a class="dh-pin" id="dh-tab-2026" href="#dh-era-2026" aria-label="2026，面向 AI 科学家的实验与评测"><span class="dh-date">2026</span><i aria-hidden="true"></i></a>
+        </nav>
+      </div>
+      <div class="dh-story">
+    <article class="dh-period" id="dh-era-2018" aria-labelledby="dh-title-2018">
+      <h3 id="dh-title-2018"><span class="dh-fallback-year">2018—2020　</span><span class="dh-phrase">AI for Science</span> 的<span class="dh-phrase">早期倡议</span>与<span class="dh-phrase">产业化起步</span></h3>
+      <p>2018 年，鄂维南与汤超在北京大学发起 AI for Science 研讨会。同年，张林峰、孙伟杰在北京创立深势。2020 年，张林峰参与的跨机构团队模拟了上亿个铜原子的运动，获得 ACM 戈登·贝尔奖。</p>
+    </article>
+    <article class="dh-period" id="dh-era-2021" aria-labelledby="dh-title-2021">
+      <h3 id="dh-title-2021"><span class="dh-fallback-year">2021—2023　</span>建设<span class="dh-phrase">微尺度</span>工业<span class="dh-phrase">研发平台</span></h3>
+      <p>2022 年，玻尔科学计算云平台 1.0 发布，研究者可以在同一平台调用专业软件、提交计算任务。次年，吉林大学马琰铭团队与深势推出 CALYPSO 云端版，让材料研究者可以在浏览器中预测晶体结构。</p>
+    </article>
+    <article class="dh-period" id="dh-era-2024" aria-labelledby="dh-title-2024">
+      <h3 id="dh-title-2024"><span class="dh-fallback-year">2024—2025　</span><span class="dh-phrase">科研平台</span>覆盖<span class="dh-phrase">文献、计算与实验</span></h3>
+      <p>2025 年，深势与北京科学智能研究院联合发布新版玻尔科研空间站，将文献、科学软件、算力和实验资源汇集到同一平台。随后发布的通用科研智能体 SciMaster 可以根据研究问题选用工具，执行多步任务。</p>
+    </article>
+    <article class="dh-period" id="dh-era-2026" aria-labelledby="dh-title-2026">
+      <h3 id="dh-title-2026"><span class="dh-fallback-year">2026　</span>面向 <span class="dh-phrase">AI 科学家</span>的<span class="dh-phrase">实验与评测</span></h3>
+      <p>4 月，玻尔·跃迁实验室发布，研究团队可编排实验流程，记录每一步的参数和结果。8 月，玻尔·科学空间开放公测，研究者可以与 AI 科学助手一起调研文献、分析数据、提交计算。深势也与科研机构合作，用真实课题检验智能体的科研能力。</p>
+    </article>
+      </div>
+      <button type="button" class="dh-motion" hidden><i aria-hidden="true"></i><span>暂停播放</span></button>
+    </div>
+    <div class="dh-foot"><a class="dh-to-archive" href="history/">浏览互动大事记</a>
+    <details class="dh-archive"><summary>阶段档案</summary>
+      <div class="dh-chronicle">
+        <details class="dh-record" data-year="2018" name="dh-records" open>
+          <summary><span>2018—2020</span>AI for Science 的早期倡议与产业化起步</summary>
+          <div class="dh-record-body"><div><p>2018 年，张林峰与合作者发表深度势能方法，用机器学习描述原子间的相互作用。同年 8 月，鄂维南与汤超在北大静园组织 AI for Science 研讨会，张林峰列入报告议程。11 月，在鄂维南鼓励下，孙伟杰与张林峰在北京创立深势，随后选择药物设计作为首个行业方向，开发了 Hermite。2020 年，张林峰参与的跨机构团队用深度势能方法模拟了上亿个铜原子的运动，获 ACM 戈登·贝尔奖。</p><ol>
+            <li><time>2018.04</time><a href="https://doi.org/10.1103/PhysRevLett.120.143001" target="_blank" rel="noopener noreferrer">深度势能方法</a></li>
+            <li><time>2018.08</time><a href="https://www.aais.pku.edu.cn/info/1062/1300.htm" target="_blank" rel="noopener noreferrer">北大静园研讨会</a></li>
+            <li><time>2018.11</time><a href="https://bda.pku.edu.cn/info/1003/3514.htm" target="_blank" rel="noopener noreferrer">深势科技成立</a></li>
+            <li><time>2020.11</time><a href="https://awards.acm.org/binaries/content/assets/press-releases/2020/november/gordon-bell-prize-2020.pdf" target="_blank" rel="noopener noreferrer">ACM 获奖公告</a></li>
+          </ol>
+        </div>
+            <figure class="dh-document dh-copper">
+        <div class="dh-image"><img src="history-media/copper.webp" alt="纳米晶铜拉伸前后的原子模拟结果" width="1160" height="601" loading="lazy" decoding="async"></div>
+        <figcaption><span>2020.11</span> 纳米晶铜拉伸模拟（约 1040 万原子算例） <a class="dh-image-source" href="https://www.olcf.ornl.gov/2020/11/10/four-teams-using-ornls-summit-supercomputer-named-finalists-in-2020-gordon-bell-prize/" target="_blank" rel="noopener noreferrer" aria-label="查看纳米晶铜拉伸模拟图源">图源</a></figcaption>
+      </figure>
+
+          </div>
+        </details>
+        <details class="dh-record" data-year="2021" name="dh-records">
+          <summary><span>2021—2023</span>建设微尺度工业研发平台</summary>
+          <div class="dh-record-body"><div><p>药物和材料研发面对的课题各不相同，却都要用到模型、专业软件和算力。2022 年，玻尔科学计算云 1.0 发布，研究者可以在云端调用专业软件、提交计算。次年，晶体结构预测软件 CALYPSO 接入玻尔，电池设计平台 Piloteye 发布。到 2023 年底，深势明确优先投入共用研发平台的建设。</p><ol>
+            <li><time>2022.06</time><a href="https://bohrium-doc.dp.tech/docs/Announcements/" target="_blank" rel="noopener noreferrer">玻尔科学计算云 1.0</a></li>
+            <li><time>2023.05</time><a href="https://mp.weixin.qq.com/s/C9rDYwLMvOF5DPbJYqaAFQ" target="_blank" rel="noopener noreferrer">CALYPSO 云端版</a></li>
+            <li><time>2023.08</time><a href="https://www.zidonghua.com.cn/news/eda/50481.html" target="_blank" rel="noopener noreferrer">电池设计平台 Piloteye</a></li>
+          </ol>
+        </div>
+            <figure class="dh-document dh-calypso">
+        <div class="dh-image"><img src="history-media/calypso.webp" alt="CALYPSO 云端界面中的候选晶体结构与计算任务" width="1080" height="671" loading="lazy" decoding="async"></div>
+        <figcaption><span>2023.05</span> CALYPSO 云端版 <a class="dh-image-source" href="https://mp.weixin.qq.com/s/C9rDYwLMvOF5DPbJYqaAFQ" target="_blank" rel="noopener noreferrer" aria-label="查看CALYPSO 云端版图源">图源</a></figcaption>
+      </figure>
+
+          </div>
+        </details>
+        <details class="dh-record" data-year="2024" name="dh-records">
+          <summary><span>2024—2025</span>科研平台覆盖文献、计算与实验</summary>
+          <div class="dh-record-body"><div><p>2025 年 3 月，深势与北京科学智能研究院联合发布新版玻尔科研空间站，将文献、科学软件、算力和实验资源汇集到同一平台。随后发布的通用科研智能体 SciMaster 可以按研究问题选用工具、执行多步任务。同年 11 月，宜宾发布电解液自主发现系统，用电池实测结果指导下一轮配方选择。</p><ol>
+            <li><time>2025.03</time><a href="https://www.xinhuanet.com/tech/20250417/832cc5eeb42e4452b83e2751b4941362/c.html" target="_blank" rel="noopener noreferrer">新版玻尔科研空间站</a></li>
+            <li><time>2025.07</time><a href="https://news.sjtu.edu.cn/mtjj/20250728/213328.html" target="_blank" rel="noopener noreferrer">通用科研智能体 SciMaster</a></li>
+            <li><time>2025.11</time><a href="https://www.zidonghua.com.cn/news/newproduct/79093.html" target="_blank" rel="noopener noreferrer">电解液自主发现智能系统</a></li>
+          </ol>
+        </div>
+            <figure class="dh-document dh-yibin">
+        <div class="dh-image"><img src="history-media/yibin.webp" alt="宜宾电解液自主发现智能系统发布会现场" width="1160" height="626" loading="lazy" decoding="async"></div>
+        <figcaption><span>2025.11</span> 电解液自主发现智能系统宜宾发布现场 <a class="dh-image-source" href="https://www.zidonghua.com.cn/news/newproduct/79093.html" target="_blank" rel="noopener noreferrer" aria-label="查看电解液自主发现智能系统宜宾发布现场图源">图源</a></figcaption>
+      </figure>
+
+          </div>
+        </details>
+        <details class="dh-record" data-year="2026" name="dh-records">
+          <summary><span>2026</span>面向 AI 科学家的实验与评测</summary>
+          <div class="dh-record-body"><div><p>科研智能体提出的方案，怎样判断是否值得继续？2026 年，深势与北京科学智能研究院、北京大学联合开发的智能双束电镜 Hyper-FIB 发布，可自动制备电镜样品。玻尔·跃迁实验室支持研究者编排实验、记录条件和结果，玻尔·科学空间也在同年开放公测。对于能在计算环境中验证的任务，深势为联合评测提供算力和运行环境，让不同模型可以在相同条件下接受检验。首期评测覆盖 65 项真实科研任务、11 组模型与运行框架组合。</p><ol>
+            <li><time>2026.03</time><a href="https://xinwen.bjd.com.cn/content/s69c65cb3e4b0cd719e9f9ef5.html" target="_blank" rel="noopener noreferrer">智能双束电镜 Hyper-FIB</a></li>
+            <li><time>2026.04</time><a href="https://mp.weixin.qq.com/s/yUD0zuDoIcp47ZqWFpfV6w" target="_blank" rel="noopener noreferrer">玻尔·跃迁实验室</a></li>
+            <li><time>2026.08</time><a href="https://mp.weixin.qq.com/s/pb4RJFpuI0mTi1r33-fLgg" target="_blank" rel="noopener noreferrer">玻尔·科学空间公测</a></li>
+            <li><time>2026.11</time><a href="https://arxiv.org/abs/2611.35868" target="_blank" rel="noopener noreferrer">首期科学能力评测</a></li>
+          </ol>
+        </div>
+            <figure class="dh-document dh-hyperfib">
+        <div class="dh-image"><img src="history-media/hyperfib.webp" alt="智能双束电镜 Hyper-FIB 发布会现场" width="1080" height="639" loading="lazy" decoding="async"></div>
+        <figcaption><span>2026.03</span> 智能双束电镜 Hyper-FIB 发布现场 <a class="dh-image-source" href="https://xinwen.bjd.com.cn/content/s69c65cb3e4b0cd719e9f9ef5.html" target="_blank" rel="noopener noreferrer" aria-label="查看智能双束电镜 Hyper-FIB 发布现场图源">图源</a></figcaption>
+      </figure>
+
+          </div>
+        </details>
+
+        <a class="dh-pdf" href="history-media/timeline.pdf" target="_blank" rel="noopener">查看完整历程 <span>PDF</span></a>
+      </div>
+    </details></div>
+  </div>
+</section>
+
+<section id="news" class="wrap ab-block"><h2 class="ab-title">精选动态与荣誉</h2>
+<div class="ab-updates"><div class="ab-news-column"><h3>新闻动态</h3><ul class="ab-items"><li><a class="" href="https://mp.weixin.qq.com/s?__biz=MzI4MzQzNDAxNQ%3D%3D&amp;idx=1&amp;mid=2247512320&amp;sn=02349a3f01e5569dcc88a7b6263f63d1" target="_blank" rel="noopener"><time>2026.11.27</time><span>DeltaScience 科学能力评测平台发布，玻尔为真实科研任务评测提供算力和运行环境</span></a></li><li><a class="" href="https://www.kimi.com/customers/dp-technology" target="_blank" rel="noopener"><time>2026.11.17</time><span>Kimi 公布深势 BioMaster 单细胞数据分析案例</span></a></li><li><a class="" href="https://mp.weixin.qq.com/s/9ZOodPaPZL9Yyuil1AiQMA" target="_blank" rel="noopener"><time>2026.10.20</time><span>深势与联合利华将分子模拟用于衣物护理新品研发</span></a></li></ul><a class="ab-link" href="news/">查看全部新闻</a></div>
+<div class="ab-honor-column"><h3>企业荣誉</h3><ul class="ab-items">
+  <li><a href="https://jxj.beijing.gov.cn/jxdt/tzgg/202609/t20260924_4879912.html" target="_blank" rel="noopener"><time datetime="2026-09-24">2026.09.24</time><span>深势入选北京市企业技术中心名单，创新能级为“引领级”。</span></a></li>
+  <li><a href="https://www.beijing.gov.cn/fuwu/lqfw/ztzl/myjjzjc/yqtx/qybd/202609/t20260917_4868561.html" target="_blank" rel="noopener"><time datetime="2026-09-17">2026.09.17</time><span>深势科技入选“2026北京民营企业未来产业先锋榜”。</span></a></li>
+  <li><a href="https://www.ncsti.gov.cn/kjdt/xwjj/202608/t20260822_254191.html" target="_blank" rel="noopener"><time datetime="2026-08-21">2026.08.21</time><span>玻尔科研空间站入选北京市首批人工智能赋能科学研究典型案例。</span></a></li>
+</ul><a class="ab-link" href="honors/">查看全部荣誉</a></div></div></section>
+<section id="team" class="ab-team"><div class="wrap ab-block"><h2 class="ab-title">创始团队</h2><div class="ab-faces"><figure class="ab-face ab-face-0"><div><img src="plates/e-weinan.webp" loading="lazy" alt="鄂维南" width="580" height="520"></div><figcaption><b>鄂维南</b><span>深势科技首席科学顾问</span></figcaption></figure><figure class="ab-face ab-face-1"><div><img src="plates/zhang-linfeng.webp" loading="lazy" alt="张林峰" width="580" height="520"></div><figcaption><b>张林峰</b><span>深势科技创始人兼首席科学官（CSO）</span></figcaption></figure><figure class="ab-face ab-face-2"><div><img src="plates/sun-weijie.webp" loading="lazy" alt="孙伟杰" width="580" height="520"></div><figcaption><b>孙伟杰</b><span>深势科技创始人兼首席执行官（CEO）</span></figcaption></figure></div></div></section>
+<section id="join" class="ab-join"><div class="wrap ab-block ab-spread"><div><h2 class="ab-title">加入我们</h2></div><div class="ab-essay"><p class="ab-join-profile"><span class="team-context">深势拥有跨学科的科研与工程团队<span class="sr-only">，</span></span><span class="team-measure">公司成员中博士及博士后占比</span><strong class="team-number"><small>近</small> 30<span>%</span></strong><span class="sr-only">。</span></p><p>在深势，不同专业的人常常围绕同一个研发问题工作。熟悉科学方法的同事能提出验证的办法，熟悉行业的同事知道研发团队会怎样使用这些结果。听懂需求、讲清复杂的问题、把合适的人组织到一起，都是做 AI for Science 需要的本领。</p><p><strong>科技向善、持续创新、成就伙伴、简单真诚</strong>，是我们做事和相处的准则。我们鼓励同事坦诚说出不同判断，也珍惜来自实验室和研发现场的经验。无论你刚走出校园，还是已在一个行业深耕多年，欢迎带着你的好奇心和专长加入深势。</p><ul class="ab-jobs" aria-label="招聘入口开放状态"><li>社会招聘 <span>待开放</span></li><li>校园招聘 <span>待开放</span></li></ul></div></div></section>
+<section id="contact" class="ab-contact" aria-labelledby="contact-title">
+  <div class="wrap office-intro">
+    <h2 class="ab-title" id="contact-title">联系我们</h2>
+    <dl class="office-mail">
+      <div><dt>投资者关系</dt><dd><a href="mailto:IR@dp.tech">IR@dp.tech</a></dd></div>
+      <div><dt>商务合作</dt><dd><a href="mailto:bd@dp.tech">bd@dp.tech</a></dd></div>
+      <div><dt>媒体合作</dt><dd><a href="mailto:PR@dp.tech">PR@dp.tech</a></dd></div>
+      <div><dt>求职招聘</dt><dd><a href="mailto:hr@dp.tech">hr@dp.tech</a></dd></div>
+      <div><dt>技术支持</dt><dd><a href="mailto:help@dp.tech">help@dp.tech</a></dd></div>
+      <div><dt>法律事务</dt><dd><a href="mailto:legal@dp.tech">legal@dp.tech</a></dd></div>
+      <div><dt>其他咨询</dt><dd><a href="mailto:info@dp.tech">info@dp.tech</a></dd></div>
+    </dl>
+  </div>
+  <div class="office-board" id="office-locations" aria-labelledby="office-heading">
+    <div class="office-mobile-chooser" hidden><label for="office-select">选择办公地点</label><select id="office-select"></select></div>
+    <div class="office-map" aria-label="办公地点地图">
+      <div class="office-cartography" id="office-cartography">
+        <img class="office-plate" src="plates/contact/zhongguancun.webp" alt="北京 · 中关村办公地点位置图" loading="lazy">
+        <span class="office-unavailable" role="status" hidden>地图暂时无法显示</span>
+        <img class="office-pin" src="plates/contact/dpt-pin.png" alt="" width="90" height="120" loading="lazy">
+      </div>
+      <div class="office-attribution" aria-label="地图来源"><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+      <a class="office-open" href="https://uri.amap.com/marker?position=116.314339%2C39.984536&amp;name=%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA%E4%B8%AD%E5%85%B3%E6%9D%91%E5%A4%A7%E8%A1%973%E5%8F%B7%E9%BC%8E%E5%A5%BD%E5%A4%A7%E5%8E%A6A%E5%BA%A712%E5%B1%82&amp;coordinate=gaode" target="_blank" rel="noopener" aria-label="在地图中打开北京 · 中关村">在地图中打开</a>
+    </div>
+    <div class="office-panel">
+      <h3 id="office-heading">联系地址</h3>
+      <ul class="office-list">
+          <li><a class="office-choice" data-office="zhongguancun" data-map="plates/contact/zhongguancun.webp" aria-current="location" href="https://uri.amap.com/marker?position=116.314339%2C39.984536&amp;name=%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA%E4%B8%AD%E5%85%B3%E6%9D%91%E5%A4%A7%E8%A1%973%E5%8F%B7%E9%BC%8E%E5%A5%BD%E5%A4%A7%E5%8E%A6A%E5%BA%A712%E5%B1%82&amp;coordinate=gaode" target="_blank" rel="noopener">
+            <span class="office-city">北京 · 中关村</span><span class="office-street">北京市海淀区中关村大街3号鼎好大厦A座12层</span><span class="office-post" aria-label="邮编 100089">100089</span>
+          </a></li>
+          <li><a class="office-choice" data-office="xisanqi" data-map="plates/contact/xisanqi.webp" href="https://uri.amap.com/marker?position=116.373616%2C40.061295&amp;name=%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA%E8%A5%BF%E4%B8%89%E6%97%97%E8%A1%97%E9%81%93%E5%BB%BA%E6%9D%90%E5%9F%8E%E4%B8%9C%E8%B7%AF8%E5%8F%B7&amp;coordinate=gaode" target="_blank" rel="noopener">
+            <span class="office-city">北京 · 西三旗</span><span class="office-street">北京市海淀区西三旗街道建材城东路8号</span><span class="office-post" aria-label="邮编 100192">100192</span>
+          </a></li>
+          <li><a class="office-choice" data-office="shanghai" data-map="plates/contact/shanghai.webp" href="https://uri.amap.com/marker?position=121.414462%2C31.172502&amp;name=%E4%B8%8A%E6%B5%B7%E5%B8%82%E5%BE%90%E6%B1%87%E5%8C%BA%E6%A1%82%E6%9E%97%E8%B7%AF406%E5%8F%B7%E5%8D%8E%E9%91%AB%E4%B8%AD%E5%BF%835%E5%8F%B7%E6%A5%BC&amp;coordinate=gaode" target="_blank" rel="noopener">
+            <span class="office-city">上海</span><span class="office-street">上海市徐汇区桂林路406号华鑫中心5号楼</span><span class="office-post" aria-label="邮编 200030">200030</span>
+          </a></li>
+          <li><a class="office-choice" data-office="shenzhen" data-map="plates/contact/shenzhen.webp" href="https://uri.amap.com/marker?position=113.941782%2C22.52782&amp;name=%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%8D%97%E5%B1%B1%E5%8C%BA%E9%AB%98%E6%96%B0%E5%8D%97%E4%B9%9D%E9%81%9345%E5%8F%B7%E8%A5%BF%E5%8C%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6%E4%B8%89%E8%88%AA%E7%A7%91%E6%8A%80%E5%A4%A7%E5%8E%A6409%E5%AE%A4&amp;coordinate=gaode" target="_blank" rel="noopener">
+            <span class="office-city">深圳</span><span class="office-street">深圳市南山区高新南九道45号西北工业大学三航科技大厦409室</span><span class="office-post" aria-label="邮编 518057">518057</span>
+          </a></li>
+          <li><a class="office-choice" data-office="yibin" data-map="plates/contact/yibin.webp" href="https://uri.amap.com/marker?position=104.70118%2C28.7927&amp;name=%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%AE%9C%E5%AE%BE%E5%B8%82%E5%A4%A7%E6%95%B0%E6%8D%AE%E4%BA%A7%E4%B8%9A%E5%9B%ADC%E5%BA%A7&amp;coordinate=gaode" target="_blank" rel="noopener">
+            <span class="office-city">宜宾</span><span class="office-street">四川省宜宾市大数据产业园C座</span><span class="office-post" aria-label="邮编 644005">644005</span>
+          </a></li>
+          <li><a class="office-choice" data-office="jersey-city" data-map="plates/contact/jersey-city.webp" href="https://www.google.com/maps/search/?api=1&amp;query=525+Washington+Boulevard%2C+Jersey+City%2C+NJ+07310%2C+USA" target="_blank" rel="noopener">
+            <span class="office-city">美国 · 泽西市</span><span class="office-street">Atombeat Inc., 525 Washington Boulevard, Floor 3, Jersey City, NJ</span><span class="office-post" aria-label="邮编 07310">07310</span>
+          </a></li>
+      </ul>
+      <dl class="office-phone"><div><dt>联系电话</dt><dd><a href="tel:+861062682645">010-62682645</a></dd></div></dl>
+    </div>
+  </div>
+<div id="channels" class="wrap ab-report"><div><h3>其他联系渠道</h3><span>廉洁举报　<a class="" href="mailto:dp-whistleblowing@dp.tech">dp-whistleblowing@dp.tech</a></span><a class="" href="https://dptechnology.feishu.cn/share/base/form/shrcndvHBPvz58OE8D9z5gVr0Wg" target="_blank" rel="noopener">提交安全举报</a></div><figure class="ab-qr"><img src="../assets/about-wechat.png" alt="微信扫码关注深势科技" width="100" height="100" loading="lazy"><figcaption>深势科技官方公众号</figcaption></figure></div>
+</section></main>
+<footer class="ab-footer"><div class="wrap"><a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a><a href="#main">回到顶部</a></div></footer>
 </body></html>
