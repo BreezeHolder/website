@@ -1,0 +1,32 @@
+.dpv2-atlas {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(38px, 5.4vw, 100px);
+}
+.dpv2-atlas-image .field-plate,
+.dpv2-field .field-plate {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.field-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2200 / 1480;
+  object-fit: contain;
+  filter: none;
+  background-color: #0d1b29;
+}
+.field-plate figcaption {
+  font-size: 12px;
+  color: #4d555c;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+.dpv2-atlas-image > p {
+  margin-top: 18px;
+}
+@media(max-width:800px) {
+  .dpv2-atlas { grid-template-columns: 1fr; gap: 26px; }
+  .dpv2-field .field-plate { margin: 8px 0 19px; }
+}

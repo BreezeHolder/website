@@ -1,0 +1,37 @@
+/* 图注跟随图版。小屏把图版放到访客正在看的主题下。 */
+.work-image { min-width: 0; }
+.work-image:empty {display:none}
+figure[data-detail-plate] { margin: 0; min-width: 0; width: 100%; }
+figure[data-detail-plate] img { cursor: zoom-in; }
+figure.product-plate img { display:block; width:100%; height:auto; aspect-ratio: 4 / 3; object-fit:contain; background:#f3f4f4; }
+figure[data-detail-plate] figcaption { display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin:0; padding:8px 0 0; font-size:13px; font-weight:400; line-height:1.5; color:#525b61; }
+.enlarge-plate { flex:none; display:inline-flex; align-items:center; gap:6px; font:inherit; color:#263746; padding:4px 1px; }
+.enlarge-plate:hover {color:var(--blue);}
+.lens-glyph { width:12px; height:12px; display:inline-block; border:1.3px solid currentColor; border-radius:50%; position:relative; margin-right:3px; }
+.lens-glyph::after {content:''; position:absolute; width:5px; height:1px; right:-4px; bottom:-1px; transform:rotate(48deg); background:currentColor; }
+#plate-dialog { width:min(97vw,1800px); max-width:97vw; max-height:96svh; background:var(--paper); overflow:hidden; }
+#plate-dialog[open] {display:flex; flex-direction:column;}
+#plate-dialog header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:12px clamp(13px,2vw,30px); border-bottom:1px solid var(--line); }
+#plate-dialog h2 {font-size:clamp(14px,1.25vw,21px); font-weight:550; line-height:1.45; }
+.plate-viewer-actions {display:flex; gap:clamp(10px,2vw,28px); align-items:center; flex-shrink:0;}
+#plate-dialog .plate-source, #plate-dialog button { color:var(--navy); font-size:14px; white-space:nowrap; padding:6px 0;}
+#plate-dialog button[aria-pressed=true] {text-decoration:underline; text-underline-offset:4px;}
+.plate-viewer-viewport { width:100%; height:min(82svh,74vw); overflow:auto; overscroll-behavior:contain; background:#ecedeb; }
+.plate-viewer-viewport img { width:100%; height:100%; object-fit:contain; }
+.plate-viewer-viewport.actual-size img { width:auto; height:auto; max-width:none; margin:0 auto; }
+@media(max-width:760px) {
+ .dpv2-atlas:has(.dpv2-field>figure) { grid-template-columns:1fr; }
+ .dpv2-atlas-image:has(+ .dpv2-fields .dpv2-field>figure) {display:block;}
+ .work-spread:has(.work-entry>figure) {grid-template-columns:1fr;}
+ .work-entry>figure, .dpv2-field>figure {padding:0 0 16px;}
+ figure[data-detail-plate] figcaption {font-size:12px; gap:9px;}
+ .enlarge-plate {min-height:34px;}
+ #plate-dialog {width:97vw;}
+ #plate-dialog header {align-items:flex-start;}
+ #plate-dialog .plate-source, #plate-dialog button {font-size:12px;}
+ .plate-viewer-actions {gap:10px;}
+ .plate-viewer-viewport {height: min(74svh,83vw);}
+}
+
+#plate-dialog .plate-source {border-bottom:1px solid currentColor;line-height:1.2;padding:0;}
+@media(max-width:510px){#plate-dialog header {flex-wrap:wrap;gap:3px;} #plate-dialog .plate-viewer-actions {margin-left:auto;gap:16px;}}
