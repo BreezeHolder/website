@@ -115,6 +115,7 @@
   text-decoration: none;
 }
 .nav-panel li > .nav-pending { color: #5a667a; }
+.nav-panel .nav-audience { flex: none; font-size: 12px; font-weight: 400; color: #53627b; white-space: nowrap; }
 .nav-pending small { flex: none; white-space: nowrap; color: #626e82; font-size: 12px; font-weight: 400; }
 .site-nav .nav-status {
   flex: none;
