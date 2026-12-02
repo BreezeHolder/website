@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2546bf">
+  <title>不懂 GPU 内核，也能和 Agent 一起拿下 DPA 部署赛第一名｜深势科技技术博客</title>
+  <meta name="description" content="在 PPU810E 上部署 DPA 时，Agent 负责重构算子，参赛者逐项核验优化后的计算是否仍符合物理规律。">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-status">
+  <link rel="stylesheet" href="science.css">
+  <link rel="stylesheet" href="blog.css">
+  <script defer src="../navigation.js?v=20261202-nav"></script>
+</head>
+<body class="science-archive">
+  <a class="skip" href="#main">跳至主要内容</a>
+<header class="site-header" id="top">
+  <a class="site-brand" href="../" aria-label="深势科技首页"><img src="../assets/logo-white.png" alt="DP Technology 深势科技" width="1200" height="118"></a>
+  <button class="site-menu-toggle" id="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>菜单<span aria-hidden="true"></span></button>
+  <nav class="site-nav" aria-label="主导航" id="site-navigation">
+    <div class="nav-item">
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-products">产品</button>
+      <div class="nav-panel nav-panel-products" id="nav-products" hidden>
+        <div class="nav-panel-inner">
+          <div class="nav-group">
+            <h2>智能体与工具</h2>
+            <ul>
+              <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
+              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
+            </ul>
+          </div>
+          <div class="nav-group">
+            <h2>自主实验室</h2>
+            <ul>
+              <li><a href="https://www.dp.tech/leap-lab" target="_blank" rel="noopener">玻尔·跃迁实验室</a></li>
+            </ul>
+          </div>
+          <div class="nav-group">
+            <h2>AI 基础设施</h2>
+            <ul>
+              <li><a href="https://trisol.dp.tech/" target="_blank" rel="noopener">Trisol AI训推平台 <small class="nav-status">即将上线</small></a></li>
+              <li><a href="https://deltascience.test.bohrium.com/" target="_blank" rel="noopener">DeltaScience 科研评测平台</a></li>
+              <li><a href="../#scientific-data">科学数据 <small class="nav-status">即将上线</small></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-solutions">行业解决方案</button>
+      <div class="nav-panel" id="nav-solutions" hidden>
+        <div class="nav-panel-inner">
+          <ul class="nav-links">
+            <li><span class="nav-pending">基础科研<small>待开放</small></span></li>
+            <li><span class="nav-pending">生命科学<small>待开放</small></span></li>
+            <li><span class="nav-pending">物质科学<small>待开放</small></span></li>
+            <li><span class="nav-pending">人工智能<small>待开放</small></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-tech">技术</button>
+      <div class="nav-panel" id="nav-tech" hidden>
+        <div class="nav-panel-inner">
+          <ul class="nav-links">
+            <li><a href="https://www.dp.tech/knowledge" target="_blank" rel="noopener">宇知 科学发现智能引擎</a></li>
+            <li><a href="https://deepmodeling.com/" target="_blank" rel="noopener">DeepModeling 开源社区</a></li>
+            <li><a href="https://play.bohrium.com/" target="_blank" rel="noopener">科学挑战</a></li>
+            <li><a href="./">科学成果与进展</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <a class="nav-direct" href="../about/">关于深势</a>
+    <span class="nav-direct nav-unavailable" aria-disabled="true">加入我们 <small class="nav-status">待开放</small></span>
+  </nav>
+</header>
+  <main id="main" class="journal-page">
+    <nav class="journal-breadcrumb" aria-label="面包屑">
+      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
+    </nav>
+    <article>
+      <header class="journal-mast">
+        <p class="journal-format">文章摘要</p>
+        <h1>不懂 GPU 内核，也能和 Agent 一起拿下 DPA 部署赛第一名</h1>
+        <p class="journal-deck">在 PPU810E 上部署 DPA 时，Agent 负责重构算子，参赛者逐项核验优化后的计算是否仍符合物理规律。</p>
+      </header>
+      <div class="journal-text">
+        <h2>从一个熟悉的研究工具出发</h2>
+        <p>这位参赛者平时使用分子动力学工具，此前没有 GPU 或 PPU 内核开发经验。比赛要求在一张 PPU810E 96 GB 上运行 DPA4C Nano，让完整模拟步加快，同时满足物理精度要求。底层算子和流水线由 Agent 编写，参赛者负责设定目标、检查物理结果并决定下一轮实验。</p>
+        <p>早期版本沿用 DeePMD/Kokkos，正式综合加速比为 1.17232。后来，团队转向 PPU 原生实现，为 DPA4C 搭建专用执行引擎，再把它接回模拟流程。</p>
+        <h2>更快的一次计算，为何没有被采用</h2>
+        <p>一次实验用长度为 256 的查找表代替部分径向计算。单次计算变快了，大规模硅体系却因精度损失未能通过动力学校验。团队把查找表长度改到 384，再跑模拟。另一次，Agent 把多项计算融合起来；放到铜镍体系里，整步耗时反而增加。</p>
+        <p>每一轮结束时，参赛者都让 Agent 写下代码版本、尝试过的路线和被否决的原因。下一轮先读这些记录，才开始改代码。这让新的 Agent 能接着检查尚未解决的问题，也避免重复提交已知会破坏物理精度的改动。</p>
+        <h2>4.3243 倍如何计算</h2>
+        <p>每个材料与规模组合做三次配对测试，取相对基线加速比的中位数，再对九个场景取几何平均。按这个口径，最终方案的综合加速比为 4.3243 倍，获得本场部署赛第一名。分数衡量的是完整分子动力学步，包含原子状态持续演化时真正执行的工作。</p>
+      </div>
+    </article>
+    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-kimi.html" aria-label="上一篇，深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-dpa4c.html" aria-label="下一篇，我+DPA4C+Agent + PPU：我们怎样把分子动力学部署做到约 3.85 倍加速">下一篇</a></nav>
+  </main>
+<footer class="science-footer"><div class="science-shell">
+  <a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>
+  <a href="#main">回到顶部<span aria-hidden="true">↑</span></a>
+</div></footer>
+</body>
+</html>
