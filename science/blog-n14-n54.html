@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2546bf">
+  <title>两个学生和一群 AI Agent，把八卡大模型服务从 N14 推到 N54｜深势科技技术博客</title>
+  <meta name="description" content="在同一套 8 张 A100 上，两名学生与 Agent 优化推理服务，在满足模型能力和响应延迟要求的前提下，把同时会话数从 14 提到 54。">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-status">
+  <link rel="stylesheet" href="science.css">
+  <link rel="stylesheet" href="blog.css">
+  <script defer src="../navigation.js?v=20261202-nav"></script>
+</head>
+<body class="science-archive">
+  <a class="skip" href="#main">跳至主要内容</a>
+<header class="site-header" id="top">
+  <a class="site-brand" href="../" aria-label="深势科技首页"><img src="../assets/logo-white.png" alt="DP Technology 深势科技" width="1200" height="118"></a>
+  <button class="site-menu-toggle" id="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" hidden>菜单<span aria-hidden="true"></span></button>
+  <nav class="site-nav" aria-label="主导航" id="site-navigation">
+    <div class="nav-item">
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-products">产品</button>
+      <div class="nav-panel nav-panel-products" id="nav-products" hidden>
+        <div class="nav-panel-inner">
+          <div class="nav-group">
+            <h2>智能体与工具</h2>
+            <ul>
+              <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
+              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
+            </ul>
+          </div>
+          <div class="nav-group">
+            <h2>自主实验室</h2>
+            <ul>
+              <li><a href="https://www.dp.tech/leap-lab" target="_blank" rel="noopener">玻尔·跃迁实验室</a></li>
+            </ul>
+          </div>
+          <div class="nav-group">
+            <h2>AI 基础设施</h2>
+            <ul>
+              <li><a href="https://trisol.dp.tech/" target="_blank" rel="noopener">Trisol AI训推平台 <small class="nav-status">即将上线</small></a></li>
+              <li><a href="https://deltascience.test.bohrium.com/" target="_blank" rel="noopener">DeltaScience 科研评测平台</a></li>
+              <li><a href="../#scientific-data">科学数据 <small class="nav-status">即将上线</small></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-solutions">行业解决方案</button>
+      <div class="nav-panel" id="nav-solutions" hidden>
+        <div class="nav-panel-inner">
+          <ul class="nav-links">
+            <li><span class="nav-pending">基础科研<small>待开放</small></span></li>
+            <li><span class="nav-pending">生命科学<small>待开放</small></span></li>
+            <li><span class="nav-pending">物质科学<small>待开放</small></span></li>
+            <li><span class="nav-pending">人工智能<small>待开放</small></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="nav-tech">技术</button>
+      <div class="nav-panel" id="nav-tech" hidden>
+        <div class="nav-panel-inner">
+          <ul class="nav-links">
+            <li><a href="https://www.dp.tech/knowledge" target="_blank" rel="noopener">宇知 科学发现智能引擎</a></li>
+            <li><a href="https://deepmodeling.com/" target="_blank" rel="noopener">DeepModeling 开源社区</a></li>
+            <li><a href="https://play.bohrium.com/" target="_blank" rel="noopener">科学挑战</a></li>
+            <li><a href="./">科学成果与进展</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <a class="nav-direct" href="../about/">关于深势</a>
+    <span class="nav-direct nav-unavailable" aria-disabled="true">加入我们 <small class="nav-status">待开放</small></span>
+  </nav>
+</header>
+  <main id="main" class="journal-page">
+    <nav class="journal-breadcrumb" aria-label="面包屑">
+      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
+    </nav>
+    <article>
+      <header class="journal-mast">
+        <p class="journal-format">文章摘要</p>
+        <h1>两个学生和一群 AI Agent，把八卡大模型服务从 N14 推到 N54</h1>
+        <p class="journal-deck">在同一套 8 张 A100 上，两名学生与 Agent 优化推理服务，在满足模型能力和响应延迟要求的前提下，把同时会话数从 14 提到 54。</p>
+      </header>
+      <div class="journal-text">
+        <h2>长输入改变了优化目标</h2>
+        <p>两名学生参加大模型部署赛，拿到的是固定的 GLM-5.3-Flash、固定的权重和一套八张 A100。开发集里的 311 条会话链包含 722 个请求。完整输入的中位数达到 36,576 个 token，输出中位数却只有约 195 个。模型花相当多的时间读已有对话、处理追加的输入，发起短追问的人还在等第一个字。</p>
+        <p>平台先检查模型能否解题。AIME26 和 GPQA-Diamond 两项成绩都要严格高于 90，才能开始压力测试。之后每轮增加四个并发会话，记录符合响应要求的最高档位。两套服务的档位相同时，再比较平均每个输出 token 的耗时。</p>
+        <h2>哪些改动值得保留</h2>
+        <p>Agent 阅读推理引擎的源码、编写补丁、安排实验并分析日志。两名学生决定接下来查什么，以及什么证据足以接受一次改动。他们通过 bohr CLI、Trisol 和 Wenyon 连接远端环境，一套八卡用来开发，另一套做独立复测。每次参加正式评测的服务只使用一套八卡。</p>
+        <p>实验中，有的改动缩短了局部耗时，并发却始终过不了下一档。还有一次，服务生成的文字读起来依然通顺，回查实现才发现底层计算并未完整执行。复测既要重跑长会话，也要重新检查原先通过的能力题。</p>
+        <h2>N54 衡量的是什么</h2>
+        <p>最终提交在截止前两分多钟创建，获得这场比赛第一名。N14 和 N54 分别表示早期和最终版本在这套模型、硬件和评测条件下通过了 14 个、54 个并发逻辑会话。这个数字记录的是可以同时服务多少路请求；单次生成速度另有指标。</p>
+      </div>
+    </article>
+    <nav class="journal-related" aria-label="博客文章导航"><a href="./#blogs">返回技术博客</a><a href="blog-kimi.html" aria-label="下一篇，深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？">下一篇</a></nav>
+  </main>
+<footer class="science-footer"><div class="science-shell">
+  <a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>
+  <a href="#main">回到顶部<span aria-hidden="true">↑</span></a>
+</div></footer>
+</body>
+</html>

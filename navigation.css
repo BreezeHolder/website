@@ -84,7 +84,7 @@
 .nav-panel-inner { padding: 14px 18px; }
 .nav-panel-products {
   right: var(--nav-inset);
-  width: min(870px, calc(100vw - 2 * var(--nav-inset)));
+  width: min(930px, calc(100vw - 2 * var(--nav-inset)));
 }
 .nav-panel-products .nav-panel-inner {
   display: grid;
@@ -116,6 +116,21 @@
 }
 .nav-panel li > .nav-pending { color: #5a667a; }
 .nav-pending small { flex: none; white-space: nowrap; color: #626e82; font-size: 12px; font-weight: 400; }
+.site-nav .nav-status {
+  flex: none;
+  align-self: center;
+  padding: 1px 6px;
+  border: 1px solid #c8d4ea;
+  border-radius: 4px;
+  background: #eef3fa;
+  color: #445d86;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.site-nav .nav-unavailable, .site-nav .nav-unavailable:hover { color: #c4cce0; cursor: default; }
+.nav-unavailable .nav-status { color: #d4def4; background: transparent; border-color: #54617c; }
 .nav-panel a:hover, .nav-panel a:focus-visible, .nav-panel a[aria-current] { color: var(--nav-blue); background: #eaf0fa; }
 .nav-panel a:focus-visible { outline-color: var(--nav-blue); outline-offset: 0; }
 

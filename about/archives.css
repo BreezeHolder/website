@@ -71,3 +71,57 @@ a.archive-record:hover .record-title { color:var(--dp); text-decoration:underlin
 .record-subject { display:block; margin-top:.3em; color:var(--secondary); font-size:.88rem; font-weight:400; }
 .archive-reset { color:var(--dp); padding:.5em 0; text-decoration:underline; text-underline-offset:3px; }
 .archive-listing h2:focus { outline:none; }
+
+/* Image-led records share the date and title alignment of the full archive. */
+.archive-group,
+.honor-archive .archive-group {
+  grid-template-columns: clamp(6.5rem, 12vw, 11rem) minmax(0, 1fr);
+}
+.archive-record,
+.archive-record.has-image {
+  display: grid;
+  grid-template: 'date kind' auto 'title title' auto / max-content minmax(0, 1fr);
+  gap: .3rem .7rem;
+  padding-block: clamp(1rem, 1.6vw, 1.65rem);
+  align-content: center;
+}
+.archive-record.has-image {
+  grid-template: 'date kind image' auto 'title title image' auto / max-content minmax(0, 1fr) clamp(8rem, 13vw, 13rem);
+  column-gap: .75rem;
+  min-height: clamp(7rem, 9vw, 10rem);
+}
+.archive-record .record-date { grid-area: date; }
+.archive-record .record-kind {
+  grid-area: kind;
+  align-self: baseline;
+  padding-inline-start: .7rem;
+  border-inline-start: 1px solid #c3cede;
+  line-height: 1;
+}
+.archive-record .record-title { grid-area: title; }
+.archive-record.has-image .record-title { padding-inline-end: clamp(.2rem, 1vw, 1.1rem); }
+.archive-thumb {
+  grid-area: image;
+  align-self: center;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background: #e9eef5;
+  border: 1px solid #d5dde8;
+}
+.archive-thumb.thumb-contain { object-fit: contain; background: #fff; }
+.archive-thumb.thumb-poster { object-position: 50% 45%; }
+@media (max-width: 640px) {
+  .archive-group, .honor-archive .archive-group { display: block; }
+  .archive-record.has-image {
+    grid-template-columns: max-content minmax(0, 1fr) clamp(5rem, 25vw, 8rem);
+    min-height: 6.1rem;
+    column-gap: .5rem;
+  }
+  .archive-record .record-kind, .archive-record .record-date { font-size: .78rem; }
+  .archive-record .record-kind { padding-inline-start: .5rem; }
+  .archive-record.has-image .record-title { padding-inline-end: 0; }
+  .archive-thumb { aspect-ratio: 4/3; }
+}
