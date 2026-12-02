@@ -94,6 +94,16 @@
 .plate-alternate,.cap-actions>a:hover,.cap-actions>button:hover{color:#183896}
 .plate-alternate:hover{color:#122961}
 .capabilities .cap-panel{grid-template-columns:1.16fr 1fr}
+.cap-tool-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  align-items: start;
+}
+.cap-tool-links > a { border: 0; }
+.cap-tool-links > a > span { border-bottom: 1px solid currentColor; }
+.cap-tool-links small { display: block; margin-top: 3px; color: #53627b; font-size: 13px; font-weight: 400; }
+@media (max-width: 370px) { .cap-tool-links { grid-template-columns: 1fr; gap: 10px; } }
 .lw-fields{grid-template-columns:1.18fr 1fr;gap:clamp(36px,5vw,96px)}
 .lw-field-plate{aspect-ratio:auto;overflow:visible;background:transparent;min-width:0}
 .lw-field-plate .plate-cover {background:#142235}
