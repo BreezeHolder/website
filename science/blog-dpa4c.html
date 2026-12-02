@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2546bf">
-  <title>我+DPA4C+Agent + PPU：我们怎样把分子动力学部署做到约 3.85 倍加速｜深势科技技术博客</title>
-  <meta name="description" content="固定模型和硬件，在铜镍、硅、氧化镁等九个测试场景中逐轮跑完整套模拟，比较每次优化带来的加速。">
+  <title>九组分子动力学模拟，怎样测出 DPA4C 的 3.855 倍加速？｜深势科技技术博客</title>
+  <meta name="description" content="在一张 PPU810E 上，同一套原子模型要跑完三种材料、三个规模的模拟。团队从邻居索引复用中寻找提速机会，也在一次 32 步回放后放弃了看起来很快的改动。最终提交在九组测试中取得 3.855 倍综合加速。">
   <link rel="stylesheet" href="../home.css">
-  <link rel="stylesheet" href="../navigation.css?v=20261202-education">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="blog.css?v=20261202-reader">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
 <body class="science-archive">
@@ -26,9 +26,9 @@
             <h2>智能体与工具</h2>
             <ul>
               <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
-              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
               <li><a href="../singularity/">玻尔·奇点课堂 <small class="nav-audience">本科师生</small></a></li>
               <li><a href="https://zhizi-lab.bohrium.com/download" target="_blank" rel="noopener">玻尔·智子实验室 <small class="nav-audience">K12 学生</small></a></li>
+              <li class="nav-tool-separate"><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
             </ul>
           </div>
           <div class="nav-group">
@@ -79,28 +79,29 @@
   </nav>
 </header>
   <main id="main" class="journal-page">
-    <nav class="journal-breadcrumb" aria-label="面包屑">
-      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
-    </nav>
+    <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
     <article>
       <header class="journal-mast">
-        <p class="journal-format">文章摘要</p>
-        <h1>我+DPA4C+Agent + PPU：我们怎样把分子动力学部署做到约 3.85 倍加速</h1>
-        <p class="journal-deck">固定模型和硬件，在铜镍、硅、氧化镁等九个测试场景中逐轮跑完整套模拟，比较每次优化带来的加速。</p>
+        <h1>九组分子动力学模拟，怎样测出 DPA4C 的 3.855 倍加速？</h1>
+        <div class="journal-meta"><span>技术复盘</span><span class="journal-author">本站整理</span><span>发布于　<time datetime="2026-12-02">2026 年 12 月 2 日</time></span></div>
+        <div class="journal-summary"><h2>摘要</h2><p>在一张 PPU810E 上，同一套原子模型要跑完三种材料、三个规模的模拟。团队从邻居索引复用中寻找提速机会，也在一次 32 步回放后放弃了看起来很快的改动。最终提交在九组测试中取得 3.855 倍综合加速。</p></div>
       </header>
-      <div class="journal-text">
-        <h2>九种场景要一起过关</h2>
-        <p>比赛固定 DPA4C Nano 的模型、权重和一张 PPU810E 96 GB。开发集包括铜镍、硅、氧化镁三种材料，每种又分约两千、三万二千和五十万原子三个规模。计时涵盖邻居维护、模型求力、积分以及规定的输出。九题各自与基线配对测试，最终综合分对九项加速比取几何平均。</p>
-        <p>小体系一次也许只省下很短的时间，只要相对提升足够大，对综合分就有同样的影响。团队据此调整了试验顺序，既看大体系上的计算，也检查小体系每一步反复发生的工作。</p>
-        <h2>邻居索引什么时候可以复用</h2>
-        <p>相邻时间步的原子位置变化通常很小。团队先扩大候选邻居的范围，再检验原子位移和模拟盒子的变化。满足条件时，下一步可以复用已有邻居索引；超出条件就重新构建。为了检查复用是否漏掉相互作用，他们还比较了有效边的数量。</p>
-        <p>有些改动在短测时看不出问题。一个时间外推版本通过初步预测和短程耦合测试，在小规模硅体系的首个 32 步可信回放中仍然失败，因此没有采用。真正接受的候选还要回到九题完整评测。</p>
-        <h2>从代码版本到正式成绩</h2>
-        <p>本地的 Claude Code、Codex 读取代码、准备补丁；bohr CLI 连接远端 Sandbox 和 Wenyon，后期由主控在 Orca 分派、验收多个 Agent 的工作。提交前，团队核对实际加载的库和执行路径。有一次，开关已经打开，运行时却仍走旧分支，结果才会与基线逐位相同。</p>
-        <p>三周中共有 30 次公开提交，24 次得到正式分。综合加速比从 1.54828 倍、2.52242 倍逐步提高，最高达到 3.855 倍，列第二名。这些节点都包含多项改动，不能据此拆算某一个补丁的贡献。</p>
+      <div class="journal-content">
+        <details class="journal-mobile-toc"><summary>本文目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1">一张卡上跑九组模拟</a></li><li><a href="#section-2">上一步找到的邻居，下一步还能用吗？</a></li><li><a href="#section-3">一次 32 步回放留下了什么</a></li><li><a href="#section-4">核对真正运行的代码</a></li></ol></nav></details><nav class="journal-toc" aria-label="文章目录"><strong>本文目录</strong><ol><li><a href="#section-1">一张卡上跑九组模拟</a></li><li><a href="#section-2">上一步找到的邻居，下一步还能用吗？</a></li><li><a href="#section-3">一次 32 步回放留下了什么</a></li><li><a href="#section-4">核对真正运行的代码</a></li></ol></nav>
+        <div class="journal-text"><h2 id="section-1">一张卡上跑九组模拟</h2>
+<p>把同一块材料的模拟算快一倍，能给整场比赛带来多大提升？这场部署赛固定了 DPA4C Nano 模型及其权重，硬件为一张 96 GB 的 PPU810E。开发集有铜镍、硅和氧化镁三种材料，每种材料又分为约两千、三万二千和五十万原子三个规模。每一组都要从邻居维护、模型求力一直跑到积分和规定的输出，再与该组的基线耗时比较。</p>
+<p>九个加速比取几何平均，意味着小算例在总分里也有同样的权重。举个只用于理解评分的例子，八组都维持原速、一组提高两倍，综合加速比只有 2 的九次方根，约为 1.08。即使那一组原先是最耗时的大体系，计分结果也一样。团队于是把小体系每个时间步都得付出的开销也列入优化范围。</p>
+<figure><img loading="lazy" decoding="async" src="fig-dpa4c.webp" width="1060" height="452" alt="C4 正式分 1.54828 倍、C8 正式分 2.52242 倍，最高正式分 3.855 倍。"><figcaption>编辑配图 · 选取三次正式提交的成绩。每次提交包含多项改动，柱高表示完整方案相对基线的加速比。</figcaption></figure><h2 id="section-2">上一步找到的邻居，下一步还能用吗？</h2>
+<p>在分子动力学模拟中，模型需要知道每个原子周围有哪些原子可能影响它。原子积分一步后会移动，但许多原子的近邻关系仍然相同。团队给候选邻居的搜索范围留出余量，随后检查原子位移和模拟盒子的变化。条件允许时沿用索引，越过界限便重建。</p>
+<p>范围留得稍大，会多列出一些候选；范围太窄，又可能遗漏刚进入相互作用距离的原子。检验这种改动，仅看列表构建花了多久是不够的。团队还比较有效边数，检查实际进入计算的原子对有没有漏掉。边数是一个容易观察的信号，对应到具体原子的连接、后续的力计算与轨迹仍需随整套模拟验证。</p>
+<h2 id="section-3">一次 32 步回放留下了什么</h2>
+<p>另一条尝试使用时间外推。它通过了初步预测与短程耦合测试，到了小规模硅体系的首个 32 步可信回放却没有过关，团队就此舍弃了这个版本。时间步之间相互衔接，上一步的结果会进入下一步。单次预测足够接近，只能回答眼前这一步的问题。具体是哪一处误差导致回放失败，公开记录没有给出结论。</p>
+<h2 id="section-4">核对真正运行的代码</h2>
+<p>本地由 Claude Code 和 Codex 读实现、准备补丁，再通过 bohr CLI 对接远端计算环境和数据。一次调试中，开关已经打开，输出却与基线逐位相同。追到实际执行路径才发现，运行时仍选中了旧分支。这个细节决定了测试究竟在验证谁的代码。候选改动只有真正被加载，通过正确性检查，再回到九组题目计时，才能在榜单上留下成绩。</p>
+<p>三周内团队公开提交了 30 次，其中 24 次获得正式分。综合加速比先后达到 1.54828 倍、2.52242 倍，最高为 3.855 倍，排名第二。每个节点包含多项改动，单凭这条成绩曲线无法拆出邻居复用的独立贡献。可以复查的结论是，最后一个达到该成绩的版本，在规定模型、硬件和九组完整算例上取得了这项综合提升。</p></div>
       </div>
     </article>
-    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-dpa-gpu.html" aria-label="上一篇，不懂 GPU 内核，也能和 Agent 一起拿下 DPA 部署赛第一名">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-chip.html" aria-label="下一篇，一块没有说明书的芯片，和一支 AI 实验队">下一篇</a></nav>
+    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-dpa-gpu.html" aria-label="上一篇，DPA 部署赛的 4.3243 倍加速，怎样经得住九个场景复测">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-chip.html" aria-label="下一篇，插值表缩小了四分之一，为什么这块 PPU 反而跑得更慢？">下一篇</a></nav>
   </main>
 <footer class="science-footer"><div class="science-shell">
   <a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>

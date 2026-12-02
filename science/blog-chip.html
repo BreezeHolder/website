@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2546bf">
-  <title>一块没有说明书的芯片，和一支 AI 实验队｜深势科技技术博客</title>
-  <meta name="description" content="面对一块缺少说明书的芯片，团队先用微基准摸清硬件特性，再验证哪些优化真正缩短了分子动力学每一步的耗时。">
+  <title>插值表缩小了四分之一，为什么这块 PPU 反而跑得更慢？｜深势科技技术博客</title>
+  <meta name="description" content="缺少芯片微架构说明时，一支人机协作队伍用微基准检查访存和启动开销，再把候选改动放回完整分子动力学模拟。一次失败的表项压缩实验，说明了小测试最适合回答哪类问题。">
   <link rel="stylesheet" href="../home.css">
-  <link rel="stylesheet" href="../navigation.css?v=20261202-education">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="blog.css?v=20261202-reader">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
 <body class="science-archive">
@@ -26,9 +26,9 @@
             <h2>智能体与工具</h2>
             <ul>
               <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
-              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
               <li><a href="../singularity/">玻尔·奇点课堂 <small class="nav-audience">本科师生</small></a></li>
               <li><a href="https://zhizi-lab.bohrium.com/download" target="_blank" rel="noopener">玻尔·智子实验室 <small class="nav-audience">K12 学生</small></a></li>
+              <li class="nav-tool-separate"><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
             </ul>
           </div>
           <div class="nav-group">
@@ -79,28 +79,29 @@
   </nav>
 </header>
   <main id="main" class="journal-page">
-    <nav class="journal-breadcrumb" aria-label="面包屑">
-      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
-    </nav>
+    <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
     <article>
       <header class="journal-mast">
-        <p class="journal-format">文章摘要</p>
-        <h1>一块没有说明书的芯片，和一支 AI 实验队</h1>
-        <p class="journal-deck">面对一块缺少说明书的芯片，团队先用微基准摸清硬件特性，再验证哪些优化真正缩短了分子动力学每一步的耗时。</p>
+        <h1>插值表缩小了四分之一，为什么这块 PPU 反而跑得更慢？</h1>
+        <div class="journal-meta"><span>技术复盘</span><span class="journal-author">本站整理</span><span>发布于　<time datetime="2026-12-02">2026 年 12 月 2 日</time></span></div>
+        <div class="journal-summary"><h2>摘要</h2><p>缺少芯片微架构说明时，一支人机协作队伍用微基准检查访存和启动开销，再把候选改动放回完整分子动力学模拟。一次失败的表项压缩实验，说明了小测试最适合回答哪类问题。</p></div>
       </header>
-      <div class="journal-text">
-        <h2>从测量开始认识 PPU</h2>
-        <p>一名参赛者带着一个 AI 主控和十几个充当研究员的 Agent，要在一张 PPU810E 上加快 DPA4C Nano 的分子动力学模拟。模型和步数固定，每一步都要实际计算完整模型。缺少可供参照的微架构说明，团队先设计微基准，在固定其他条件时测量单项改动。</p>
-        <p>压缩一张插值表就是例子。表项从 128 字节减到 96 字节，占的空间少了，运行却更慢。团队回查访存实验，发现这台设备上的代价与一次加载触及多少个 64 字节块有关。仅从两个表项的字节数，推不出运行时间。</p>
-        <h2>一项假设怎样得到上机时间</h2>
-        <p>人负责决定优先研究哪个问题、何时停止一条路线。AI 主控安排设备实验，为每个假设设计能将它否决的测试，并审核返回的记录。其他 Agent 在独立的代码副本里阅读源码、写补丁，也复查彼此的推断。最终可以裁决分歧的，是同一设备上的实测结果。</p>
-        <p>团队还试过用计算图组织一整步工作，希望降低主机调度开销。微基准显示，图中节点增多时，启动时间也随之上升。是否划算，要结合替代了多少次独立启动，再回到整段模拟计时。</p>
-        <h2>让下一轮实验能够复测</h2>
-        <p>候选版本的运行时被打包进制品库，进入新的沙箱做自测和完整评测，提交时附上镜像摘要。这样后续拿到的分数可以对应到一份确定的运行环境，已经被实验否定的假设也有据可查。</p>
-        <p>这项工作历时 33 天，九题的最终官方综合加速比为 3.5505 倍，复核后列第三名。这个成绩对应完整分子动力学模拟；前面那些微基准的作用，是帮团队判断下一次实验最值得花在哪里。</p>
+      <div class="journal-content">
+        <details class="journal-mobile-toc"><summary>本文目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1">先给一个反常结果找解释</a></li><li><a href="#section-2">把 64 字节画在纸上</a></li><li><a href="#section-3">一张计算图也有启动代价</a></li><li><a href="#section-4">十几个 Agent 怎样共用一次上机机会</a></li></ol></nav></details><nav class="journal-toc" aria-label="文章目录"><strong>本文目录</strong><ol><li><a href="#section-1">先给一个反常结果找解释</a></li><li><a href="#section-2">把 64 字节画在纸上</a></li><li><a href="#section-3">一张计算图也有启动代价</a></li><li><a href="#section-4">十几个 Agent 怎样共用一次上机机会</a></li></ol></nav>
+        <div class="journal-text"><h2 id="section-1">先给一个反常结果找解释</h2>
+<p>在一张 PPU810E 上运行 DPA4C Nano，团队把一张插值表的表项从 128 字节压到 96 字节。每项足足少了四分之一，实际程序却更慢了。如果仅用表有多大来解释快慢，下一轮实验恐怕只会继续压缩。参赛者转而去问一个更小的问题：芯片究竟怎样读取程序需要的那一段数据？</p>
+<p>团队回看针对访存的微基准，发现这台设备上的加载代价和它触及多少个 64 字节块有关。这个线索把问题从整张表占多少空间，缩小到一次加载从哪里开始、跨过几道边界。原有实验并没有公开逐条加载地址，因此不能直接从两个表项长度算出真实访存次数。</p>
+<figure><img loading="lazy" decoding="async" src="fig-chip.webp" width="1060" height="452" alt="插值表项由 128 字节压缩为 96 字节，竖线按 64 字节间隔标记。"><figcaption>编辑配图 · 按文中数字绘制的表项长度示意。两行从同一起点对齐，图中未呈现实际加载地址。</figcaption></figure><h2 id="section-2">把 64 字节画在纸上</h2>
+<p>可以用一个教学例子理解这条线索。假定把地址按 64 字节分块，程序要连续读取 64 字节。从偏移 0 开始，会读到偏移 63，数据落在一个块里；从偏移 32 开始，会读到偏移 95，跨过了偏移 64 的边界。两次读取的数据量完全相同，却触及不同数量的块。起始偏移就是这个例子给出的实验变量。放到具体程序里，还应记录它实际发起的加载。</p>
+<p>缺少说明书时，小实验的价值正在这里。在其他条件相同的情况下改变起始偏移，观察耗时是否随之变化；然后换回完整表结构，检查原来的慢点是否还在。前一项实验便于区分解释，后一项回答修改是否值得留下。只做其中一项，很难知道该如何下次改代码。</p>
+<h2 id="section-3">一张计算图也有启动代价</h2>
+<p>同样的问题出现在调度上。团队想用计算图组织一个完整模拟步，以减少主机反复发起独立计算的开销。微基准显示，图中节点越多，启动时间也会增加。决定是否采用计算图，就要把减少的独立启动和新增的图启动代价摆在一起。最终值得优化的是实际模拟步。单看某个节点的时间，或者只看独立启动少了几次，都不够作出选择。</p>
+<h2 id="section-4">十几个 Agent 怎样共用一次上机机会</h2>
+<p>这支队伍由一名参赛者、一个负责统筹的 AI 和十几个承担研究任务的 Agent 组成。其他 Agent 可以并行读源码、在独立副本里写补丁、复查推断，但决定谁先上设备时，人要判断哪次实验最能缩小分歧。负责统筹的 AI 为假设安排可否决它的测试，再审核结果。这样，上机资源就花在能区分两种解释的地方。</p>
+<p>最后留下的候选运行时被打包，换到新的沙箱做自测和完整评测，提交时附上镜像摘要。模型和模拟步数固定，每一步都要计算完整模型。33 天后，队伍在九题的官方综合加速比为 3.5505 倍，复核后列第三。想复用这支队伍的方法，可以从那张反常变慢的表学起：用小实验查清一个具体动作的代价，用整步计时判断节省的时间是否真的回到使用者手里。</p></div>
       </div>
     </article>
-    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-dpa4c.html" aria-label="上一篇，我+DPA4C+Agent + PPU：我们怎样把分子动力学部署做到约 3.85 倍加速">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-codex.html" aria-label="下一篇，Codex 和我一起参加 S5000 部署赛，拿到了 B 榜第一">下一篇</a></nav>
+    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-dpa4c.html" aria-label="上一篇，九组分子动力学模拟，怎样测出 DPA4C 的 3.855 倍加速？">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-codex.html" aria-label="下一篇，Codex 参与的八卡推理部署，怎样通过 S5000 的延迟考核？">下一篇</a></nav>
   </main>
 <footer class="science-footer"><div class="science-shell">
   <a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>

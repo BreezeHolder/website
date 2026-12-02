@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2546bf">
-  <title>我和 AI Agent 一起参加 S5000 部署赛：从“能跑起来”到“跑得更好”｜深势科技技术博客</title>
-  <meta name="description" content="把模型迁移到 8 张 MTT S5000 后，参赛者和 Agent 逐项排查多轮会话中的延迟与并发瓶颈。">
+  <title>同一套 S5000 方案，为什么 A 榜通过 N22、B 榜通过 N14？｜深势科技技术博客</title>
+  <meta name="description" content="把 GLM-5.3-Flash 部署到八张 MTT S5000 后，团队尝试过为等待队列重新排序，也追查过新顺序对前缀缓存的影响。A、B 两榜给出的不同成绩，展现了同一份部署在不同多轮会话负载下的表现。">
   <link rel="stylesheet" href="../home.css">
-  <link rel="stylesheet" href="../navigation.css?v=20261202-education">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="blog.css?v=20261202-reader">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
 <body class="science-archive">
@@ -26,9 +26,9 @@
             <h2>智能体与工具</h2>
             <ul>
               <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
-              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
               <li><a href="../singularity/">玻尔·奇点课堂 <small class="nav-audience">本科师生</small></a></li>
               <li><a href="https://zhizi-lab.bohrium.com/download" target="_blank" rel="noopener">玻尔·智子实验室 <small class="nav-audience">K12 学生</small></a></li>
+              <li class="nav-tool-separate"><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
             </ul>
           </div>
           <div class="nav-group">
@@ -79,28 +79,30 @@
   </nav>
 </header>
   <main id="main" class="journal-page">
-    <nav class="journal-breadcrumb" aria-label="面包屑">
-      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
-    </nav>
+    <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
     <article>
       <header class="journal-mast">
-        <p class="journal-format">文章摘要</p>
-        <h1>我和 AI Agent 一起参加 S5000 部署赛：从“能跑起来”到“跑得更好”</h1>
-        <p class="journal-deck">把模型迁移到 8 张 MTT S5000 后，参赛者和 Agent 逐项排查多轮会话中的延迟与并发瓶颈。</p>
+        <h1>同一套 S5000 方案，为什么 A 榜通过 N22、B 榜通过 N14？</h1>
+        <div class="journal-meta"><span>技术复盘</span><span class="journal-author">本站整理</span><span>发布于　<time datetime="2026-12-02">2026 年 12 月 2 日</time></span></div>
+        <div class="journal-summary"><h2>摘要</h2><p>把 GLM-5.3-Flash 部署到八张 MTT S5000 后，团队尝试过为等待队列重新排序，也追查过新顺序对前缀缓存的影响。A、B 两榜给出的不同成绩，展现了同一份部署在不同多轮会话负载下的表现。</p></div>
       </header>
-      <div class="journal-text">
-        <h2>从最小请求开始</h2>
-        <p>参赛者与 Agent 把 GLM-5.3-Flash 迁移到八张 MTT S5000，希望在保持模型质量和请求语义的前提下，承载更多真实的多轮会话。最初要解决的是能否稳定启动、完成一个最小请求，再确认实际加载的代码、算子和模型配置。</p>
-        <p>评分先检查模型能力，再对一个并发档位内的会话覆盖、错误率、首 token 延迟和输出间隔设门槛。日志里有完成的请求还不够，整个档位都通过才算成绩。</p>
-        <h2>调度与缓存要放在一起看</h2>
-        <p>团队曾尝试为整个等待队列重新排序。新顺序可能打乱本来可以共享的前缀，降低缓存命中率，反而拉长长输入的预填充耗时。下一轮实验缩小了改动范围，回到具体队列的语义，检查什么时候调整优先级、何时恢复。</p>
-        <p>在开发容器里跑通之后，还要把源码、算子、依赖和参数一起冻结。团队重新从镜像冷启动，检查原生扩展与目标环境是否匹配，排除开发容器残留缓存的影响。每轮实验留下当前基线、镜像版本、失败过的方向和下一轮的验收条件。</p>
-        <h2>两张榜单记录了不同负载</h2>
-        <p>在第一阶段的 A 榜样本上，方案是唯一通过 N22 的提交，获得第一。B 榜采用规模更大的独立样本，该方案通过 N14，平均每个输出 token 耗时 47.22 毫秒，排第二；本榜第一名同样通过 N14，平均耗时为 42.94 毫秒。</p>
-        <p>两榜使用的会话样本不同。A 榜的结果体现第一阶段负载下的并发上限，B 榜则暴露了更长尾的请求。在相同并发档位进一步缩小生成间隔，是这次独立复测留下的具体问题。</p>
+      <div class="journal-content">
+        <details class="journal-mobile-toc"><summary>本文目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1">让下一轮请求接得上上一轮</a></li><li><a href="#section-2">排队顺序也会改变计算量</a></li><li><a href="#section-3">把开发环境里的结果带到复测</a></li><li><a href="#section-4">把两张榜单放回各自的负载</a></li></ol></nav></details><nav class="journal-toc" aria-label="文章目录"><strong>本文目录</strong><ol><li><a href="#section-1">让下一轮请求接得上上一轮</a></li><li><a href="#section-2">排队顺序也会改变计算量</a></li><li><a href="#section-3">把开发环境里的结果带到复测</a></li><li><a href="#section-4">把两张榜单放回各自的负载</a></li></ol></nav>
+        <div class="journal-text"><h2 id="section-1">让下一轮请求接得上上一轮</h2>
+<p>在八张 MTT S5000 上把 GLM-5.3-Flash 启动起来，只是迁移的第一步。参赛者与 Agent 先发送一个最小请求，核对实际加载的代码、算子与模型配置。进入多轮会话后，同一个用户还会带着前文继续提问，模型需要理解累积的上下文。当很多用户一起这样做，队列里就同时出现了不同长度、处于不同轮次的请求。</p>
+<p>比赛先验收模型能力，再检查一个并发档位里有多少会话得到完整服务、是否出错、多久返回首个 token、后续输出间隔是否达标。N22 中的 22 指同时承载的逻辑会话数。一轮对话顺利返回只能验证这一次请求，要拿到一个并发档位的成绩，还得满足该档整组会话的条件。</p>
+<figure><img loading="lazy" decoding="async" src="fig-s5000.webp" width="1060" height="452" alt="A 榜通过 22 个并发会话，排名第一；B 榜通过 14 个，排名第二。"><figcaption>编辑配图 · 每格表示一个并发会话。A 榜与 B 榜采用不同的样本，分别记录各自负载上的通过档位。</figcaption></figure><h2 id="section-2">排队顺序也会改变计算量</h2>
+<p>团队曾经尝试给整个等待队列重新排序。直觉上，让当前更合适的请求提前，应该可以缩短等待。但对多轮服务来说，请求之间还有另一层关系。两段输入如果开头相同，服务可能复用这部分此前已经算过的状态。重新排列队列，可能改变这些请求到达计算阶段的时机，连带影响相同前缀的复用。</p>
+<p>一旦缓存没有命中，原先有机会省掉的预填充就要重做。输入越长，这笔计算越值得注意。参赛团队随后把改动缩小到具体队列，检查应当在哪个阶段提高优先级、何时恢复原顺序。要判断某条规则是否合算，排队时间和为处理这些输入实际付出的计算时间需要一起看。公开数据没有把两种时间单独量化，也无法据此给这次调度变化单独计算收益。</p>
+<h2 id="section-3">把开发环境里的结果带到复测</h2>
+<p>阶段性实验结束，团队把源码、算子、依赖和参数固定下来，再从镜像冷启动，检查原生扩展与目标环境能否一起工作。这次启动还有一个作用：让此前留在开发容器里的缓存退出比较。另一台机器如果依赖那些未被写进交付物的状态，就可能复现不了原来的结果。</p>
+<p>参赛者也保留了各轮的基线、镜像版本、尝试失败的方向和下一轮要通过的条件。这样，当某一组会话变慢，工程师可以先定位自己在比较哪两个版本，并判断应当重查排队规则、缓存状态，还是装载的算子。</p>
+<h2 id="section-4">把两张榜单放回各自的负载</h2>
+<div class="reader-table" tabindex="0" role="region" aria-label="数据表"><table><caption>这份提交在两阶段的成绩</caption><thead><tr><th>测试</th><th>通过档位</th><th>名次</th></tr></thead><tbody><tr><td>A 榜第一阶段样本</td><td>N22</td><td>第一，唯一通过 N22</td></tr><tr><td>B 榜独立样本</td><td>N14</td><td>第二，平均每个输出 token 耗时 47.22 毫秒</td></tr></tbody></table>
+</div><p>B 榜使用规模更大的独立会话样本。两榜请求组成不同，因此 N22 和 N14 各自说明方案在那轮样本上通过了哪一级服务要求。到了 B 榜，排名第一的提交也通过 N14，平均每个输出 token 耗时为 42.94 毫秒。这一次真正能横向比较的是同一批会话、相同并发下的输出间隔。至于哪些具体请求让更高档位失守，还需要逐请求记录才能定位。</p></div>
       </div>
     </article>
-    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-codex.html" aria-label="上一篇，Codex 和我一起参加 S5000 部署赛，拿到了 B 榜第一">上一篇</a><a href="./#blogs">返回技术博客</a></nav>
+    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-codex.html" aria-label="上一篇，Codex 参与的八卡推理部署，怎样通过 S5000 的延迟考核？">上一篇</a><a href="./#blogs">返回技术博客</a></nav>
   </main>
 <footer class="science-footer"><div class="science-shell">
   <a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>

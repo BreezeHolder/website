@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2546bf">
-  <title>两个学生和一群 AI Agent，把八卡大模型服务从 N14 推到 N54｜深势科技技术博客</title>
-  <meta name="description" content="在同一套 8 张 A100 上，两名学生与 Agent 优化推理服务，在满足模型能力和响应延迟要求的前提下，把同时会话数从 14 提到 54。">
+  <title>从 14 路到 54 路，两名学生的八卡长会话压测｜深势科技技术博客</title>
+  <meta name="description" content="在相同的八张 A100 上，GLM-5.3-Flash 从同时服务 14 路会话提高到 54 路。这项成绩取决于长对话中的响应延迟，也取决于同一套服务能否继续答对能力测试题。">
   <link rel="stylesheet" href="../home.css">
-  <link rel="stylesheet" href="../navigation.css?v=20261202-education">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="blog.css?v=20261202-reader">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
 <body class="science-archive">
@@ -26,9 +26,9 @@
             <h2>智能体与工具</h2>
             <ul>
               <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
-              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
               <li><a href="../singularity/">玻尔·奇点课堂 <small class="nav-audience">本科师生</small></a></li>
               <li><a href="https://zhizi-lab.bohrium.com/download" target="_blank" rel="noopener">玻尔·智子实验室 <small class="nav-audience">K12 学生</small></a></li>
+              <li class="nav-tool-separate"><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
             </ul>
           </div>
           <div class="nav-group">
@@ -79,24 +79,26 @@
   </nav>
 </header>
   <main id="main" class="journal-page">
-    <nav class="journal-breadcrumb" aria-label="面包屑">
-      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
-    </nav>
+    <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
     <article>
       <header class="journal-mast">
-        <p class="journal-format">文章摘要</p>
-        <h1>两个学生和一群 AI Agent，把八卡大模型服务从 N14 推到 N54</h1>
-        <p class="journal-deck">在同一套 8 张 A100 上，两名学生与 Agent 优化推理服务，在满足模型能力和响应延迟要求的前提下，把同时会话数从 14 提到 54。</p>
+        <h1>从 14 路到 54 路，两名学生的八卡长会话压测</h1>
+        <div class="journal-meta"><span>技术复盘</span><span class="journal-author">本站整理</span><span>发布于　<time datetime="2026-12-02">2026 年 12 月 2 日</time></span></div>
+        <div class="journal-summary"><h2>摘要</h2><p>在相同的八张 A100 上，GLM-5.3-Flash 从同时服务 14 路会话提高到 54 路。这项成绩取决于长对话中的响应延迟，也取决于同一套服务能否继续答对能力测试题。</p></div>
       </header>
-      <div class="journal-text">
-        <h2>长输入改变了优化目标</h2>
-        <p>两名学生参加大模型部署赛，拿到的是固定的 GLM-5.3-Flash、固定的权重和一套八张 A100。开发集里的 311 条会话链包含 722 个请求。完整输入的中位数达到 36,576 个 token，输出中位数却只有约 195 个。模型花相当多的时间读已有对话、处理追加的输入，发起短追问的人还在等第一个字。</p>
-        <p>平台先检查模型能否解题。AIME26 和 GPQA-Diamond 两项成绩都要严格高于 90，才能开始压力测试。之后每轮增加四个并发会话，记录符合响应要求的最高档位。两套服务的档位相同时，再比较平均每个输出 token 的耗时。</p>
-        <h2>哪些改动值得保留</h2>
-        <p>Agent 阅读推理引擎的源码、编写补丁、安排实验并分析日志。两名学生决定接下来查什么，以及什么证据足以接受一次改动。他们通过 bohr CLI、Trisol 和 Wenyon 连接远端环境，一套八卡用来开发，另一套做独立复测。每次参加正式评测的服务只使用一套八卡。</p>
-        <p>实验中，有的改动缩短了局部耗时，并发却始终过不了下一档。还有一次，服务生成的文字读起来依然通顺，回查实现才发现底层计算并未完整执行。复测既要重跑长会话，也要重新检查原先通过的能力题。</p>
-        <h2>N54 衡量的是什么</h2>
-        <p>最终提交在截止前两分多钟创建，获得这场比赛第一名。N14 和 N54 分别表示早期和最终版本在这套模型、硬件和评测条件下通过了 14 个、54 个并发逻辑会话。这个数字记录的是可以同时服务多少路请求；单次生成速度另有指标。</p>
+      <div class="journal-content">
+        <details class="journal-mobile-toc"><summary>本文目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1">先看等在屏幕前的是谁</a></li><li><a href="#section-2">比赛怎样判定一个版本值得压测</a></li><li><a href="#section-3">一句通顺的回答掩盖了什么</a></li><li><a href="#section-4">读懂最后的 54</a></li></ol></nav></details><nav class="journal-toc" aria-label="文章目录"><strong>本文目录</strong><ol><li><a href="#section-1">先看等在屏幕前的是谁</a></li><li><a href="#section-2">比赛怎样判定一个版本值得压测</a></li><li><a href="#section-3">一句通顺的回答掩盖了什么</a></li><li><a href="#section-4">读懂最后的 54</a></li></ol></nav>
+        <div class="journal-text"><h2 id="section-1">先看等在屏幕前的是谁</h2>
+<p>如果只给模型一行问题，再让它连续写几百字，很容易把注意力放在每秒生成多少个 token 上。这场部署赛的请求长得很不一样。开发集有 311 条会话链、722 个请求。完整输入的中位数是 36,576 个 token，输出的中位数约为 195 个。往已有对话里追加一个短问题，服务端面前可能又是一大段上下文，而用户仍在等回复开头的几个字。</p>
+<p>这两个中位数描述的是整组数据，不能相除后当成某条典型请求的耗时比例。它们足以说明该怎样构造测试：把一条会话里的前后轮次留在一起，让多条会话同时推进，同时记录输出阶段的速度。只拿短输入跑一次生成，长对话里发生的等待就看不到了。</p>
+<figure><img loading="lazy" decoding="async" src="fig-n14-n54.webp" width="1060" height="452" alt="开发集完整输入中位数 36,576 token，输出中位数 195 token。"><figcaption>编辑配图 · 开发集的 311 条会话链共包含 722 个请求。图按输入和输出 token 数的中位数绘制。</figcaption></figure><h2 id="section-2">比赛怎样判定一个版本值得压测</h2>
+<p>两名学生拿到固定模型 GLM-5.3-Flash 和固定权重。每个版本先答能力题，AIME26 和 GPQA-Diamond 的成绩都须严格高于 90。过关后，平台让多个逻辑会话同时发请求，每轮把并发调高四路，记录仍能满足响应要求的最高档位。如果两个版本到达同一档，再用平均每个输出 token 的耗时区分高下。</p>
+<p>这样的顺序也给工程师一个排查办法。如果能力分数下降，可以先核查计算是否正确。能答对却跨不过下一档，则值得沿着排队、读入上下文和生成回复这条路径追查。某个部件节省了时间，是否碰巧节省在用户正在等的那段时间，要由整条会话来回答。</p>
+<h2 id="section-3">一句通顺的回答掩盖了什么</h2>
+<p>这支队伍遇到过一个颇有欺骗性的版本：文字读起来正常，回看实现才发现底层计算没有完整执行。另一些版本确实让局部操作更快，但最高并发档位停在原地。两个现象需要不同的证据。前者要重跑能力题并核查执行路径，后者要把改动放回长会话负载，看看整套服务是否受益。</p>
+<p>Agent 读引擎源码、修改代码、调实验和查日志。两名学生决定下一轮检验哪个问题，以及怎样的结果才足以留下补丁。他们通过 bohr CLI、Trisol 和 Wenyon 连接远端环境，一套八卡用于开发，另一套独立复测。正式成绩来自单套八卡。开发和复测分开，能让一次看似成功的改动再接受一轮独立检验。</p>
+<h2 id="section-4">读懂最后的 54</h2>
+<p>队伍在截止前两分多钟创建最终提交，以 N54 获得第一。与早期 N14 相比，同一套八卡多接住了 40 路并发会话，档位数值约为原来的 3.86 倍。这个比值只回答同时能服务多少路。若要知道单个用户的文字是否也快了 3.86 倍，还需要比较两版的单会话延迟或每个输出 token 的耗时。将这项结果用来估算自己的服务容量时，首先要比对的，是用户的上下文长度、追问方式和延迟要求。</p></div>
       </div>
     </article>
     <nav class="journal-related" aria-label="博客文章导航"><a href="./#blogs">返回技术博客</a><a href="blog-kimi.html" aria-label="下一篇，深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？">下一篇</a></nav>

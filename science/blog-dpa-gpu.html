@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2546bf">
-  <title>不懂 GPU 内核，也能和 Agent 一起拿下 DPA 部署赛第一名｜深势科技技术博客</title>
-  <meta name="description" content="在 PPU810E 上部署 DPA 时，Agent 负责重构算子，参赛者逐项核验优化后的计算是否仍符合物理规律。">
+  <title>DPA 部署赛的 4.3243 倍加速，怎样经得住九个场景复测｜深势科技技术博客</title>
+  <meta name="description" content="一名熟悉分子动力学、此前没有 GPU 或 PPU 内核开发经验的参赛者，用 Agent 为 DPA4C Nano 搭建专用执行引擎。硅体系的精度失守和铜镍体系的整步变慢，分别改变了团队对优化的取舍。">
   <link rel="stylesheet" href="../home.css">
-  <link rel="stylesheet" href="../navigation.css?v=20261202-education">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="blog.css?v=20261202-reader">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
 <body class="science-archive">
@@ -26,9 +26,9 @@
             <h2>智能体与工具</h2>
             <ul>
               <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
-              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
               <li><a href="../singularity/">玻尔·奇点课堂 <small class="nav-audience">本科师生</small></a></li>
               <li><a href="https://zhizi-lab.bohrium.com/download" target="_blank" rel="noopener">玻尔·智子实验室 <small class="nav-audience">K12 学生</small></a></li>
+              <li class="nav-tool-separate"><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
             </ul>
           </div>
           <div class="nav-group">
@@ -79,27 +79,29 @@
   </nav>
 </header>
   <main id="main" class="journal-page">
-    <nav class="journal-breadcrumb" aria-label="面包屑">
-      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
-    </nav>
+    <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
     <article>
       <header class="journal-mast">
-        <p class="journal-format">文章摘要</p>
-        <h1>不懂 GPU 内核，也能和 Agent 一起拿下 DPA 部署赛第一名</h1>
-        <p class="journal-deck">在 PPU810E 上部署 DPA 时，Agent 负责重构算子，参赛者逐项核验优化后的计算是否仍符合物理规律。</p>
+        <h1>DPA 部署赛的 4.3243 倍加速，怎样经得住九个场景复测</h1>
+        <div class="journal-meta"><span>技术复盘</span><span class="journal-author">本站整理</span><span>发布于　<time datetime="2026-12-02">2026 年 12 月 2 日</time></span></div>
+        <div class="journal-summary"><h2>摘要</h2><p>一名熟悉分子动力学、此前没有 GPU 或 PPU 内核开发经验的参赛者，用 Agent 为 DPA4C Nano 搭建专用执行引擎。硅体系的精度失守和铜镍体系的整步变慢，分别改变了团队对优化的取舍。</p></div>
       </header>
-      <div class="journal-text">
-        <h2>从一个熟悉的研究工具出发</h2>
-        <p>这位参赛者平时使用分子动力学工具，此前没有 GPU 或 PPU 内核开发经验。比赛要求在一张 PPU810E 96 GB 上运行 DPA4C Nano，让完整模拟步加快，同时满足物理精度要求。底层算子和流水线由 Agent 编写，参赛者负责设定目标、检查物理结果并决定下一轮实验。</p>
-        <p>早期版本沿用 DeePMD/Kokkos，正式综合加速比为 1.17232。后来，团队转向 PPU 原生实现，为 DPA4C 搭建专用执行引擎，再把它接回模拟流程。</p>
-        <h2>更快的一次计算，为何没有被采用</h2>
-        <p>一次实验用长度为 256 的查找表代替部分径向计算。单次计算变快了，大规模硅体系却因精度损失未能通过动力学校验。团队把查找表长度改到 384，再跑模拟。另一次，Agent 把多项计算融合起来；放到铜镍体系里，整步耗时反而增加。</p>
-        <p>每一轮结束时，参赛者都让 Agent 写下代码版本、尝试过的路线和被否决的原因。下一轮先读这些记录，才开始改代码。这让新的 Agent 能接着检查尚未解决的问题，也避免重复提交已知会破坏物理精度的改动。</p>
-        <h2>4.3243 倍如何计算</h2>
-        <p>每个材料与规模组合做三次配对测试，取相对基线加速比的中位数，再对九个场景取几何平均。按这个口径，最终方案的综合加速比为 4.3243 倍，获得本场部署赛第一名。分数衡量的是完整分子动力学步，包含原子状态持续演化时真正执行的工作。</p>
+      <div class="journal-content">
+        <details class="journal-mobile-toc"><summary>本文目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1">先决定拿哪一段程序计时</a></li><li><a href="#section-2">一张更快的表为什么要改大</a></li><li><a href="#section-3">融合几个算子，再看整步</a></li><li><a href="#section-4">把九种场景还原为一个成绩</a></li></ol></nav></details><nav class="journal-toc" aria-label="文章目录"><strong>本文目录</strong><ol><li><a href="#section-1">先决定拿哪一段程序计时</a></li><li><a href="#section-2">一张更快的表为什么要改大</a></li><li><a href="#section-3">融合几个算子，再看整步</a></li><li><a href="#section-4">把九种场景还原为一个成绩</a></li></ol></nav>
+        <div class="journal-text"><h2 id="section-1">先决定拿哪一段程序计时</h2>
+<p>在一张 96 GB 的 PPU810E 上把 DPA4C Nano 跑快，第一步是选定秒表的起止点。分子动力学要一遍遍计算模型、推进原子状态。一个算子的延迟哪怕大幅缩短，只要整步模拟花的时间差不多，研究者等一段轨迹的时间就很难有明显变化。比赛因此同时考查完整模拟步的加速效果和物理精度。</p>
+<p>参赛者熟悉模拟工具，却是第一次做这一类内核开发。他把底层算子和流水线的编写交给 Agent，自己负责给出计算目标、核对模拟结果。沿用 DeePMD/Kokkos 的早期版本拿到了 1.17232 倍正式综合加速比。这给后续工作留下一份可对照的成绩。团队随后改走 PPU 原生路线，为 DPA4C 构建专用执行引擎，再接回原来的模拟流程。</p>
+<figure><img loading="lazy" decoding="async" src="fig-dpa-gpu.webp" width="1060" height="452" alt="早期版本的正式综合加速比为 1.17232 倍，最终版本达到 4.3243 倍。"><figcaption>编辑配图 · 两次综合分都相对于比赛基线，按九个材料与规模组合的加速比取几何平均。</figcaption></figure><h2 id="section-2">一张更快的表为什么要改大</h2>
+<p>团队尝试把部分径向计算换成查表。长度为 256 的表让单次计算更快，但大规模硅体系未通过动力学校验。对参赛者来说，秒表记录下的收益是真实的，体系演化暴露的精度损失也是真实的。团队把表长改到 384，重新运行模拟，让校验结果决定这个候选版本能否继续。</p>
+<p>从 256 到 384，表项数增加了一半。这个数字能说明他们愿意为精度重新付出空间。要知道误差缩小了多少、换成其他材料是否同样适用，还得靠模拟作答。若在自己关心的体系上重复这项实验，值得同时保存表长、总步时和动力学校验结果。否则，下次只翻到一张耗时表，就可能再次选中那个更快却不合格的版本。</p>
+<h2 id="section-3">融合几个算子，再看整步</h2>
+<p>另一次，Agent 把多项计算合并。铜镍体系跑完一整步，反而比原来更慢。这个反例和硅体系不同，光看完整步计时就已经足以让团队重新审视改动。公开记录没有给出导致回退的具体硬件瓶颈。想把这条经验迁移到另一个模型，可以先固定材料、规模、设备和输入，只切换融合前后的实现。这样才能判断新场景里是否也出现同样的代价。</p>
+<p>队伍还保留了被否决的版本。每轮结束，Agent 记下代码版本、已经试过的路线和否决原因。接手下一轮的 Agent 据此知道，查表方案该先盯哪种材料的精度，融合方案该先复测哪种体系的步时。一次失败就这样省下了下一轮重复排查的时间。</p>
+<h2 id="section-4">把九种场景还原为一个成绩</h2>
+<p>最终成绩 4.3243 倍是这样得出的：每个材料与规模组合做三次配对测试，先取相对比赛基线加速比的中位数，再对九个场景的中位数取几何平均。这一版本获得该场部署赛第一。它和早期的 1.17232 倍使用同一参照，两个倍数不能再相乘。若读者最关心大规模硅或铜镍体系，还应单独查看相应场景的精度和耗时。那里记录的才是自己每天要跑的那一题究竟快了多少。</p></div>
       </div>
     </article>
-    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-kimi.html" aria-label="上一篇，深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-dpa4c.html" aria-label="下一篇，我+DPA4C+Agent + PPU：我们怎样把分子动力学部署做到约 3.85 倍加速">下一篇</a></nav>
+    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-kimi.html" aria-label="上一篇，深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-dpa4c.html" aria-label="下一篇，九组分子动力学模拟，怎样测出 DPA4C 的 3.855 倍加速？">下一篇</a></nav>
   </main>
 <footer class="science-footer"><div class="science-shell">
   <a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>
