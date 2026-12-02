@@ -1,49 +1,119 @@
 (() => {
   const header = document.querySelector('.site-header');
-  const menu = header.querySelector('.site-nav');
-  const toggle = header.querySelector('.site-menu-toggle');
+  if (!header) return;
+
+  const nav = header.querySelector('.site-nav');
+  const menuButton = header.querySelector('.site-menu-toggle');
+  const triggers = [...nav.querySelectorAll('.nav-trigger')];
+  const panels = new Map(triggers.map(button => [
+    button, document.getElementById(button.getAttribute('aria-controls'))
+  ]));
+  const destinations = [...nav.querySelectorAll('.nav-panel a[href]')];
   const desktop = matchMedia('(min-width: 961px)');
-  const links = [...menu.querySelectorAll('a')];
-  const currentPage = menu.querySelector('[aria-current="page"]');
+  let expanded = null;
+  let preview = false;
+  let hoverTimer;
 
-  function isOpen() {
-    return toggle.getAttribute('aria-expanded') === 'true';
+  function cancelHover() {
+    clearTimeout(hoverTimer);
   }
 
-  function closeMenu() {
-    toggle.setAttribute('aria-expanded', 'false');
-  }
-
-  function markCurrentLocation() {
-    let selected;
-    if (location.hash) {
-      selected = links.find(link => link.pathname === location.pathname && link.hash === location.hash);
+  function showPanel(next = null, hover = false) {
+    cancelHover();
+    if (expanded) {
+      expanded.setAttribute('aria-expanded', 'false');
+      panels.get(expanded).hidden = true;
     }
-    links.forEach(link => link.removeAttribute('aria-current'));
-    if (selected && selected !== currentPage) selected.setAttribute('aria-current', 'location');
-    else if (currentPage) currentPage.setAttribute('aria-current', 'page');
+    expanded = next;
+    preview = hover;
+    if (expanded) {
+      expanded.setAttribute('aria-expanded', 'true');
+      panels.get(expanded).hidden = false;
+    }
   }
 
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())));
-  menu.addEventListener('click', closeMenu);
+  function closeNavigation() {
+    showPanel();
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+
+  function markLocation() {
+    for (const link of destinations) {
+      const here = link.origin === location.origin && link.pathname === location.pathname;
+      if (here && location.hash && link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  menuButton.hidden = false;
+  menuButton.addEventListener('click', () => {
+    const wasOpen = menuButton.getAttribute('aria-expanded') === 'true';
+    showPanel();
+    menuButton.setAttribute('aria-expanded', String(!wasOpen));
+  });
+
+  triggers.forEach(button => {
+    button.addEventListener('click', () => {
+      showPanel(expanded === button && !preview ? null : button);
+    });
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      showPanel(button);
+      const first = panels.get(button).querySelector('a[href], button:not([disabled])');
+      if (first) first.focus();
+    });
+    button.addEventListener('pointerenter', event => {
+      if (!desktop.matches || event.pointerType !== 'mouse' || expanded === button) return;
+      if (expanded && panels.get(expanded).contains(document.activeElement)) return;
+      cancelHover();
+      hoverTimer = setTimeout(() => showPanel(button, true), 130);
+    });
+    button.addEventListener('pointerleave', cancelHover);
+  });
+
+  header.addEventListener('pointerleave', () => {
+    cancelHover();
+    if (preview) showPanel();
+  });
+  nav.addEventListener('pointerover', event => {
+    if (preview && event.target.closest('.nav-direct')) showPanel();
+  });
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    // Keep a visible focus point when the destination opens in another tab.
+    if (link.target === '_blank' && expanded) {
+      (desktop.matches ? expanded : menuButton).focus({preventScroll: true});
+    }
+    closeNavigation();
+  });
   header.addEventListener('focusout', event => {
-    if (!header.contains(event.relatedTarget)) closeMenu();
+    if (!event.relatedTarget) return;
+    if (!header.contains(event.relatedTarget)) closeNavigation();
+    else if (expanded && !expanded.closest('.nav-item').contains(event.relatedTarget)) showPanel();
   });
   document.addEventListener('click', event => {
-    if (!header.contains(event.target)) closeMenu();
+    if (!header.contains(event.target)) closeNavigation();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && isOpen()) {
-      closeMenu();
-      toggle.focus();
-    }
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    if (expanded) {
+      const button = expanded;
+      showPanel();
+      button.focus();
+    } else if (menuButton.getAttribute('aria-expanded') === 'true') {
+      closeNavigation();
+      menuButton.focus();
+    } else return;
+    event.preventDefault();
   });
-  desktop.addEventListener('change', closeMenu);
-  window.addEventListener('pageshow', () => {
-    closeMenu();
-    markCurrentLocation();
+
+  desktop.addEventListener('change', closeNavigation);
+  window.addEventListener('pageshow', closeNavigation);
+  window.addEventListener('hashchange', () => {
+    closeNavigation();
+    markLocation();
   });
-  window.addEventListener('hashchange', markCurrentLocation);
-  markCurrentLocation();
+  markLocation();
 })();

@@ -21,10 +21,27 @@
       panels[i].hidden = i!==index;
     });
   }
+  const dataButton = document.getElementById('scientific-data');
+  const dataDialog = document.getElementById(dataButton.dataset.open);
+  const infraIndex = panels.findIndex(panel => panel.id === 'cap-infra');
+
   function selectFromHash() {
+    if (location.hash === '#scientific-data') {
+      selectTab(infraIndex);
+      if (!dataDialog.open) {
+        dataButton.focus({preventScroll: true});
+        dataButton.scrollIntoView({block: 'center', behavior: 'instant'});
+        dataDialog.showModal();
+      }
+      return;
+    }
+    if (dataDialog.open) dataDialog.close();
     const matched = tabs.findIndex(tab => tab.hash === window.location.hash);
     if (matched !== -1) selectTab(matched);
   }
+  dataDialog.addEventListener('close', () => {
+    if (location.hash === '#scientific-data') history.replaceState(history.state, '', '#cap-infra');
+  });
   selectTab(0); selectFromHash();
   window.addEventListener('hashchange',selectFromHash);
 
