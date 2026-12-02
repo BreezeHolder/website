@@ -115,7 +115,9 @@
   });
 
   desktop.addEventListener('change', closeNavigation);
-  window.addEventListener('pageshow', closeNavigation);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) closeNavigation();
+  });
   window.addEventListener('hashchange', () => {
     closeNavigation();
     markLocation();
