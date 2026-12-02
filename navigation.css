@@ -102,6 +102,7 @@
 }
 .nav-panel ul { list-style: none; padding: 0; margin: 0; }
 .nav-panel li { padding: 0; margin: 0; }
+.nav-group .nav-tool-separate { margin-top: 4px; padding-top: 4px; border-top: 1px solid #d9dfeb; }
 .nav-panel li > :is(a, .nav-pending) {
   display: flex;
   align-items: baseline;

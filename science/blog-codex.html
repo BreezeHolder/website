@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2546bf">
-  <title>Codex 和我一起参加 S5000 部署赛，拿到了 B 榜第一｜深势科技技术博客</title>
-  <meta name="description" content="在 S5000 部署赛 B 榜的独立复测中，服务同时支撑 14 个会话，每个输出 token 用时 42.94 毫秒。">
+  <title>Codex 参与的八卡推理部署，怎样通过 S5000 的延迟考核？｜深势科技技术博客</title>
+  <meta name="description" content="一次本地压测中，服务在 N18 档的输出间隔已经降到 P95 约 93 毫秒，长输入却迟迟拿不到第一个 token。这条失败记录有助于理解另一项成绩：在 B 榜独立复测中，这支队伍通过了 N14，平均每个输出 token 耗时 42.94 毫秒，排名第一。">
   <link rel="stylesheet" href="../home.css">
-  <link rel="stylesheet" href="../navigation.css?v=20261202-education">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="blog.css?v=20261202-reader">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
 <body class="science-archive">
@@ -26,9 +26,9 @@
             <h2>智能体与工具</h2>
             <ul>
               <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
-              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
               <li><a href="../singularity/">玻尔·奇点课堂 <small class="nav-audience">本科师生</small></a></li>
               <li><a href="https://zhizi-lab.bohrium.com/download" target="_blank" rel="noopener">玻尔·智子实验室 <small class="nav-audience">K12 学生</small></a></li>
+              <li class="nav-tool-separate"><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
             </ul>
           </div>
           <div class="nav-group">
@@ -79,27 +79,29 @@
   </nav>
 </header>
   <main id="main" class="journal-page">
-    <nav class="journal-breadcrumb" aria-label="面包屑">
-      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
-    </nav>
+    <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
     <article>
       <header class="journal-mast">
-        <p class="journal-format">文章摘要</p>
-        <h1>Codex 和我一起参加 S5000 部署赛，拿到了 B 榜第一</h1>
-        <p class="journal-deck">在 S5000 部署赛 B 榜的独立复测中，服务同时支撑 14 个会话，每个输出 token 用时 42.94 毫秒。</p>
+        <h1>Codex 参与的八卡推理部署，怎样通过 S5000 的延迟考核？</h1>
+        <div class="journal-meta"><span>技术复盘</span><span class="journal-author">本站整理</span><span>发布于　<time datetime="2026-12-02">2026 年 12 月 2 日</time></span></div>
+        <div class="journal-summary"><h2>摘要</h2><p>一次本地压测中，服务在 N18 档的输出间隔已经降到 P95 约 93 毫秒，长输入却迟迟拿不到第一个 token。这条失败记录有助于理解另一项成绩：在 B 榜独立复测中，这支队伍通过了 N14，平均每个输出 token 耗时 42.94 毫秒，排名第一。</p></div>
       </header>
-      <div class="journal-text">
-        <h2>除了生成速度，还要等多久才能看到第一个字</h2>
-        <p>S5000 部署内测要求在八卡上运行固定模型，支持长会话和工具调用。新来的长输入要经过预填充，可能打断已经开始生成的请求；如果一直优先照顾正在生成的请求，新来的用户又可能等很久。竞赛同时检查首 token 延迟和生成过程中的速度。</p>
-        <p>参赛者让 Codex 保留全部专家，把优化集中在算子、投机解码和调度上。一次本地实验将 N18 下每个输出 token 的耗时压到了 P95 约 93 毫秒，但长输入的首字等待依然过长，整档仍未通过。</p>
-        <h2>能力未过线时，先查服务实际交付了什么</h2>
-        <p>收到未通过能力门槛的反馈后，团队逐一检查工具调用的格式、最终答案处理、自然结束和长上下文的行为。Codex 读日志、复现问题，将有证据的原因与待验证的假设分开记录。确认同一份模型仍能完成规定任务，才继续压测。</p>
-        <p>远端实验也需要可比。团队发现两次实验记录中的驱动版本不同，随后把驱动、容器、启动参数、预热和负载都纳入核对。交付时再从一组明确需要的生产文件重建镜像，在独立环境中验证启动。</p>
-        <h2>B 榜怎样区分同样的 N14</h2>
-        <p>最终 B 榜独立复测包含 341 条会话链、5,150 个请求。提交版本通过 N14，可同时服务 14 个逻辑会话，平均每个输出 token 耗时 42.94 毫秒，排名第一。这个结果与评测负载、模型能力和延迟门槛共同对应，单独看一个本地速度数字无法复现这一名次。</p>
+      <div class="journal-content">
+        <details class="journal-mobile-toc"><summary>本文目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1">生成得快，新的请求仍然可能等很久</a></li><li><a href="#section-2">N18 的一次失败记录</a></li><li><a href="#section-3">修复性能之前，先找出能力检查为何失败</a></li><li><a href="#section-4">B 榜如何决定第一名</a></li></ol></nav></details><nav class="journal-toc" aria-label="文章目录"><strong>本文目录</strong><ol><li><a href="#section-1">生成得快，新的请求仍然可能等很久</a></li><li><a href="#section-2">N18 的一次失败记录</a></li><li><a href="#section-3">修复性能之前，先找出能力检查为何失败</a></li><li><a href="#section-4">B 榜如何决定第一名</a></li></ol></nav>
+        <div class="journal-text"><h2 id="section-1">生成得快，新的请求仍然可能等很久</h2>
+<p>S5000 部署内测要求参赛者在八张卡上运行固定模型，支持长会话和工具调用。设想两位用户同时使用服务：一位的答案已经开始逐字输出，另一位刚发来很长的输入。前一位希望下一段文字尽快出现，后一位首先要等模型读完输入，才能看到开头。两个等待过程都占用同一组设备。</p>
+<p>服务处理中，读取输入并准备好生成所需的状态通常称为预填充，随后是逐步生成 token 的解码。给预填充分配更多计算时间，可能让正在生成的请求出现停顿；一味优先解码，新进入的长请求又可能排队过久。竞赛分别考察首 token 等待时间和后续输出速度，这给调度器提出了两道不同的问题。</p>
+<figure><img loading="lazy" decoding="async" src="fig-codex.webp" width="1060" height="452" alt="B 榜完整档位有 341 条会话链、5,150 个请求，最终通过 N14，平均每输出一个 token 耗时 42.94 毫秒。"><figcaption>编辑配图 · 图中的规模和成绩来自 S5000 部署赛 B 榜独立复测。</figcaption></figure><h2 id="section-2">N18 的一次失败记录</h2>
+<p>团队让 Codex 参与算子、投机解码及调度的优化，保留了模型的全部专家。一次本地实验中，N18 档的每个输出 token 耗时已降至 P95 约 93 毫秒，长输入的首 token 等待仍然过长，该档没有通过。若只保存一张生成速度的曲线，就很容易把这次实验记成成功，随后继续优化已经不构成主要障碍的环节。</p>
+<p>P95 给出了这次测量分布中第 95 百分位的位置。它回答较慢的一端要等多久，平均值则综合全部观测。后面 B 榜给出的 42.94 毫秒是另一次负载与并发下的均值，两组数字各有用途，不能拿来相除计算“加速倍数”。</p>
+<h2 id="section-3">修复性能之前，先找出能力检查为何失败</h2>
+<p>团队还遇到过模型能力未达到门槛的反馈。工具调用有无按预期格式返回、最终答案有没有被正确交付、生成是否自然结束，以及长上下文中服务的行为是否一致，都可能影响评分。参赛者和 Codex 回到日志逐项复现，将已有证据指向的问题和仍需验证的解释分别记录。服务重新满足规定任务后，压测结果才有继续比较的意义。</p>
+<p>远端两次实验使用的驱动版本也曾出现差异。团队把驱动、容器、启动参数、预热方式和负载纳入核对，还用交付所需的生产文件重建镜像，在独立环境验证启动。这样做至少能排除一种歧义：当两次运行表现不同，可以先确认两者是否真的在运行同一套服务。</p>
+<h2 id="section-4">B 榜如何决定第一名</h2>
+<p>B 榜独立复测覆盖 341 条会话链、5,150 个请求。这份提交通过 N14，即在本轮规则下同时承载 14 个逻辑会话，平均每个输出 token 耗时 42.94 毫秒。同榜另一份方案也通过了 N14，平均耗时为 47.22 毫秒，排在第二。这里可以直接比较生成速度，因为两项成绩来自同一轮、同一档位的独立复测。这个第一名同时包含完整服务通过验收和输出间隔更短两层信息。</p></div>
       </div>
     </article>
-    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-chip.html" aria-label="上一篇，一块没有说明书的芯片，和一支 AI 实验队">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-s5000.html" aria-label="下一篇，我和 AI Agent 一起参加 S5000 部署赛：从“能跑起来”到“跑得更好”">下一篇</a></nav>
+    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-chip.html" aria-label="上一篇，插值表缩小了四分之一，为什么这块 PPU 反而跑得更慢？">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-s5000.html" aria-label="下一篇，同一套 S5000 方案，为什么 A 榜通过 N22、B 榜通过 N14？">下一篇</a></nav>
   </main>
 <footer class="science-footer"><div class="science-shell">
   <a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>

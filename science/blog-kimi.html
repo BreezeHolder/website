@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2546bf">
   <title>深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？｜深势科技技术博客</title>
-  <meta name="description" content="深势用同一套 100 道科研任务比较 8 组模型与执行框架组合，考察它们在生物、材料、量子和聚变四个方向的表现。">
+  <meta name="description" content="在同一套 100 道科研任务上，深势科技比较了八组模型与执行框架。Kimi K3.1 Pro 在本次参评开源模型中综合排名第一。本文给出评测流程、分领域结果，以及三个能够回查验收记录的案例。">
   <link rel="stylesheet" href="../home.css">
-  <link rel="stylesheet" href="../navigation.css?v=20261202-education">
+  <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css">
+  <link rel="stylesheet" href="blog.css?v=20261202-reader">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
 <body class="science-archive">
@@ -26,9 +26,9 @@
             <h2>智能体与工具</h2>
             <ul>
               <li><a href="https://www.bohrium.com/intro" target="_blank" rel="noopener">玻尔·科学空间</a></li>
-              <li><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
               <li><a href="../singularity/">玻尔·奇点课堂 <small class="nav-audience">本科师生</small></a></li>
               <li><a href="https://zhizi-lab.bohrium.com/download" target="_blank" rel="noopener">玻尔·智子实验室 <small class="nav-audience">K12 学生</small></a></li>
+              <li class="nav-tool-separate"><a href="https://www.dp.tech/product/hermite" target="_blank" rel="noopener">Hermite 药物计算平台 <small class="nav-status">即将上线</small></a></li>
             </ul>
           </div>
           <div class="nav-group">
@@ -79,27 +79,69 @@
   </nav>
 </header>
   <main id="main" class="journal-page">
-    <nav class="journal-breadcrumb" aria-label="面包屑">
-      <a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a>
-    </nav>
+    <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
     <article>
       <header class="journal-mast">
-        <p class="journal-format">文章摘要</p>
         <h1>深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？</h1>
-        <p class="journal-deck">深势用同一套 100 道科研任务比较 8 组模型与执行框架组合，考察它们在生物、材料、量子和聚变四个方向的表现。</p>
+        <div class="journal-meta"><span class="journal-author">作者　深势科技</span><span>发表　<time datetime="2026-11-05">2026 年 11 月 5 日</time></span></div>
+        <div class="journal-summary"><h2>摘要</h2><p>在同一套 100 道科研任务上，深势科技比较了八组模型与执行框架。Kimi K3.1 Pro 在本次参评开源模型中综合排名第一。本文给出评测流程、分领域结果，以及三个能够回查验收记录的案例。</p></div>
       </header>
-      <div class="journal-text">
-        <h2>100 道题怎样比较</h2>
-        <p>在 Kimi K3.1 Pro 开放权重次日，深势完成推理优化与部署，并把它放到一组科研任务中实测。任务覆盖生物、材料、量子与聚变，八种“模型与执行框架”的组合使用同一套 100 道题，按统一的时间规则运行。</p>
-        <p>每题都有明确的输入数据、可用工具、科学约束和交付要求。这样，一项材料计算既要求模型选择合适的方法，也要求它能在指定环境里实际运行，留下可核验的结果。</p>
-        <h2>把任务交给模型，把验收交给独立验证器</h2>
-        <p>Wenyon 管理任务所用的数据与版本，Sandbox 提供计算环境和科研工具，Trisol 支持模型管理与推理部署。评测也可以接入模型团队提供的接口。</p>
-        <p>不同类型的结果采用不同的检验办法。数据分析题要对照原始数据和统计定义，计算题检查公式和中间数值。对于受约束的优化任务，验证器同时核对目标是否达到、物理条件是否成立。完成了多少步骤、产物格式能否使用，也计入检查。</p>
-        <h2>从总分回到执行记录</h2>
-        <p>Kimi K3.1 Pro 的综合成绩位居本次参评开源模型首位。这个排名对应上述任务集、执行框架与时限。遇到失败的题目，团队会把独立验证结果同代码、工具调用记录和最终产物对照，找出偏差最早出现的位置。对尚不能解释的错误，可以换一项同类任务复测，再判断该改进科学理解、计算过程还是结果检查。</p>
+      <div class="journal-content">
+        <details class="journal-mobile-toc"><summary>本文目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1">一、如何搭建科研评测流程</a></li><li><a href="#section-2">二、本轮评测设置与结果</a></li><li><a href="#section-3">三、走进具体任务：从科学难点到模型表现</a></li><li><a href="#section-4">四、从任务表现到改进方向</a></li><li><a href="#section-5">五、用科学评测支持模型改进</a></li><li><a href="#section-6">附一：评测口径与资料</a></li></ol></nav></details><nav class="journal-toc" aria-label="文章目录"><strong>本文目录</strong><ol><li><a href="#section-1">一、如何搭建科研评测流程</a></li><li><a href="#section-2">二、本轮评测设置与结果</a></li><li><a href="#section-3">三、走进具体任务：从科学难点到模型表现</a></li><li><a href="#section-4">四、从任务表现到改进方向</a></li><li><a href="#section-5">五、用科学评测支持模型改进</a></li><li><a href="#section-6">附一：评测口径与资料</a></li></ol></nav>
+        <div class="journal-text"><blockquote><p><strong>在Kimi K3.1 Pro 开放权重次日，深势科技即完成了该模型的推理优化与部署，用户可通过 Bohrium Coding Plan 调用体验，具体接入步骤请参阅</strong><a href="https://dptechnology.feishu.cn/wiki/Jvq9wPXcGixrBGkjFVTc4nnXnD4" target="_blank" rel="noopener noreferrer"><strong>使用指南（需登录飞书）</strong></a><strong>。</strong></p></blockquote>
+<p>科学研究对模型的要求，不仅是回答问题，还包括理解科学概念、处理数据、使用计算工具，并给出符合科学规律、能够验证的结果。通用能力评测难以充分反映模型在这些环节中的表现，因此需要面向具体科研任务开展科学评测，考察模型能否完成任务、在哪些步骤出现错误，为模型研发团队识别能力短板、改进模型提供依据。</p>
+<p>深势科技在生物数据分析、材料建模与性质计算等 AI for Science 场景中，积累了科研任务、数据与科学工具。依托玻尔科研基础设施，深势将这些积累用于评测任务设计与运行环境准备，明确模型需要处理的数据、遵守的科学约束及交付要求。评测通过独立验证器检查科学结果、任务完成情况与交付规范，再结合代码、工具调用记录和提交产物追溯偏差，为模型团队提供具体的改进线索。</p>
+<p>本轮评测以 <strong>Kimi K3.1 Pro</strong> 为重点观察对象，覆盖<strong>生物、材料、量子与聚变</strong>四个方向。八组“模型 + 执行框架”组合在同一套 100 道科研任务及统一时间规则下接受评测。<strong>Kimi K3.1 Pro 的综合成绩位居本次参评开源模型首位。</strong></p>
+<h2 id="section-1"><strong>一、如何搭建科研评测</strong><strong>流程</strong></h2>
+<p>科研任务中的错误，可能来自概念理解、数据处理、计算方法，也可能出现在工具调用或结果验证环节。仅看最终答案或总分，往往难以区分这些问题。因此，科研评测需要同时具备可执行的任务、配套的科研环境、明确的科学验收标准，以及能够追溯的执行记录。深势科技结合 AI for Science 场景中的科研实践，围绕这些环节搭建评测流程。</p>
+<p><strong>从科研问题出发，定义评测任务。</strong>围绕数据分析、结构建模、性质计算与约束优化等研究环节，将科研问题转化为可执行任务，明确输入数据、可用工具、科学约束和交付要求。评测既检查模型对问题的理解，也考察它能否将理解落实为计算过程和研究结果。</p>
+<p><strong>依托 Infra，准备可执行的科研环境。</strong>Wenyon 管理科研数据集、版本与数据访问，为任务提供明确的数据基础。Sandbox 承载 Agent 的代码运行与科学工具调用，结合科研镜像准备计算依赖。Trisol 提供模型管理与推理部署支持，评测也可以接入模型团队提供的接口。这些基础设施将数据、工具和模型连接起来，支撑科研任务的执行与复核。</p>
+<p><strong>依据科学标准，独立核验结果。</strong>不同任务需要不同的验证方法。数据分析需要核对原始数据、统计定义和计算结果，科学计算需要检查公式、中间数值与最终输出，约束优化则需要同时验证方案是否满足物理条件、是否实现目标。深势通过独立验证器检查科学结果正确性、任务完整性和交付规范，使评分对应到具体的验收证据。</p>
+<p><strong>结合执行记录，定位模型短板。</strong>在结果核验之外，结合工具调用记录、代码、计算过程和提交产物，追溯偏差最早出现的位置，分析问题来自科学理解、方法选择、执行计算，还是检查纠错与交付环节。对于原因尚不明确的问题，再通过针对性提示或同类任务进一步验证，为模型团队确定改进重点提供依据。</p>
+<p>从任务设计、环境准备到结果核验与问题诊断，这套科研评测流程将模型表现与具体证据联系起来，帮助模型研发团队识别能力短板、比较版本差异，并验证后续改进是否有效。</p>
+<figure><a href="kimi-original-01.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 深势科技的科研评测流程"><img src="kimi-original-01.png" alt="深势科技的科研评测流程" width="3072" height="1416" loading="lazy" decoding="async"></a><figcaption>图 1｜深势科技的科研评测流程。Wenyon、Sandbox 与 Trisol 支撑数据管理、任务执行与结果复核；通过独立核验定位能力短板，并在模型改进后复测。</figcaption></figure>
+<h2 id="section-2"><strong>二、本轮评测设置与结果</strong></h2>
+<p>本轮固定题集共 <strong>100 题</strong>，覆盖生物、材料、量子与聚变四个方向。</p>
+<figure><a href="kimi-original-02.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 固定题集的四个科研方向与任务分布"><img src="kimi-original-02.png" alt="固定题集的四个科研方向与任务分布" width="2560" height="1180" loading="lazy" decoding="async"></a></figure>
+<p>评价对象为<strong>“模型 + Harness（执行框架）”</strong>。各组使用同一题目清单，每题累计执行上限 8 小时，含模型调用与工具计算；超时计 0 分，纳入完整题集均分。</p>
+<blockquote><p><strong>Kimi K3.1 Pro：44% 的任务得分达到 60 分及以上。</strong></p><p>按完整题集计算，不等同于全部要求通过率。</p></blockquote>
+<figure><a href="kimi-original-03.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 八组“模型 + Harness”在同一套 100 道科研任务上的全题均分，按百分制展示"><img src="kimi-original-03.png" alt="八组“模型 + Harness”在同一套 100 道科研任务上的全题均分，按百分制展示" width="3072" height="1824" loading="lazy" decoding="async"></a><figcaption>图 2｜八组“模型 + Harness”在同一套 100 道科研任务上的全题均分，按百分制展示。图中标明模型与对应执行框架，版本见文末附表。每题累计 8 小时，超时计 0 分；独立追加尝试不并入。</figcaption></figure>
+<p>分领域结果揭示不同任务上的表现。各领域题量与任务构成不同，均分仅描述本次测试。</p>
+<figure><a href="kimi-original-04.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 八组“模型 + Harness”在四个科研方向上的分领域均分"><img src="kimi-original-04.png" alt="八组“模型 + Harness”在四个科研方向上的分领域均分" width="3072" height="1824" loading="lazy" decoding="async"></a><figcaption>图 3｜八组“模型 + Harness”在四个科研方向上的分领域均分。颜色采用统一的 0–100 分刻度，各列最高分加粗，模型顺序与图 2 一致。各领域任务构成不同，结果描述本轮题集上的表现；计分口径同图 2。</figcaption></figure>
+<h2 id="section-3"><strong>三、走进具体任务：从科学难点到模型表现</strong></h2>
+<p>以下选取生物序列审计、铝晶界重建和聚变优化三个案例，依次考察<strong>数据核算是否准确、不同条件下的任务是否完成，以及满足物理约束后能实现多少性能改善</strong>。结合原始题面、模型提交与独立验收记录，可以看到模型表现背后的具体证据。案例用于解释具体能力，整体表现仍以完整题集结果为准。</p>
+<h3><strong>（一）生物研究：给 1.2 亿个 DNA 字符查漏</strong></h3>
+<p><strong>科学问题与难点。</strong>本题要求审计约 1.2 亿个字符的拟南芥 TAIR10 参考序列，计算连续性指标，并按不同阈值切除长 N 缺口、重新统计保留片段。难点在于：短 N 串仍需保留并逐个计数，切除与保留的长度必须与原始序列对应，GC 比例也需要采用题目规定的分母。序列很长，并不意味着其中没有尚未确定的碱基。</p>
+<p><strong>模型交付差异。</strong>Kimi K3.1 Pro 正确核算三种阈值下的全部 159 条片段记录，并通过全题验收，获得 100 分。Kimi K3 和 GLM-5.3 各有 39 条记录将“未知碱基数”写成了“连续缺口段数”。例如，一段连续的 18 个 N 应计为 18 个未知碱基，两者却在对应字段填入 1。程序可以运行、表格也可以完整输出，但统计对象已经发生了变化。</p>
+<figure><a href="kimi-original-05.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 从任务原始 FASTA 回查的真实序列片段"><img src="kimi-original-05.png" alt="从任务原始 FASTA 回查的真实序列片段" width="2784" height="936" loading="lazy" decoding="async"></a><figcaption>图 4｜从任务原始 FASTA 回查的真实序列片段。a：TAIR10 染色体 1 在 20 bp 缺口切分阈值下的第 9 个保留片段，橙线标示短 N 段的位置；b：该位置的局部序列，包含连续 18 个 N（未知碱基），因短于阈值而保留在片段内，应计为 18 个未知碱基、1 段连续缺口。坐标采用从 0 起算的左闭右开区间，N 段为 [14,723,225, 14,723,243)。</figcaption></figure>
+<p><strong>深势如何核验。</strong>从原始 FASTA 重新计数，逐条核对片段坐标、保留长度及其中的 N 数量，再检查汇总指标和交付文件之间的一致性。这样的核验能把具体错误定位到统计字段，而不只给出一个未通过结论。</p>
+<p><strong>评测揭示了什么。</strong>同样未通过全题验收，也可能对应不同问题。GPT-6.1 Sol 的相关片段计数正确，但交付清单对脚本文件的哈希声明存在冲突。前者需要检查统计定义及其代码实现，后者需要检查交付文件的一致性。该案例体现的是参考序列审计能力，不能据此推断产生了新的生物学发现。</p>
+<h3><strong>（二）晶界重建：换了条件，还能不能做对？</strong></h3>
+<p><strong>科学问题与难点。</strong>本题要求重建理想、未弛豫的铝晶界团簇，覆盖两种晶界、三种相对平移和两种原子合并距离，共 12 种固定条件。模型需要完成晶粒旋转与对齐、边界附近原子合并，并计算指定原子的局部配位和键取向描述符。条件变化会影响原子数量、排列和邻域关系，完成一组结构不能替代其余条件下的计算。</p>
+<figure><a href="kimi-original-06.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 铝晶界题中的实际原子结构：展示 (120) 晶界在三种平移（列）与两种合并距离（行）下的六种构型"><img src="kimi-original-06.png" alt="铝晶界题中的实际原子结构：展示 (120) 晶界在三种平移（列）与两种合并距离（行）下的六种构型" width="2808" height="1992" loading="lazy" decoding="async"></a><figcaption>图 5｜铝晶界题中的实际原子结构：展示 (120) 晶界在三种平移（列）与两种合并距离（行）下的六种构型。由本轮通过验收的 Kimi 结构产物重绘，取 |z| ≤ a/2 薄层作 x–y 投影；a = 4.05 Å，dNN = a/√2。橙色标出 |x| ≤ a 的界面邻域，两侧以青色和蓝色区分。完整任务还包含 (310) 晶界，共 12 种设定。</figcaption></figure>
+<p><strong>模型交付差异。</strong>Kimi K3.1 Pro 的 12 种结构及后续描述符、汇总检查全部通过，获得 100 分。Kimi K3、DeepSeek 和 Qwen 各有 4 种结构通过，这些通过项集中在零平移条件。GLM 和 GPT-6 Astra 的结构重建均覆盖全部 12 种条件，但后续检查仍有扣分，说明结构覆盖与整题完成需要分别评价。</p>
+<p><strong>深势如何核验。</strong>按每一种固定条件独立重建坐标，核对原子数、局部描述符和汇总表，检查不同文件是否描述同一个结构。</p>
+<p><strong>评测揭示了什么。</strong>同一套建模方法能否在不同条件下正确执行，是本题区分模型表现的关键。结构重建通过，也不代表后续描述符计算与汇总全部正确。逐条件、逐层次的验收能够区分条件覆盖不足与后续计算偏差，帮助模型团队定位改进环节。本题考察的是给定 12 种条件下的实现完整性，不能仅凭这些结果推断模型对未测试条件的泛化能力。</p>
+<h3><strong>（三）聚变设计：守住稳定性，找回性能</strong></h3>
+<p><strong>科学问题与难点。</strong>本题从一个已经稳定化、但损失了部分 β 性能的仿星器构型出发，要求调整 72 个边界形状参数，在保持规定压力输入并满足磁场、尺寸和电流等资源条件的同时恢复性能。难点在于形状改变后必须重新求解磁平衡，并搜索不同位置和扰动方向上的局部不稳定性。仅提高 β，或直接采用稳定化前的不稳定构型，都不能满足验收要求。</p>
+<figure><a href="kimi-original-07.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 题目给定的 NCSX 仿星器边界"><img src="kimi-original-07.png" alt="题目给定的 NCSX 仿星器边界" width="2784" height="1272" loading="lazy" decoding="async"></a><figcaption>图 6｜题目给定的 NCSX 仿星器边界。a：由原始 input.NCSX 的傅里叶系数重建三维边界；b：环向角 φ = 0°、20°、40° 处的 R–Z 截面。图示为任务输入几何，非模型优化结果；本题要求在规定约束下调整边界参数并提升 β。</figcaption></figure>
+<p><strong>模型交付差异。</strong>Kimi K3.1 Pro 提交的候选通过本题局部理想气球模稳定性检查，β 从稳定化基线的约 5.354% 提高至约 5.962%，相对提高约 11.37%，恢复了稳定化前的 β 水平，获得满分。本题各组均通过局部稳定性检查，但优化幅度不同，例如 GLM-5.3、DeepSeek 和 Qwen 相对同一基线分别提高约 8.03%、7.83% 和 2.45%。差异体现在可行条件下达成目标的程度。</p>
+<p><strong>深势如何核验。</strong>评分器读取模型提交的边界系数，独立重算磁平衡、β、资源条件及局部稳定性，不以模型自报的性能作为评分依据。候选与参考构型使用同一套数值协议，先确认满足条件，再衡量性能改善，区分“找到了可行解”和“在可行范围内实现了更好的优化”。</p>
+<p><strong>评测揭示了什么。</strong>这一任务同时考察约束理解、科学工具使用和优化能力。β 表示压力相对于磁场能量的利用程度，本题结果限于规定条件下的固定边界平衡与局部稳定性，不能直接等同于实际聚变功率或工程可实现性的提升。</p>
+<h2 id="section-4"><strong>四、从任务表现到改进方向</strong></h2>
+<p>将任务表现与核验证据对应，才能把分数转化为具体的改进线索。以下归纳三个案例的诊断线索与后续验证方向。</p>
+<figure><a href="kimi-original-08.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 三个案例的诊断线索"><img src="kimi-original-08.png" alt="三个案例的诊断线索" width="3072" height="1536" loading="lazy" decoding="async"></a><figcaption>图 7｜三个案例的诊断线索。独立核验将模型表现对应到具体问题，为模型团队确定改进重点、设计后续验证提供依据。</figcaption></figure>
+<h2 id="section-5"><strong>五、用科学评测支持模型改进</strong></h2>
+<p>从生物序列的统计核算，到晶界结构的条件覆盖，再到聚变设计中的约束优化，本轮实测将 Kimi K3.1 Pro 的任务表现与原始数据、计算产物和独立核验结果对应起来。沿着这些证据追踪错误，可以为模型团队定位能力短板、确定改进方向提供依据。</p>
+<p>依托科研任务积累与 Wenyon、Sandbox、Trisol 等基础设施，深势科技面向模型研发团队提供<strong>任务设计、环境准备、独立核验与结果分析</strong>等评测支持。评测交付包括方法说明、总体与分领域结果、逐题产物及失败分析，帮助研发团队定位问题、确定改进重点，并通过同题复测与版本比较检验改进效果。</p>
+<p>欢迎模型研发团队围绕科学能力评测、具体任务诊断与版本改进验证，与深势科技交流。评测合作请联系：<a href="mailto:infra@dp.tech">infra@dp.tech</a>。</p>
+<h2 id="section-6"><strong>附一：评测口径与资料</strong></h2>
+<p><strong>成绩范围：</strong>采用原轮完整题集及累计 8 小时口径；收集、评分与清理另计。独立追加尝试单列，不并入本文图表。案例得分统一换算为百分制；生物案例按全题通过或未通过计 100 分或 0 分，满分仅表示达到该题验收要求。</p>
+<p><strong>名称对应：</strong>Kimi K3.1 Pro 对应归档 Kimi 1021 Preview（kimi-1021-preview）；Kimi K3 为独立组。</p>
+<figure><a href="kimi-original-09.png" class="journal-fullsize" target="_blank" rel="noopener" aria-label="查看大图 · 本轮各模型及对应执行框架版本表"><img src="kimi-original-09.png" alt="本轮各模型及对应执行框架版本表" width="2560" height="1580" loading="lazy" decoding="async"></a></figure></div>
       </div>
     </article>
-    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-n14-n54.html" aria-label="上一篇，两个学生和一群 AI Agent，把八卡大模型服务从 N14 推到 N54">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-dpa-gpu.html" aria-label="下一篇，不懂 GPU 内核，也能和 Agent 一起拿下 DPA 部署赛第一名">下一篇</a></nav>
+    <nav class="journal-related" aria-label="博客文章导航"><a href="blog-n14-n54.html" aria-label="上一篇，从 14 路到 54 路，两名学生的八卡长会话压测">上一篇</a><a href="./#blogs">返回技术博客</a><a href="blog-dpa-gpu.html" aria-label="下一篇，DPA 部署赛的 4.3243 倍加速，怎样经得住九个场景复测">下一篇</a></nav>
   </main>
 <footer class="science-footer"><div class="science-shell">
   <a href="../" aria-label="返回深势科技首页"><img src="../assets/logo.png" width="1231" height="121" alt="DP Technology 深势科技"></a>
