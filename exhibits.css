@@ -96,14 +96,23 @@
 .capabilities .cap-panel{grid-template-columns:1.16fr 1fr}
 .cap-tool-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 20px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-block: 1px solid #cbd0d7;
 }
-.cap-tool-links > a { border: 0; }
-.cap-tool-links > a > span { border-bottom: 1px solid currentColor; }
-.cap-tool-links small { display: block; margin-top: 3px; color: #53627b; font-size: 13px; font-weight: 400; }
-@media (max-width: 370px) { .cap-tool-links { grid-template-columns: 1fr; gap: 10px; } }
+.cap-tool-links > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 12px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding-block: 10px;
+  border: 0;
+}
+.cap-tool-links > a:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 3px; }
+.cap-tool-links > .cap-tool-separate { border-top: 1px solid #cbd0d7; }
+.cap-tool-links small { color: #53627b; font-size: 13px; font-weight: 400; text-align: right; }
 .lw-fields{grid-template-columns:1.18fr 1fr;gap:clamp(36px,5vw,96px)}
 .lw-field-plate{aspect-ratio:auto;overflow:visible;background:transparent;min-width:0}
 .lw-field-plate .plate-cover {background:#142235}
