@@ -8,7 +8,8 @@
   const panels = new Map(triggers.map(button => [
     button, document.getElementById(button.getAttribute('aria-controls'))
   ]));
-  const destinations = [...nav.querySelectorAll('.nav-panel a[href]')];
+  const destinations = [...nav.querySelectorAll('a[href]')];
+  const currentPage = nav.querySelector('[aria-current="page"]');
   const desktop = matchMedia('(min-width: 961px)');
   let expanded = null;
   let preview = false;
@@ -38,9 +39,13 @@
   }
 
   function markLocation() {
+    const currentSection = location.hash && destinations.find(link =>
+      link !== currentPage && link.origin === location.origin &&
+      link.pathname === location.pathname && link.hash === location.hash
+    );
     for (const link of destinations) {
-      const here = link.origin === location.origin && link.pathname === location.pathname;
-      if (here && location.hash && link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      if (link === currentSection) link.setAttribute('aria-current', 'location');
+      else if (link === currentPage && !currentSection) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
   }
