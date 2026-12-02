@@ -46,6 +46,35 @@
 .science-method .sm-callout-name { font-size: 22px; font-weight: 620; }
 .science-method .sm-callout-note { font-size: 14px; fill: var(--sm-muted); }
 .sm-small, .sm-method-notes { display: none; }
+.sm-hub-orbit, .sm-return-signal { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sm-hub-orbit {
+    display: inline;
+    stroke: #6477cd;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-dasharray: 12 16 2 20;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sm-orbit 16s linear infinite;
+  }
+  .sm-dispatch { animation: sm-dispatch 2.8s linear infinite; }
+  .sm-return-signal { display: inline; animation: sm-feedback 4.2s ease-in-out infinite; }
+  .sm-return-compute { animation-delay: -1.4s; }
+  .sm-return-lab { animation-delay: -2.8s; }
+  @keyframes sm-orbit {
+    to { transform: rotate(1turn); }
+  }
+  @keyframes sm-dispatch {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -28; }
+  }
+  @keyframes sm-feedback {
+    0% { opacity: 0; transform: translateX(0); }
+    12%, 64% { opacity: 1; }
+    76%, 100% { opacity: 0; transform: translateX(-67px); }
+  }
+}
 @media (max-width: 1000px) {
   .sm-caption { align-items: flex-start; padding: 20px 20px 0; }
   .sm-large { display: none; }
