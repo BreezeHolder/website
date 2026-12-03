@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../home.css">
   <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css?v=20261202-reader">
+  <link rel="stylesheet" href="blog.css?v=20261203-cards">
   <link rel="stylesheet" href="paper-covers.css">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
@@ -91,53 +91,79 @@
   </header>
   <section class="science-shell collection" id="blogs" aria-labelledby="blogs-title">
     <h2 id="blogs-title">技术博客</h2>
-    <article class="journal-feature" id="blog-n14-n54">
-      <a class="journal-feature-link" href="blog-n14-n54.html" aria-labelledby="blog-n14-n54-title">
-        <h3 id="blog-n14-n54-title">从 14 路到 54 路，两名学生的八卡长会话压测</h3>
-        <p>在同一套 8 张 A100 上，两名学生与 Agent 优化推理服务，在满足模型能力和响应延迟要求的前提下，把同时会话数从 14 提到 54。</p>
-        <span class="journal-read">阅读文章</span>
-      </a>
-      <figure class="journal-chart" role="img" aria-label="相同的八张 A100 上，通过评测的并发会话数由 14 提升至 54">
-        <figcaption>通过评测的并发会话数</figcaption>
-        <div class="journal-chart-row"><b>N14</b><i></i></div>
-        <div class="journal-chart-row"><b>N54</b><i></i></div>
-      </figure>
-    </article>
-    <ul class="journal-grid">
+    <ul class="journal-cards">
+      <li id="blog-n14-n54">
+        <a class="journal-card" href="blog-n14-n54.html" aria-labelledby="blog-n14-n54-title">
+          <div class="journal-card-copy">
+            <div class="journal-card-top"><span>模型部署</span><time datetime="2026-12-02">2026.12.02</time></div>
+            <h3 id="blog-n14-n54-title">从 14 路到 54 路，两名学生的八卡长会话压测</h3>
+            <p>在同一套 8 张 A100 上，两名学生与 Agent 优化推理服务，在满足模型能力和响应延迟要求的前提下，把同时会话数从 14 提到 54。</p>
+            <div class="journal-card-foot"><span class="journal-card-credit"><span data-credit-role>原文作者</span><span data-credit-name>王俊杰、张正明</span></span><i class="journal-card-open" aria-hidden="true"></i></div>
+          </div>
+            <span class="journal-cover" aria-hidden="true">
+              <span class="journal-board"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="journal-hardware">8 × A100</span>
+            </span>
+        </a>
+      </li>
       <li id="blog-kimi">
-        <a href="blog-kimi.html" aria-labelledby="blog-kimi-title">
-          <h3 id="blog-kimi-title">深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？</h3>
-          <p>深势用同一套 100 道科研任务比较 8 组模型与执行框架组合，考察它们在生物、材料、量子和聚变四个方向的表现。</p>
+        <a class="journal-card" href="blog-kimi.html" aria-labelledby="blog-kimi-title">
+          <div class="journal-card-copy">
+            <div class="journal-card-top"><span>科研评测</span><time datetime="2026-11-05">2026.11.05</time></div>
+            <h3 id="blog-kimi-title">深势科技实测并部署：Kimi K3.1 Pro能接住多少科研工作？</h3>
+            <p>深势用同一套 100 道科研任务比较 8 组模型与执行框架组合，考察它们在生物、材料、量子和聚变四个方向的表现。</p>
+            <div class="journal-card-foot"><span class="journal-card-credit"><span data-credit-role>作者</span><span data-credit-name>许明军、李益、蒋照生、方乐婷</span></span><i class="journal-card-open" aria-hidden="true"></i></div>
+          </div>
         </a>
       </li>
       <li id="blog-dpa-gpu">
-        <a href="blog-dpa-gpu.html" aria-labelledby="blog-dpa-gpu-title">
-          <h3 id="blog-dpa-gpu-title">DPA 部署赛的 4.3243 倍加速，怎样经得住九个场景复测</h3>
-          <p>在 PPU810E 上部署 DPA 时，Agent 负责重构算子，参赛者逐项核验优化后的计算是否仍符合物理规律。</p>
+        <a class="journal-card" href="blog-dpa-gpu.html" aria-labelledby="blog-dpa-gpu-title">
+          <div class="journal-card-copy">
+            <div class="journal-card-top"><span>算子优化</span><time datetime="2026-12-02">2026.12.02</time></div>
+            <h3 id="blog-dpa-gpu-title">DPA 部署赛的 4.3243 倍加速，怎样经得住九个场景复测</h3>
+            <p>在 PPU810E 上部署 DPA 时，Agent 负责重构算子，参赛者逐项核验优化后的计算是否仍符合物理规律。</p>
+            <div class="journal-card-foot"><span class="journal-card-credit"><span data-credit-role>原文作者</span><span data-credit-name>郭铭禹</span></span><i class="journal-card-open" aria-hidden="true"></i></div>
+          </div>
         </a>
       </li>
       <li id="blog-dpa4c">
-        <a href="blog-dpa4c.html" aria-labelledby="blog-dpa4c-title">
-          <h3 id="blog-dpa4c-title">九组分子动力学模拟，怎样测出 DPA4C 的 3.855 倍加速？</h3>
-          <p>固定模型和硬件，在铜镍、硅、氧化镁等九个测试场景中逐轮跑完整套模拟，比较每次优化带来的加速。</p>
+        <a class="journal-card" href="blog-dpa4c.html" aria-labelledby="blog-dpa4c-title">
+          <div class="journal-card-copy">
+            <div class="journal-card-top"><span>分子动力学</span><time datetime="2026-12-02">2026.12.02</time></div>
+            <h3 id="blog-dpa4c-title">九组分子动力学模拟，怎样测出 DPA4C 的 3.855 倍加速？</h3>
+            <p>固定模型和硬件，在铜镍、硅、氧化镁等九个测试场景中逐轮跑完整套模拟，比较每次优化带来的加速。</p>
+            <div class="journal-card-foot"><span class="journal-card-credit"><span data-credit-role>原文作者</span><span data-credit-name>贾宝硕</span></span><i class="journal-card-open" aria-hidden="true"></i></div>
+          </div>
         </a>
       </li>
       <li id="blog-chip">
-        <a href="blog-chip.html" aria-labelledby="blog-chip-title">
-          <h3 id="blog-chip-title">插值表缩小了四分之一，为什么这块 PPU 反而跑得更慢？</h3>
-          <p>面对一块缺少说明书的芯片，团队先用微基准摸清硬件特性，再验证哪些优化真正缩短了分子动力学每一步的耗时。</p>
+        <a class="journal-card" href="blog-chip.html" aria-labelledby="blog-chip-title">
+          <div class="journal-card-copy">
+            <div class="journal-card-top"><span>芯片架构</span><time datetime="2026-12-02">2026.12.02</time></div>
+            <h3 id="blog-chip-title">插值表缩小了四分之一，为什么这块 PPU 反而跑得更慢？</h3>
+            <p>面对一块缺少说明书的芯片，团队先用微基准摸清硬件特性，再验证哪些优化真正缩短了分子动力学每一步的耗时。</p>
+            <div class="journal-card-foot"><span class="journal-card-credit"><span data-credit-role>原文作者</span><span data-credit-name>胡金博CLI</span></span><i class="journal-card-open" aria-hidden="true"></i></div>
+          </div>
         </a>
       </li>
       <li id="blog-codex">
-        <a href="blog-codex.html" aria-labelledby="blog-codex-title">
-          <h3 id="blog-codex-title">Codex 参与的八卡推理部署，怎样通过 S5000 的延迟考核？</h3>
-          <p>在 S5000 部署赛 B 榜的独立复测中，服务同时支撑 14 个会话，每个输出 token 用时 42.94 毫秒。</p>
+        <a class="journal-card" href="blog-codex.html" aria-labelledby="blog-codex-title">
+          <div class="journal-card-copy">
+            <div class="journal-card-top"><span>推理延迟</span><time datetime="2026-12-02">2026.12.02</time></div>
+            <h3 id="blog-codex-title">Codex 参与的八卡推理部署，怎样通过 S5000 的延迟考核？</h3>
+            <p>在 S5000 部署赛 B 榜的独立复测中，服务同时支撑 14 个会话，每个输出 token 用时 42.94 毫秒。</p>
+            <div class="journal-card-foot"><span class="journal-card-credit"><span data-credit-role>原文作者</span><span data-credit-name>Codex、崔亚宁</span></span><i class="journal-card-open" aria-hidden="true"></i></div>
+          </div>
         </a>
       </li>
       <li id="blog-s5000">
-        <a href="blog-s5000.html" aria-labelledby="blog-s5000-title">
-          <h3 id="blog-s5000-title">同一套 S5000 方案，为什么 A 榜通过 N22、B 榜通过 N14？</h3>
-          <p>把模型迁移到 8 张 MTT S5000 后，参赛者和 Agent 逐项排查多轮会话中的延迟与并发瓶颈。</p>
+        <a class="journal-card" href="blog-s5000.html" aria-labelledby="blog-s5000-title">
+          <div class="journal-card-copy">
+            <div class="journal-card-top"><span>并发调度</span><time datetime="2026-12-02">2026.12.02</time></div>
+            <h3 id="blog-s5000-title">同一套 S5000 方案，为什么 A 榜通过 N22、B 榜通过 N14？</h3>
+            <p>把模型迁移到 8 张 MTT S5000 后，参赛者和 Agent 逐项排查多轮会话中的延迟与并发瓶颈。</p>
+            <div class="journal-card-foot"><span class="journal-card-credit"><span data-credit-role>原文作者</span><span data-credit-name>张嵩仁</span></span><i class="journal-card-open" aria-hidden="true"></i></div>
+          </div>
         </a>
       </li>
     </ul>
