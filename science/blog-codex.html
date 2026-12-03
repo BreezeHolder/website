@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../home.css">
   <link rel="stylesheet" href="../navigation.css?v=20261202-series">
   <link rel="stylesheet" href="science.css">
-  <link rel="stylesheet" href="blog.css?v=20261202-reader">
+  <link rel="stylesheet" href="blog.css?v=20261203-cards">
   <script defer src="../navigation.js?v=20261202-education"></script>
 </head>
 <body class="science-archive">
@@ -79,12 +79,17 @@
   </nav>
 </header>
   <main id="main" class="journal-page">
-    <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
     <article>
       <header class="journal-mast">
-        <h1>Codex 参与的八卡推理部署，怎样通过 S5000 的延迟考核？</h1>
-        <div class="journal-meta"><span>技术复盘</span><span class="journal-author">本站整理</span><span>发布于　<time datetime="2026-12-02">2026 年 12 月 2 日</time></span></div>
-        <div class="journal-summary"><h2>摘要</h2><p>一次本地压测中，服务在 N18 档的输出间隔已经降到 P95 约 93 毫秒，长输入却迟迟拿不到第一个 token。这条失败记录有助于理解另一项成绩：在 B 榜独立复测中，这支队伍通过了 N14，平均每个输出 token 耗时 42.94 毫秒，排名第一。</p></div>
+        <div class="journal-mast-inner">
+          <nav class="journal-breadcrumb" aria-label="面包屑"><a href="./">科学成果与进展</a><span aria-hidden="true">/</span><a href="./#blogs">技术博客</a></nav>
+          <h1>Codex 参与的八卡推理部署，怎样通过 S5000 的延迟考核？</h1>
+          <div class="journal-intro">
+            <div class="journal-meta"><time datetime="2026-12-02">2026 年 12 月 2 日</time><span>约 3 分钟阅读</span></div>
+            <div class="journal-summary" aria-label="摘要"><p>一次本地压测中，服务在 N18 档的输出间隔已经降到 P95 约 93 毫秒，长输入却迟迟拿不到第一个 token。这条失败记录有助于理解另一项成绩：在 B 榜独立复测中，这支队伍通过了 N14，平均每个输出 token 耗时 42.94 毫秒，排名第一。</p></div>
+          </div>
+          <div class="journal-byline"><span class="journal-author"><span data-credit-role>原文作者</span><span data-credit-name>Codex、崔亚宁</span></span><span class="journal-edition">本站技术复盘</span></div>
+        </div>
       </header>
       <div class="journal-content">
         <details class="journal-mobile-toc"><summary>本文目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1">生成得快，新的请求仍然可能等很久</a></li><li><a href="#section-2">N18 的一次失败记录</a></li><li><a href="#section-3">修复性能之前，先找出能力检查为何失败</a></li><li><a href="#section-4">B 榜如何决定第一名</a></li></ol></nav></details><nav class="journal-toc" aria-label="文章目录"><strong>本文目录</strong><ol><li><a href="#section-1">生成得快，新的请求仍然可能等很久</a></li><li><a href="#section-2">N18 的一次失败记录</a></li><li><a href="#section-3">修复性能之前，先找出能力检查为何失败</a></li><li><a href="#section-4">B 榜如何决定第一名</a></li></ol></nav>
